@@ -418,5 +418,425 @@
     "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E9%87%8E%E8%B3%A2%E7%AB%A0",
     "avatar": "",
     "wiki_v4": true
+  },
+  "森遥香": {
+    "agency": "ホリプロ",
+    "official_url": "https://www.horipro.co.jp/moriharuka/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%A3%AE%E9%81%A5%E9%A6%99",
+    "avatar": "avatars/森遥香.jpg",
+    "wiki_v4": true
+  },
+  "Machico": {
+    "agency": "ボイスキット",
+    "official_url": "https://machi.co/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/Machico",
+    "avatar": "avatars/Machico.jpg",
+    "wiki_v4": true
+  },
+  "大塚剛央": {
+    "agency": "アイムエンタープライズ",
+    "official_url": "https://www.imenterprise.jp/profile.php?id=28",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E5%A1%9A%E5%89%9B%E5%A4%AE",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "若山詩音": {
+    "agency": "劇団ひまわり",
+    "official_url": "https://profile.himawari.net/view/1595",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8B%A5%E5%B1%B1%E8%A9%A9%E9%9F%B3",
+    "avatar": "avatars/若山詩音.jpg",
+    "wiki_v4": true
+  },
+  "千葉翔也": {
+    "agency": "トイズファクトリー",
+    "official_url": "https://chibashoya.com/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%8D%83%E8%91%89%E7%BF%94%E4%B9%9F",
+    "avatar": "avatars/千葉翔也.jpg",
+    "wiki_v4": true
+  },
+  "長江里加": {
+    "agency": "青二プロダクション",
+    "official_url": "https://www.aoni.co.jp/search/nagae-rika.html",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%95%B7%E6%B1%9F%E9%87%8C%E5%8A%A0",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "ワルキューレ": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%AB%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%AC",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "久保田未夢": {
+    "agency": "81プロデュース",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B9%85%E4%BF%9D%E7%94%B0%E6%9C%AA%E5%A4%A2",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "陽高真白": {
+    "agency": "ソニー・ミュージックアーティスツ",
+    "official_url": "https://www.sma.co.jp/s/sma/artist/642",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%99%BD%E9%AB%98%E7%9C%9F%E7%99%BD",
+    "avatar": "avatars/陽高真白.jpg",
+    "wiki_v4": true
+  },
+  "井澤詩織": {
+    "agency": "ボイスキット",
+    "official_url": "https://voicekit.jp/talent/izawashiori/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BA%95%E6%BE%A4%E8%A9%A9%E7%B9%94",
+    "avatar": "avatars/井澤詩織.jpg",
+    "wiki_v4": true
+  },
+  "佳原萌枝": {
+    "agency": "ホーリーピーク",
+    "official_url": "https://holypeak.com/talent/voice-actor-women/%E4%BD%B3%E5%8E%9F/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BD%B3%E5%8E%9F%E8%90%8C%E6%9E%9D",
+    "avatar": "avatars/佳原萌枝.jpg",
+    "wiki_v4": true
+  },
+  "長谷川育美": {
+    "agency": "ラクーンドッグ",
+    "official_url": "https://www.raccoon-dog.co.jp/talent/r11-hasegawa.html",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%95%B7%E8%B0%B7%E5%B7%9D%E8%82%B2%E7%BE%8E",
+    "avatar": "avatars/長谷川育美.jpg",
+    "wiki_v4": true
+  },
+  "古川慎": {
+    "agency": "トイズファクトリー",
+    "official_url": "https://www.toysfactory.co.jp/artist/makotofurukawa/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%8F%A4%E5%B7%9D%E6%85%8E",
+    "avatar": "avatars/古川慎.jpg",
+    "wiki_v4": true
+  },
+  "菱川花菜": {
+    "agency": "ラクーンドッグ",
+    "official_url": "https://www.raccoon-dog.co.jp/talent/r20-hishikawa.html",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8F%B1%E5%B7%9D%E8%8A%B1%E8%8F%9C",
+    "avatar": "avatars/菱川花菜.jpg",
+    "wiki_v4": true
+  },
+  "瀬戸麻沙美": {
+    "agency": "StarCrew",
+    "official_url": "https://twitter.com/SETO_A_OFFICIAL",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%80%AC%E6%88%B8%E9%BA%BB%E6%B2%99%E7%BE%8E",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "立花日菜": {
+    "agency": "アーツビジョン",
+    "official_url": "https://www.artsvision.co.jp/talent/14415/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%AB%8B%E8%8A%B1%E6%97%A5%E8%8F%9C",
+    "avatar": "avatars/立花日菜.jpg",
+    "wiki_v4": true
+  },
+  "田澤茉純": {
+    "agency": "東京俳優生活協同組合",
+    "official_url": "https://haikyo.co.jp/profile/profile.php?ActorID=12566",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%94%B0%E6%BE%A4%E8%8C%89%E7%B4%94",
+    "avatar": "avatars/田澤茉純.jpg",
+    "wiki_v4": true
+  },
+  "西田望見": {
+    "agency": "アクセント",
+    "official_url": "https://aksent.co.jp/profile/nishida_nozomi/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%A5%BF%E7%94%B0%E6%9C%9B%E8%A6%8B",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "西脇辰弥": {
+    "agency": "",
+    "official_url": "https://nishiwakitatsuya.com/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%A5%BF%E8%84%87%E8%BE%B0%E5%BC%A5",
+    "avatar": "avatars/西脇辰弥.jpg",
+    "wiki_v4": true
+  },
+  "BOH": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/BOH",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "外園一馬": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%96%E5%9C%92%E4%B8%80%E9%A6%AC",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "篠崎恭一": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%AF%A0%E5%B4%8E%E6%81%AD%E4%B8%80",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "黒田晃年": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%BB%92%E7%94%B0%E6%99%83%E5%B9%B4",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "メロディー・チューバック": {
+    "agency": "ズームリパブリック",
+    "official_url": "https://melodychubak.com/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%AD%E3%83%87%E3%82%A3%E3%83%BC%E3%83%BB%E3%83%81%E3%83%A5%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF",
+    "avatar": "avatars/メロディー・チューバック.jpg",
+    "wiki_v4": true
+  },
+  "May'n": {
+    "agency": "ホリプロインターナショナル",
+    "official_url": "https://mayn.jp/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/May%27n",
+    "avatar": "avatars/May'n.jpg",
+    "wiki_v4": true
+  },
+  "安倍彩野夏": {
+    "agency": "青二プロダクション",
+    "official_url": "https://www.aoni.co.jp/search/abe-sayaka.html",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%AE%89%E5%80%8D%E5%BD%A9%E9%87%8E%E5%A4%8F",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "雨宮天": {
+    "agency": "ミュージックレイン",
+    "official_url": "https://musicrayn.com/s/mra/artist/amamiya_sora",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%9B%A8%E5%AE%AE%E5%A4%A9",
+    "avatar": "avatars/雨宮天.jpg",
+    "wiki_v4": true
+  },
+  "川島零士": {
+    "agency": "青二プロダクション",
+    "official_url": "https://www.aoni.co.jp/search/kawashima-reiji.html",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B7%9D%E5%B3%B6%E9%9B%B6%E5%A3%AB",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "稲垣好": {
+    "agency": "アイムエンタープライズ",
+    "official_url": "https://imenterprise.jp/profile.php?id=148",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%A8%B2%E5%9E%A3%E5%A5%BD",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "内田雄馬": {
+    "agency": "インテンション",
+    "official_url": "https://www.uchidayuma.com/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%86%85%E7%94%B0%E9%9B%84%E9%A6%AC",
+    "avatar": "avatars/内田雄馬.jpg",
+    "wiki_v4": true
+  },
+  "衣川里佳": {
+    "agency": "東京俳優生活協同組合",
+    "official_url": "https://haikyo.co.jp/profile/profile.php?ActorID=13153",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%A1%A3%E5%B7%9D%E9%87%8C%E4%BD%B3",
+    "avatar": "avatars/衣川里佳.jpg",
+    "wiki_v4": true
+  },
+  "田中美海": {
+    "agency": "81プロデュース",
+    "official_url": "https://www.81produce.co.jp/actor_search/index.php/item?id=242",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%94%B0%E4%B8%AD%E7%BE%8E%E6%B5%B7",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "徳井青空": {
+    "agency": "エイベックス・ピクチャーズ",
+    "official_url": "https://avex.jp/tokuisora/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%BE%B3%E4%BA%95%E9%9D%92%E7%A9%BA",
+    "avatar": "avatars/徳井青空.jpg",
+    "wiki_v4": true
+  },
+  "白石晴香": {
+    "agency": "トイズファクトリー",
+    "official_url": "https://www.toysfactory.co.jp/artist/harukashiraishi/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%99%BD%E7%9F%B3%E6%99%B4%E9%A6%99",
+    "avatar": "avatars/白石晴香.jpg",
+    "wiki_v4": true
+  },
+  "芹澤優": {
+    "agency": "81プロデュース",
+    "official_url": "https://yu-serizawa.com/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8A%B9%E6%BE%A4%E5%84%AA",
+    "avatar": "avatars/芹澤優.jpg",
+    "wiki_v4": true
+  },
+  "儀武ゆう子": {
+    "agency": "フリー",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%84%80%E6%AD%A6%E3%82%86%E3%81%86%E5%AD%90",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "島袋美由利": {
+    "agency": "大沢事務所",
+    "official_url": "https://osawa-inc.co.jp/women/shimabukuromiyuri/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B3%B6%E8%A2%8B%E7%BE%8E%E7%94%B1%E5%88%A9",
+    "avatar": "avatars/島袋美由利.jpg",
+    "wiki_v4": true
+  },
+  "日高里菜": {
+    "agency": "StarCrew",
+    "official_url": "https://www.starcrew.co.jp/talent/hidakarina/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%97%A5%E9%AB%98%E9%87%8C%E8%8F%9C",
+    "avatar": "avatars/日高里菜.jpg",
+    "wiki_v4": true
+  },
+  "中島由貴": {
+    "agency": "ビーフェクト",
+    "official_url": "https://nakashimayuki.com/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E5%B3%B6%E7%94%B1%E8%B2%B4%20%28%E5%A3%B0%E5%84%AA%29",
+    "avatar": "avatars/中島由貴.jpg",
+    "wiki_v4": true
+  },
+  "茅原実里": {
+    "agency": "フリー",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8C%85%E5%8E%9F%E5%AE%9F%E9%87%8C",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "佐野康夫": {
+    "agency": "",
+    "official_url": "https://www.canopusdrums.com/sanoyasuo/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BD%90%E9%87%8E%E5%BA%B7%E5%A4%AB",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "茜屋日海夏": {
+    "agency": "81プロデュース",
+    "official_url": "https://www.81produce.co.jp/actor_search/index.php/item?id=149",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8C%9C%E5%B1%8B%E6%97%A5%E6%B5%B7%E5%A4%8F",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "紫月杏朱彩": {
+    "agency": "東京俳優生活協同組合",
+    "official_url": "https://haikyo.co.jp/profile/profile.php?ActorID=12993",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%B4%AB%E6%9C%88%E6%9D%8F%E6%9C%B1%E5%BD%A9",
+    "avatar": "avatars/紫月杏朱彩.jpg",
+    "wiki_v4": true
+  },
+  "堀金蒼平": {
+    "agency": "ラクーンドッグ",
+    "official_url": "https://www.raccoon-dog.co.jp/talent/m16-horikane.html",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A0%80%E9%87%91%E8%92%BC%E5%B9%B3",
+    "avatar": "avatars/堀金蒼平.jpg",
+    "wiki_v4": true
+  },
+  "村井雄治": {
+    "agency": "ステイラック",
+    "official_url": "https://stay-luck.com/talent/murai-yuji/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%9D%91%E4%BA%95%E9%9B%84%E6%B2%BB",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "山崎直宣": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B1%B1%E5%B4%8E%E7%9B%B4%E5%AE%A3",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "波間まさし": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%B3%A2%E9%96%93%E3%81%BE%E3%81%95%E3%81%97",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "清水大登": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%B8%85%E6%B0%B4%E5%A4%A7%E7%99%BB",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "花まどか": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8A%B1%E3%81%BE%E3%81%A9%E3%81%8B",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "原菜乃華": {
+    "agency": "トライストーン・エンタテイメント",
+    "official_url": "https://www.tristone.co.jp/artists/nanoka-hara/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%8E%9F%E8%8F%9C%E4%B9%83%E8%8F%AF",
+    "avatar": "avatars/原菜乃華.jpg",
+    "wiki_v4": true
+  },
+  "岡咲美保": {
+    "agency": "アイムエンタープライズ",
+    "official_url": "https://www.okasakimiho.com/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B2%A1%E5%92%B2%E7%BE%8E%E4%BF%9D",
+    "avatar": "avatars/岡咲美保.jpg",
+    "wiki_v4": true
+  },
+  "angela": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/angela",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "杉田智和": {
+    "agency": "AGRS",
+    "official_url": "https://agrs.co.jp/voiceact/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%9D%89%E7%94%B0%E6%99%BA%E5%92%8C",
+    "avatar": "avatars/杉田智和.jpg",
+    "wiki_v4": true
+  },
+  "小西克幸": {
+    "agency": "賢プロダクション",
+    "official_url": "https://www.kenproduction.co.jp/talent/32",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E8%A5%BF%E5%85%8B%E5%B9%B8",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "緒方佑奈": {
+    "agency": "ハナテンワークス",
+    "official_url": "https://8710works.com/yunaogata/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%B7%92%E6%96%B9%E4%BD%91%E5%A5%88",
+    "avatar": "avatars/緒方佑奈.jpg",
+    "wiki_v4": true
+  },
+  "天﨑滉平": {
+    "agency": "アイムエンタープライズ",
+    "official_url": "https://www.imenterprise.jp/profile.php?id=11",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%A9%EF%A8%91%E6%BB%89%E5%B9%B3",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "鈴代紗弓": {
+    "agency": "アーツビジョン",
+    "official_url": "https://www.artsvision.co.jp/talent/14408/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%88%B4%E4%BB%A3%E7%B4%97%E5%BC%93",
+    "avatar": "avatars/鈴代紗弓.jpg",
+    "wiki_v4": true
+  },
+  "青山吉能": {
+    "agency": "81プロデュース",
+    "official_url": "https://www.81produce.co.jp/actor_search/index.php/item?id=146",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%9D%92%E5%B1%B1%E5%90%89%E8%83%BD",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "河瀬茉希": {
+    "agency": "アーツビジョン",
+    "official_url": "https://ameblo.jp/kawasemaki/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%B2%B3%E7%80%AC%E8%8C%89%E5%B8%8C",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "豊崎愛生": {
+    "agency": "ミュージックレイン",
+    "official_url": "https://musicrayn.com/s/mra/artist/toyosaki_aki",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%B1%8A%E5%B4%8E%E6%84%9B%E7%94%9F",
+    "avatar": "avatars/豊崎愛生.jpg",
+    "wiki_v4": true
   }
 }
