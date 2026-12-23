@@ -25,7 +25,7 @@ WIKI_HEADERS = {
     "User-Agent": "NaoneruEventArchive/1.0 (https://github.com/Naoneru/naoneru-events)"
 }
 
-# 如有极少数冷门新人或刚移籍维基未更新，可在此手动覆盖
+# 如有冷门新人或刚移籍维基未更新，可在此手动覆盖
 MANUAL_OVERRIDES = {
     "鈴木みのり": {"agency": "青二プロダクション", "official_url": "https://www.aoni.co.jp/search/suzuki-minori.html"}
 }
@@ -66,7 +66,7 @@ def guess_prefecture(venue: str) -> str:
     return "その他"
 
 def fetch_event_detail_cast(ev_id: str) -> list:
-    """精准抓取独立活动页声优，外科手术式剔除页脚推荐栏"""
+    """精准抓取独立活动页声优，剔除页脚推荐栏"""
     url = f"https://www.eventernote.com/events/{ev_id}"
     try:
         r = requests.get(url, headers=HEADERS, timeout=15)
@@ -102,7 +102,7 @@ def clean_wiki_text(text: str) -> str:
     return text.strip(" ・,、")
 
 def _parse_wiki_page(page_title: str) -> dict:
-    res = {"agency": "", "official_url": "", "twitter": "", "wiki_url": f"https://ja.wikipedia.org/wiki/{quote(page_title)}"}
+    res = {"agency": "", "official_url": "", "wiki_url": f"https://ja.wikipedia.org/wiki/{quote(page_title)}"}
     try:
         r = requests.get(
             "https://ja.wikipedia.org/w/api.php",
@@ -129,100 +129,68 @@ def _parse_wiki_page(page_title: str) -> dict:
                     a = td.find("a", href=True)
                     if a and a["href"].startswith("http"):
                         res["official_url"] = a["href"]
-
-        reserved = {"share", "intent", "home", "search", "hashtag", "i", "explore", "tos", "privacy"}
-        for a in soup.find_all("a", href=True):
-            m = re.match(r"^https?://(?:www\.|mobile\.)?(?:twitter\.com|x\.com)/([A-Za-z0-9_]{1,15})(?:[/?#]|$)", a["href"])
-            if m and m.group(1).lower() not in reserved:
-                res["twitter"] = m.group(1)
-                break
     except Exception:
         pass
     return res
 
 def fetch_wiki_actor_info(name: str) -> dict:
     clean_name = name.replace(" ", "").replace(" ", "")
-    # 1. 先查原名；若无事务所（例如遇到消歧义页），自动再查「原名 (声優)」
+    # 先查原名；若无事务所（如消歧义页），自动再查「原名 (声優)」
     res = _parse_wiki_page(clean_name)
     if not res["agency"]:
         res_va = _parse_wiki_page(f"{clean_name} (声優)")
-        if res_va["agency"] or res_va["twitter"] or res_va["official_url"]:
+        if res_va["agency"] or res_va["official_url"]:
             res = res_va
 
     info = {
         "agency": res["agency"],
         "official_url": res["official_url"],
-        "twitter": res["twitter"],
         "wiki_url": res["wiki_url"],
         "avatar": "",
         "wiki_v4": True
     }
 
-    # 应用手动覆盖项
     if clean_name in MANUAL_OVERRIDES:
         info.update(MANUAL_OVERRIDES[clean_name])
     return info
 
-def try_download_avatar(name: str, official_url: str, twitter_handle: str = "") -> str:
+def try_download_avatar(name: str, official_url: str) -> str:
+    """仅从事务所官网抓取公式照并保存到 avatars/ 目录"""
+    if not official_url or not official_url.startswith("http"):
+        return ""
     os.makedirs(AVATAR_DIR, exist_ok=True)
     safe_name = re.sub(r'[\\/:*?"<>|]', "_", name.replace(" ", ""))
     local_path = f"{AVATAR_DIR}/{safe_name}.jpg"
     if os.path.exists(local_path) and os.path.getsize(local_path) > 2000:
         return local_path
-
-    # 1. 优先尝试事务所官网公式照
-    if official_url and official_url.startswith("http"):
-        try:
-            r = requests.get(official_url, headers=HEADERS, timeout=10)
-            if r.status_code == 200:
-                soup = BeautifulSoup(r.text, "html5lib")
-                img_url = ""
-                og = soup.find("meta", property="og:image")
-                if og and og.get("content"):
-                    cand = urljoin(official_url, og["content"])
-                    if not any(b in cand.lower() for b in ["logo", "ogp_default", "noimage", "banner", "icon"]):
-                        img_url = cand
-                if not img_url:
-                    for img in soup.find_all("img", src=True):
-                        src = urljoin(official_url, img["src"])
-                        low = src.lower()
-                        if any(b in low for b in ["logo", "icon", "btn", "nav", "header", "footer", "banner", ".svg", ".gif"]):
-                            continue
-                        if any(g in low for g in ["profile", "talent", "actor", "cast", "photo", "portrait", "uploads", "member"]):
-                            img_url = src
-                            break
-                if img_url:
-                    img_r = requests.get(img_url, headers={**HEADERS, "Referer": official_url}, timeout=10)
-                    if img_r.status_code == 200 and len(img_r.content) > 4000 and "image" in img_r.headers.get("Content-Type", ""):
-                        with open(local_path, "wb") as f:
-                            f.write(img_r.content)
-                        return local_path
-        except Exception:
-            pass
-
-    # 2. 官网抓不到时，自动兜底抓 X (Twitter) 高清头像
-    if twitter_handle:
-        tw_urls = []
-        try:
-            fx = requests.get(f"https://api.fxtwitter.com/{twitter_handle}", headers=HEADERS, timeout=10)
-            if fx.status_code == 200:
-                av = fx.json().get("user", {}).get("avatar_url", "")
-                if av:
-                    tw_urls.append(av.replace("_normal.", "_400x400."))
-        except Exception:
-            pass
-        tw_urls.append(f"https://unavatar.io/x/{twitter_handle}")
-
-        for u in tw_urls:
-            try:
-                img_r = requests.get(u, headers=HEADERS, timeout=10)
-                if img_r.status_code == 200 and len(img_r.content) > 3000 and "image" in img_r.headers.get("Content-Type", ""):
-                    with open(local_path, "wb") as f:
-                        f.write(img_r.content)
-                    return local_path
-            except Exception:
-                continue
-
+    try:
+        r = requests.get(official_url, headers=HEADERS, timeout=10)
+        if r.status_code != 200:
+            return ""
+        soup = BeautifulSoup(r.text, "html5lib")
+        img_url = ""
+        og = soup.find("meta", property="og:image")
+        if og and og.get("content"):
+            cand = urljoin(official_url, og["content"])
+            if not any(b in cand.lower() for b in ["logo", "ogp_default", "noimage", "banner", "icon"]):
+                img_url = cand
+        if not img_url:
+            for img in soup.find_all("img", src=True):
+                src = urljoin(official_url, img["src"])
+                low = src.lower()
+                if any(b in low for b in ["logo", "icon", "btn", "nav", "header", "footer", "banner", ".svg", ".gif"]):
+                    continue
+                if any(g in low for g in ["profile", "talent", "actor", "cast", "photo", "portrait", "uploads", "member"]):
+                    img_url = src
+                    break
+        if img_url:
+            img_r = requests.get(img_url, headers={**HEADERS, "Referer": official_url}, timeout=10)
+            if img_r.status_code == 200 and len(img_r.content) > 4000 and "image" in img_r.headers.get("Content-Type", ""):
+                with open(local_path, "wb") as f:
+                    f.write(img_r.content)
+                return local_path
+    except Exception:
+        pass
     return ""
 
 def fetch_events():
@@ -324,7 +292,7 @@ def fetch_events():
 
     events.sort(key=lambda x: x["date"], reverse=True)
 
-    # 3/3 增量查询维基百科（含自动消歧义 + X头像兜底）
+    # 3/3 增量查询维基百科（含自动消歧义）
     actors_cache = {}
     if os.path.exists(ACTORS_CACHE_FILE):
         try:
@@ -348,8 +316,8 @@ def fetch_events():
                     info["agency"] = cached["agency"]
                 if cached.get("avatar"):
                     info["avatar"] = cached["avatar"]
-            if not info["avatar"]:
-                info["avatar"] = try_download_avatar(name, info["official_url"], info.get("twitter", ""))
+            if not info["avatar"] and info["official_url"]:
+                info["avatar"] = try_download_avatar(name, info["official_url"])
             actors_cache[name] = info
             queried += 1
             time.sleep(0.2)
