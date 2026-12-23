@@ -49,15 +49,15 @@
             </span>
           </div>
           <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">
-            @Naoneru 专属声优活动参战档案 · <span id="updatedAtText">同步自 Eventernote</span>
+            @Naoneru 专属声优活动参战档案 · <span id="updatedAtText">同步自 Eventernote & Wikipedia</span>
           </p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         <div class="flex bg-zinc-900/80 p-1 rounded-xl border border-white/10 text-xs">
-          <button onclick="setMode('attended')" id="btn-mode-attended" class="px-3 py-1.5 rounded-lg font-medium transition">已参战</button>
           <button onclick="setMode('all')" id="btn-mode-all" class="px-3 py-1.5 rounded-lg font-medium transition">全部 (含予定)</button>
+          <button onclick="setMode('attended')" id="btn-mode-attended" class="px-3 py-1.5 rounded-lg font-medium transition">已参战</button>
           <button onclick="setMode('upcoming')" id="btn-mode-upcoming" class="px-3 py-1.5 rounded-lg font-medium transition">参加予定</button>
         </div>
         <button onclick="openImportModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition shadow-lg shadow-indigo-600/20">
@@ -122,7 +122,7 @@
         <!-- Venue Ranking -->
         <div class="glass rounded-2xl p-5 flex flex-col">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-semibold">🏛️ 常去场馆 TOP 10</h2>
+            <h2 class="text-base font-semibold">🏛️ 常去场馆 TOP 10（点击看活动）</h2>
             <button onclick="setTab('venues')" class="text-xs text-indigo-400 hover:text-indigo-300">全部 →</button>
           </div>
           <div id="venueRankList" class="space-y-3 flex-1"></div>
@@ -150,11 +150,14 @@
         </div>
       </div>
 
-      <!-- Agency Distribution -->
-      <div class="glass rounded-2xl p-5">
-        <div class="flex items-center justify-between mb-4">
-          <h2 class="text-base font-semibold">🏢 所属事务所分布（点击事务所直达官网，点击声优看详情）</h2>
-          <span class="text-xs text-zinc-400">按已收录事务所声优参战人次统计</span>
+      <!-- Agency Distribution + Bar Chart -->
+      <div class="glass rounded-2xl p-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-semibold">🏢 所属事务所分布（自动同步自日文维基百科）</h2>
+          <span class="text-xs text-zinc-400">点击声优查看参战详情</span>
+        </div>
+        <div class="h-60 relative">
+          <canvas id="agencyChart"></canvas>
         </div>
         <div id="agencyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -192,8 +195,8 @@
     </section>
   </div>
 
-  <!-- Seiyuu Detail Modal -->
-  <div id="seiyuuDetailModal" onclick="if(event.target===this) closeSeiyuuDetail()" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+  <!-- Detail Modal (Seiyuu & Venue shared) -->
+  <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="glass rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="p-5 border-b border-white/10 flex items-center justify-between gap-4">
         <div class="flex items-center gap-3.5 min-w-0">
@@ -203,15 +206,15 @@
               <h3 id="detailName" class="text-lg font-bold truncate"></h3>
               <span id="detailCountBadge" class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold"></span>
             </div>
-            <div id="detailAgency" class="text-xs text-zinc-400 mt-0.5"></div>
+            <div id="detailSub" class="text-xs text-zinc-400 mt-0.5"></div>
           </div>
         </div>
-        <button onclick="closeSeiyuuDetail()" class="text-zinc-400 hover:text-white text-2xl leading-none px-1">&times;</button>
+        <button onclick="closeDetailModal()" class="text-zinc-400 hover:text-white text-2xl leading-none px-1">&times;</button>
       </div>
       <div id="detailEventsList" class="p-5 overflow-y-auto space-y-2.5 flex-1"></div>
       <div class="p-4 border-t border-white/10 flex items-center justify-between">
         <div id="detailFilterNote" class="text-xs text-zinc-500"></div>
-        <button onclick="closeSeiyuuDetail()" class="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium">关闭</button>
+        <button onclick="closeDetailModal()" class="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium">关闭</button>
       </div>
     </div>
   </div>
@@ -241,7 +244,7 @@
         <button onclick="closeImportModal()" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
       <p class="text-xs text-zinc-400 leading-relaxed">
-        当前默认实时拉取 GitHub 仓库的 <code class="text-indigo-300">data.json</code>。你也可以手动上传本地 <code class="text-indigo-300">data.json</code> 文件进行预览。
+        当前默认实时拉取 GitHub 仓库的 <code class="text-indigo-300">data.json</code> 与 <code class="text-indigo-300">avatars/</code> 头像。你也可以手动上传本地 <code class="text-indigo-300">data.json</code> 文件进行预览。
       </p>
       <input type="file" id="fileInput" accept=".json" onchange="handleFileUpload(event)" class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer" />
       <div class="flex justify-between pt-2">
@@ -252,96 +255,46 @@
   </div>
 
   <script>
-    // 1. 核对后的声优事务所信息
-    const RAW_SEIYUU_META = {
-      "川村玲奈": { agency: "アイムエンタープライズ", url: "https://www.imenterprise.jp/profile.php?id=168" },
-      "薄井友里": { agency: "アイムエンタープライズ", url: "https://www.imenterprise.jp/profile.php?id=102" },
-      "小鹿なお": { agency: "アイムエンタープライズ", url: "https://www.imenterprise.jp/" },
-      "本渡楓": { agency: "アイムエンタープライズ", url: "https://www.imenterprise.jp/" },
-      "稲垣好": { agency: "アイムエンタープライズ", url: "https://www.imenterprise.jp/" },
-      "岡咲美保": { agency: "アイムエンタープライズ", url: "https://www.imenterprise.jp/" },
-      "関根瞳": { agency: "アイムエンタープライズ", url: "https://www.imenterprise.jp/" },
-      "飯田ヒカル": { agency: "ラクーンドッグ", url: "https://www.raccoon-dog.co.jp/" },
-      "浅見香月": { agency: "ラクーンドッグ", url: "https://www.raccoon-dog.co.jp/" },
-      "石見舞菜香": { agency: "ラクーンドッグ", url: "https://www.raccoon-dog.co.jp/" },
-      "長月あおい": { agency: "ラクーンドッグ", url: "https://www.raccoon-dog.co.jp/" },
-      "天音ゆかり": { agency: "ラクーンドッグ", url: "https://www.raccoon-dog.co.jp/" },
-      "鬼頭明里": { agency: "ラクーンドッグ", url: "https://www.raccoon-dog.co.jp/" },
-      "長谷川育美": { agency: "ラクーンドッグ", url: "https://www.raccoon-dog.co.jp/" },
-      "花岩香奈": { agency: "東京俳優生活協同組合 (俳協)", url: "https://haikyo.co.jp/" },
-      "湊みや": { agency: "東京俳優生活協同組合 (俳協)", url: "https://haikyo.co.jp/" },
-      "紫月杏朱彩": { agency: "東京俳優生活協同組合 (俳協)", url: "https://haikyo.co.jp/" },
-      "和氣あず未": { agency: "東京俳優生活協同組合 (俳協)", url: "https://haikyo.co.jp/" },
-      "百瀬帆南": { agency: "東京俳優生活協同組合 (俳協)", url: "https://haikyo.co.jp/" },
-      "伊藤舞音": { agency: "ケッケコーポレーション", url: "https://www.kekke.co.jp/" },
-      "七瀬つむぎ": { agency: "ホーリーピーク", url: "https://holypeak.com/" },
-      "鈴木みのり": { agency: "青二プロダクション", url: "https://www.aoni.co.jp/" },
-      "春日さくら": { agency: "青二プロダクション", url: "https://www.aoni.co.jp/" },
-      "山根綺": { agency: "青二プロダクション", url: "https://www.aoni.co.jp/" },
-      "東山奈央": { agency: "インテンション", url: "https://intention-k.com/" },
-      "富田美憂": { agency: "アミューズ", url: "https://www.amuse.co.jp/" },
-      "前田佳織里": { agency: "アミューズ", url: "https://www.amuse.co.jp/" },
-      "野中ここな": { agency: "アミューズ", url: "https://www.amuse.co.jp/" },
-      "小原好美": { agency: "大沢事務所", url: "https://osawa-inc.co.jp/" },
-      "内山夕実": { agency: "大沢事務所", url: "https://osawa-inc.co.jp/" },
-      "上田麗奈": { agency: "81プロデュース", url: "https://www.81produce.co.jp/" },
-      "高橋李依": { agency: "81プロデュース", url: "https://www.81produce.co.jp/" },
-      "三波春香": { agency: "81プロデュース", url: "https://www.81produce.co.jp/" },
-      "宮本侑芽": { agency: "劇団ひまわり", url: "https://www.himawari.net/" },
-      "桑原由気": { agency: "マウスプロモーション", url: "https://mausu.net/" },
-      "高田憂希": { agency: "マウスプロモーション", url: "https://mausu.net/" },
-      "楠木ともり": { agency: "ソニー・ミュージックアーティスツ", url: "https://www.sma.co.jp/" },
-      "春咲暖": { agency: "ソニー・ミュージックアーティスツ", url: "https://www.sma.co.jp/" },
-      "陽高真白": { agency: "ソニー・ミュージックアーティスツ", url: "https://www.sma.co.jp/" },
-      "市ノ瀬加那": { agency: "シグマ・セブン", url: "https://sigma7.co.jp/" },
-      "花井美春": { agency: "IAMエージェンシー", url: "https://www.iam.tv/" },
-      "伊瀬茉莉也": { agency: "アクロスエンタテインメント", url: "https://across-ent.com/" },
-      "本村玲奈": { agency: "アクロスエンタテインメント", url: "https://across-ent.com/" },
-      "松田彩音": { agency: "リマックス", url: "https://remax-web.jp/" },
-      "咲川ひなの": { agency: "ステイラック", url: "https://stay-luck.com/" },
-      "花守ゆみり": { agency: "tomorrow jam", url: "https://ja.wikipedia.org/wiki/%E8%8A%B1%E5%AE%88%E3%82%86%E3%81%BF%E3%82%8A" },
-      "瀬戸麻沙美": { agency: "StarCrew", url: "https://starcrew.co.jp/" },
-      "伊藤美来": { agency: "スタイルキューブ", url: "https://www.stylecube.jp/" },
-      "鈴代紗弓": { agency: "アーツビジョン", url: "https://www.artsvision.co.jp/" },
-      "立花日菜": { agency: "アーツビジョン", url: "https://www.artsvision.co.jp/" },
-      "青木陽菜": { agency: "響", url: "https://hibiki-cast.jp/" }
-    };
-
-    const SEIYUU_META = {};
-    Object.keys(RAW_SEIYUU_META).forEach(k => {
-      SEIYUU_META[k.replace(/\s+/g, "")] = RAW_SEIYUU_META[k];
-    });
-
-    function getSeiyuuMeta(name) {
-      const key = (name || "").replace(/\s+/g, "");
-      return SEIYUU_META[key] || null;
-    }
-
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[m]);
-    }
-
-    function escapeJsStr(str) {
-      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-    }
-
-    // 2. 全局状态
+    const RAW_BASE = "https://raw.githubusercontent.com/Naoneru/naoneru-events/main/";
     const TODAY = new Date().toISOString().slice(0, 10);
+
     let ALL_EVENTS = [];
+    let ACTORS_META = {};
     let currentTab = "overview";
-    let currentMode = "attended";
+    let currentMode = "all"; // 默认：全部 (含予定)
     let currentYear = "ALL";
     let currentRankMode = "all";
     let trendChartInstance = null;
+    let agencyChartInstance = null;
 
     const DEFAULT_OSHI = ["川村玲奈", "飯田ヒカル", "花岩香奈", "湊みや", "七瀬つむぎ", "薄井友里", "東山奈央", "鈴木みのり", "富田美憂", "本渡楓", "小原好美"];
     let oshiList = JSON.parse(localStorage.getItem("naoneru_oshi") || "null") || DEFAULT_OSHI;
     let customImages = JSON.parse(localStorage.getItem("naoneru_images") || "{}");
 
-    function saveOshi() {
-      localStorage.setItem("naoneru_oshi", JSON.stringify(oshiList));
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
+    }
+    function escapeJsStr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function getActorMeta(name) {
+      if (!name) return null;
+      if (ACTORS_META[name]) return ACTORS_META[name];
+      const clean = name.replace(/\s+/g, "");
+      for (const k in ACTORS_META) {
+        if (k.replace(/\s+/g, "") === clean) return ACTORS_META[k];
+      }
+      return null;
+    }
+
+    function getActorAvatarUrl(name) {
+      if (customImages["seiyuu:" + name]) return customImages["seiyuu:" + name];
+      const meta = getActorMeta(name);
+      if (meta && meta.avatar) {
+        return meta.avatar.startsWith("http") ? meta.avatar : (RAW_BASE + encodeURI(meta.avatar));
+      }
+      return "";
     }
 
     function isOshi(name) {
@@ -352,28 +305,23 @@
     function toggleOshi(name, event) {
       if (event) event.stopPropagation();
       const clean = name.replace(/\s+/g, "");
-      if (isOshi(name)) {
-        oshiList = oshiList.filter(o => o.replace(/\s+/g, "") !== clean);
-      } else {
-        oshiList.push(clean);
-      }
-      saveOshi();
+      if (isOshi(name)) oshiList = oshiList.filter(o => o.replace(/\s+/g, "") !== clean);
+      else oshiList.push(clean);
+      localStorage.setItem("naoneru_oshi", JSON.stringify(oshiList));
       renderAll();
-      if (!document.getElementById("oshiModal").classList.contains("hidden")) {
-        renderOshiModalList();
-      }
+      if (!document.getElementById("oshiModal").classList.contains("hidden")) renderOshiModalList();
     }
 
-    // 3. 数据加载（直接拉取 GitHub Raw data.json）
     async function loadData() {
       const badge = document.getElementById("statusBadge");
       const updatedEl = document.getElementById("updatedAtText");
       try {
-        const res = await fetch("https://raw.githubusercontent.com/Naoneru/naoneru-events/main/data.json?t=" + Date.now());
+        const res = await fetch(RAW_BASE + "data.json?t=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         if (data && Array.isArray(data.events) && data.events.length > 0) {
           ALL_EVENTS = data.events;
+          ACTORS_META = data.actors || {};
           badge.className = "text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
           badge.textContent = "● Live: data.json";
           if (data.updatedAt) updatedEl.textContent = "最近同步：" + data.updatedAt;
@@ -386,15 +334,14 @@
         if (cached) {
           const data = JSON.parse(cached);
           ALL_EVENTS = data.events || [];
+          ACTORS_META = data.actors || {};
           badge.className = "text-xs px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30";
           badge.textContent = "● 本地导入数据";
-          initUI();
         } else {
           badge.className = "text-xs px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30";
           badge.textContent = "● 数据加载失败";
-          ALL_EVENTS = [];
-          initUI();
         }
+        initUI();
       }
     }
 
@@ -414,31 +361,19 @@
       renderAll();
     }
 
-    function setMode(mode) {
-      currentMode = mode;
-      updateModeButtons();
-      renderAll();
-    }
-
+    function setMode(mode) { currentMode = mode; updateModeButtons(); renderAll(); }
     function updateModeButtons() {
-      ["attended", "all", "upcoming"].forEach(m => {
-        const el = document.getElementById("btn-mode-" + m);
-        el.className = m === currentMode
+      ["all", "attended", "upcoming"].forEach(m => {
+        document.getElementById("btn-mode-" + m).className = m === currentMode
           ? "px-3 py-1.5 rounded-lg font-medium transition pill-active"
           : "px-3 py-1.5 rounded-lg font-medium transition text-zinc-400 hover:text-white";
       });
     }
 
-    function setYear(year) {
-      currentYear = year;
-      renderYearPills();
-      renderAll();
-    }
-
+    function setYear(year) { currentYear = year; renderYearPills(); renderAll(); }
     function renderYearPills() {
       const years = Array.from(new Set(ALL_EVENTS.map(e => (e.date || "").slice(0, 4)).filter(Boolean))).sort((a, b) => b.localeCompare(a));
-      const list = ["ALL", ...years];
-      document.getElementById("yearPills").innerHTML = list.map(y => `
+      document.getElementById("yearPills").innerHTML = ["ALL", ...years].map(y => `
         <button onclick="setYear('${y}')" class="px-3 py-1 rounded-full text-xs font-medium border transition ${
           currentYear === y ? "pill-active" : "glass text-zinc-400 hover:text-white"
         }">${y === "ALL" ? "全部年份" : y}</button>
@@ -453,21 +388,15 @@
       updateTabButtons();
       renderAll();
     }
-
     function updateTabButtons() {
       ["overview", "seiyuu", "venues", "timeline"].forEach(t => {
-        const el = document.getElementById("tab-" + t);
-        el.className = t === currentTab
+        document.getElementById("tab-" + t).className = t === currentTab
           ? "px-4 py-2 rounded-xl text-sm font-medium transition pill-active"
           : "px-4 py-2 rounded-xl text-sm font-medium glass text-zinc-300 hover:text-white transition";
       });
     }
 
-    function setRankMode(mode) {
-      currentRankMode = mode;
-      renderOverview();
-    }
-
+    function setRankMode(mode) { currentRankMode = mode; renderOverview(); }
     function renderAll() {
       if (currentTab === "overview") renderOverview();
       if (currentTab === "seiyuu") renderSeiyuuGrid();
@@ -475,53 +404,78 @@
       if (currentTab === "timeline") renderTimeline();
     }
 
-    // 4. 打开声优详情弹窗（显示全部参战活动）
+    // 声优详情弹窗
     function openSeiyuuDetail(name) {
       const cleanTarget = (name || "").replace(/\s+/g, "");
-      const meta = getSeiyuuMeta(name);
+      const meta = getActorMeta(name);
       const events = getFilteredEvents().filter(ev =>
         (ev.cast || []).some(c => c.replace(/\s+/g, "") === cleanTarget)
       ).sort((a, b) => b.date.localeCompare(a.date));
 
-      const img = customImages["seiyuu:" + name];
+      const img = getActorAvatarUrl(name);
       document.getElementById("detailAvatar").innerHTML = img
-        ? `<img src="${escapeHtml(img)}" class="w-full h-full object-cover" />`
+        ? `<img src="${escapeHtml(img)}" onerror="this.remove()" class="w-full h-full object-cover" />`
         : escapeHtml(name.slice(0, 1));
       document.getElementById("detailName").textContent = name;
       document.getElementById("detailCountBadge").textContent = `共 ${events.length} 场`;
-      document.getElementById("detailAgency").innerHTML = meta
-        ? `${escapeHtml(meta.agency)} · <a href="${meta.url}" target="_blank" rel="noopener" class="text-indigo-300 hover:underline">事务所官网 ↗</a>`
-        : "事务所未收录";
 
+      const links = [];
+      if (meta && meta.agency) links.push(escapeHtml(meta.agency));
+      if (meta && meta.official_url) links.push(`<a href="${escapeHtml(meta.official_url)}" target="_blank" rel="noopener" class="text-indigo-300 hover:underline">公式页 ↗</a>`);
+      if (meta && meta.wiki_url) links.push(`<a href="${escapeHtml(meta.wiki_url)}" target="_blank" rel="noopener" class="text-zinc-400 hover:text-white">Wiki ↗</a>`);
+      document.getElementById("detailSub").innerHTML = links.length ? links.join(" · ") : "待同步维基百科信息";
+
+      renderDetailEvents(events);
+    }
+
+    // 场馆详情弹窗
+    function openVenueDetail(venue) {
+      const events = getFilteredEvents().filter(ev => (ev.venue || "会場未定") === venue)
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const region = events.length ? (events[0].prefecture || "その他") : "その他";
+
+      document.getElementById("detailAvatar").innerHTML = "🏛️";
+      document.getElementById("detailName").textContent = venue;
+      document.getElementById("detailCountBadge").textContent = `打卡 ${events.length} 次`;
+      document.getElementById("detailSub").innerHTML = `${escapeHtml(region)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}" target="_blank" rel="noopener" class="text-emerald-300 hover:underline">Google Maps ↗</a>`;
+
+      renderDetailEvents(events, true);
+    }
+
+    function renderDetailEvents(events, showCast = false) {
       const modeLabel = currentMode === "attended" ? "已参战" : currentMode === "upcoming" ? "参加予定" : "全部 (含予定)";
       document.getElementById("detailFilterNote").textContent = `当前筛选：${modeLabel} / ${currentYear === "ALL" ? "全部年份" : currentYear + "年"}`;
 
       document.getElementById("detailEventsList").innerHTML = events.length ? events.map(ev => `
-        <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" class="block rounded-xl bg-zinc-900/70 hover:bg-zinc-800/90 border border-white/5 hover:border-indigo-500/40 p-3.5 transition">
+        <div class="rounded-xl bg-zinc-900/70 hover:bg-zinc-800/90 border border-white/5 hover:border-indigo-500/40 p-3.5 transition">
           <div class="flex items-center justify-between gap-2 text-xs text-zinc-400">
             <div class="flex items-center gap-2 min-w-0">
               <span class="font-mono text-indigo-300 font-semibold shrink-0">${escapeHtml(ev.date)}</span>
               <span class="px-1.5 py-0.5 rounded bg-white/5 text-zinc-300 shrink-0">${escapeHtml(ev.prefecture || "その他")}</span>
               <span class="truncate">${escapeHtml(ev.venue)}</span>
             </div>
-            <span class="text-zinc-500 shrink-0">↗</span>
+            <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 shrink-0">EN ↗</a>
           </div>
-          <div class="text-sm font-medium text-zinc-100 mt-1.5 leading-snug">${escapeHtml(ev.title)}</div>
-        </a>
+          <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" class="block text-sm font-medium text-zinc-100 hover:text-indigo-300 mt-1.5 leading-snug">${escapeHtml(ev.title)}</a>
+          ${showCast && ev.cast && ev.cast.length ? `
+            <div class="flex flex-wrap gap-1 mt-2">
+              ${ev.cast.map(c => `<button onclick="openSeiyuuDetail('${escapeJsStr(c)}')" class="text-[11px] px-1.5 py-0.5 rounded bg-white/5 hover:bg-indigo-500/30 text-zinc-300">${escapeHtml(c)}</button>`).join("")}
+            </div>
+          ` : ""}
+        </div>
       `).join("") : `<div class="text-center text-zinc-500 py-8 text-sm">当前筛选条件下暂无活动记录</div>`;
 
-      const modal = document.getElementById("seiyuuDetailModal");
+      const modal = document.getElementById("detailModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
     }
 
-    function closeSeiyuuDetail() {
-      const modal = document.getElementById("seiyuuDetailModal");
+    function closeDetailModal() {
+      const modal = document.getElementById("detailModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
     }
 
-    // 5. 数据总览渲染
     function renderOverview() {
       const events = getFilteredEvents();
       const seiyuuMap = new Map();
@@ -539,10 +493,10 @@
           const name = c.trim();
           if (!name) return;
           seiyuuMap.set(name, (seiyuuMap.get(name) || 0) + 1);
-          const meta = getSeiyuuMeta(name);
-          if (meta) {
+          const meta = getActorMeta(name);
+          if (meta && meta.agency) {
             if (!agencyMap.has(meta.agency)) {
-              agencyMap.set(meta.agency, { count: 0, url: meta.url, actors: new Map() });
+              agencyMap.set(meta.agency, { count: 0, actors: new Map() });
             }
             const ag = agencyMap.get(meta.agency);
             ag.count += 1;
@@ -560,15 +514,12 @@
       document.getElementById("rank-btn-oshi").className = "px-3 py-1.5 rounded-lg font-medium transition " + (currentRankMode === "oshi" ? "pill-active" : "text-zinc-400 hover:text-white");
 
       let seiyuuRank = Array.from(seiyuuMap.entries()).sort((a, b) => b[1] - a[1]);
-      if (currentRankMode === "oshi") {
-        seiyuuRank = seiyuuRank.filter(([name]) => isOshi(name));
-      } else {
-        seiyuuRank = seiyuuRank.slice(0, 15);
-      }
+      if (currentRankMode === "oshi") seiyuuRank = seiyuuRank.filter(([name]) => isOshi(name));
+      else seiyuuRank = seiyuuRank.slice(0, 15);
 
       const maxSeiyuu = seiyuuRank.length ? seiyuuRank[0][1] : 1;
       document.getElementById("seiyuuRankList").innerHTML = seiyuuRank.length ? seiyuuRank.map(([name, count], idx) => {
-        const meta = getSeiyuuMeta(name);
+        const meta = getActorMeta(name);
         const pct = Math.max(6, Math.round((count / maxSeiyuu) * 100));
         const rankColor = idx === 0 ? "bg-amber-400 text-zinc-950" : idx === 1 ? "bg-zinc-300 text-zinc-950" : idx === 2 ? "bg-amber-700 text-white" : "bg-zinc-800 text-zinc-400";
         return `
@@ -577,30 +528,30 @@
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-5 h-5 rounded-md text-xs font-bold flex items-center justify-center shrink-0 ${rankColor}">${idx + 1}</span>
                 <span class="font-medium truncate group-hover:text-indigo-300 transition">${escapeHtml(name)}</span>
-                ${meta ? `<span class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-zinc-400 border border-white/10 truncate">${escapeHtml(meta.agency)}</span>` : ""}
+                ${meta && meta.agency ? `<span class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-zinc-400 border border-white/10 truncate">${escapeHtml(meta.agency)}</span>` : ""}
               </div>
               <span class="text-xs font-semibold text-indigo-300 shrink-0 ml-2">${count} 场 →</span>
             </div>
             <div class="h-1.5 rounded-full bg-zinc-800/80 overflow-hidden">
-              <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-pink-500 group-hover:opacity-90" style="width:${pct}%"></div>
+              <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-pink-500" style="width:${pct}%"></div>
             </div>
           </div>
         `;
       }).join("") : `<div class="text-sm text-zinc-500 py-8 text-center">暂无数据</div>`;
 
-      // 场馆 TOP 10
+      // 场馆 TOP 10（可点击看详情）
       const venueRank = Array.from(venueMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10);
       const maxVenue = venueRank.length ? venueRank[0][1] : 1;
       document.getElementById("venueRankList").innerHTML = venueRank.length ? venueRank.map(([name, count], idx) => {
         const pct = Math.max(6, Math.round((count / maxVenue) * 100));
         return `
-          <div class="space-y-1">
+          <div onclick="openVenueDetail('${escapeJsStr(name)}')" class="space-y-1 cursor-pointer group">
             <div class="flex items-center justify-between text-sm">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-5 h-5 rounded-md bg-zinc-800 text-zinc-400 text-xs font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-                <span class="truncate">${escapeHtml(name)}</span>
+                <span class="truncate group-hover:text-emerald-300 transition">${escapeHtml(name)}</span>
               </div>
-              <span class="text-xs font-semibold text-emerald-300 shrink-0 ml-2">${count} 次</span>
+              <span class="text-xs font-semibold text-emerald-300 shrink-0 ml-2">${count} 次 →</span>
             </div>
             <div class="h-1.5 rounded-full bg-zinc-800/80 overflow-hidden">
               <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500" style="width:${pct}%"></div>
@@ -628,14 +579,15 @@
         `;
       }).join("");
 
-      // 事务所分布（列出具体声优名单，点击声优弹出详情）
+      // 事务所分布 + 柱状图
       const agencyRank = Array.from(agencyMap.entries()).sort((a, b) => b[1].count - a[1].count);
+      renderAgencyChart(agencyRank.slice(0, 12));
       document.getElementById("agencyGrid").innerHTML = agencyRank.length ? agencyRank.map(([agency, info]) => {
         const sortedActors = Array.from(info.actors.entries()).sort((a, b) => b[1] - a[1]);
         return `
           <div class="glass rounded-xl p-4 flex flex-col gap-2.5">
             <div class="flex items-start justify-between gap-2">
-              <a href="${info.url}" target="_blank" rel="noopener" class="text-sm font-semibold text-zinc-100 hover:text-indigo-300 transition leading-snug">
+              <a href="https://ja.wikipedia.org/wiki/${encodeURIComponent(agency)}" target="_blank" rel="noopener" class="text-sm font-semibold text-zinc-100 hover:text-indigo-300 transition leading-snug">
                 ${escapeHtml(agency)} ↗
               </a>
               <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 shrink-0 font-semibold">${info.count} 人次</span>
@@ -649,12 +601,12 @@
             </div>
           </div>
         `;
-      }).join("") : `<div class="text-xs text-zinc-500 col-span-full py-4 text-center">暂无已收录事务所数据</div>`;
+      }).join("") : `<div class="text-xs text-zinc-500 col-span-full py-4 text-center">请先在 GitHub Actions 运行一次新脚本以从维基百科同步事务所信息</div>`;
 
-      renderChart(events);
+      renderTrendChart(events);
     }
 
-    function renderChart(events) {
+    function renderTrendChart(events) {
       try {
         const ctx = document.getElementById("trendChart");
         if (!ctx || typeof Chart === "undefined") return;
@@ -664,48 +616,64 @@
         if (currentYear === "ALL") {
           document.getElementById("chartTitle").textContent = "📈 历年参战趋势";
           const map = {};
-          events.forEach(e => {
-            const y = (e.date || "").slice(0, 4);
-            if (y) map[y] = (map[y] || 0) + 1;
-          });
+          events.forEach(e => { const y = (e.date || "").slice(0, 4); if (y) map[y] = (map[y] || 0) + 1; });
           labels = Object.keys(map).sort();
           values = labels.map(y => map[y]);
         } else {
           document.getElementById("chartTitle").textContent = `📈 ${currentYear} 年月度参战趋势`;
           labels = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
           values = new Array(12).fill(0);
-          events.forEach(e => {
-            const m = parseInt((e.date || "").slice(5, 7), 10);
-            if (m >= 1 && m <= 12) values[m - 1]++;
-          });
+          events.forEach(e => { const m = parseInt((e.date || "").slice(5, 7), 10); if (m >= 1 && m <= 12) values[m - 1]++; });
         }
 
         trendChartInstance = new Chart(ctx, {
           type: "bar",
           data: {
             labels,
+            datasets: [{ label: "场次", data: values, backgroundColor: "rgba(99, 102, 241, 0.75)", borderColor: "rgba(129, 140, 248, 1)", borderWidth: 1, borderRadius: 6 }]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: "#a1a1aa", font: { size: 11 } } },
+              y: { beginAtZero: true, grid: { color: "rgba(255,255,255,0.06)" }, ticks: { color: "#a1a1aa" } }
+            }
+          }
+        });
+      } catch (e) { console.error(e); }
+    }
+
+    function renderAgencyChart(topAgencies) {
+      try {
+        const ctx = document.getElementById("agencyChart");
+        if (!ctx || typeof Chart === "undefined") return;
+        if (agencyChartInstance) agencyChartInstance.destroy();
+        if (!topAgencies.length) return;
+
+        agencyChartInstance = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: topAgencies.map(([name]) => name.length > 10 ? name.slice(0, 10) + "…" : name),
             datasets: [{
-              label: "场次",
-              data: values,
-              backgroundColor: "rgba(99, 102, 241, 0.75)",
-              borderColor: "rgba(129, 140, 248, 1)",
+              label: "参战人次",
+              data: topAgencies.map(([, info]) => info.count),
+              backgroundColor: "rgba(236, 72, 153, 0.7)",
+              borderColor: "rgba(244, 114, 182, 1)",
               borderWidth: 1,
               borderRadius: 6
             }]
           },
           options: {
-            responsive: true,
-            maintainAspectRatio: false,
+            responsive: true, maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-              x: { grid: { display: false }, ticks: { color: "#a1a1aa", font: { size: 11 } } },
-              y: { beginAtZero: true, grid: { color: "rgba(255,255,255,0.06)" }, ticks: { color: "#a1a1aa", stepSize: 5 } }
+              x: { grid: { display: false }, ticks: { color: "#d4d4d8", font: { size: 11 } } },
+              y: { beginAtZero: true, grid: { color: "rgba(255,255,255,0.06)" }, ticks: { color: "#a1a1aa" } }
             }
           }
         });
-      } catch (e) {
-        console.error("Chart error:", e);
-      }
+      } catch (e) { console.error(e); }
     }
 
     function jumpToRegion(reg) {
@@ -714,44 +682,40 @@
       renderVenueGrid();
     }
 
-    // 6. 声优图鉴（点击卡片查看参战详情）
     function renderSeiyuuGrid() {
       const events = getFilteredEvents();
       const q = (document.getElementById("seiyuuSearch").value || "").trim().toLowerCase();
       const onlyOshi = document.getElementById("seiyuuOnlyOshi").checked;
       const map = new Map();
-      events.forEach(ev => (ev.cast || []).forEach(c => {
-        const name = c.trim();
-        if (name) map.set(name, (map.get(name) || 0) + 1);
-      }));
+      events.forEach(ev => (ev.cast || []).forEach(c => { const n = c.trim(); if (n) map.set(n, (map.get(n) || 0) + 1); }));
 
       let list = Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
       if (onlyOshi) list = list.filter(([n]) => isOshi(n));
       if (q) {
         list = list.filter(([n]) => {
-          const meta = getSeiyuuMeta(n);
-          return n.toLowerCase().includes(q) || (meta && meta.agency.toLowerCase().includes(q));
+          const meta = getActorMeta(n);
+          return n.toLowerCase().includes(q) || (meta && (meta.agency || "").toLowerCase().includes(q));
         });
       }
 
       document.getElementById("seiyuuGrid").innerHTML = list.map(([name, count]) => {
-        const meta = getSeiyuuMeta(name);
+        const meta = getActorMeta(name);
         const oshi = isOshi(name);
-        const img = customImages["seiyuu:" + name];
+        const img = getActorAvatarUrl(name);
         return `
           <div onclick="openSeiyuuDetail('${escapeJsStr(name)}')" class="glass glass-hover rounded-2xl p-4 flex items-center gap-3.5 transition cursor-pointer">
-            <div onclick="setCustomImage('seiyuu:${escapeJsStr(name)}', event)" title="点击设置头像链接" class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/30 to-pink-500/30 border border-white/10 flex items-center justify-center font-bold text-lg shrink-0 overflow-hidden hover:border-indigo-400 transition">
-              ${img ? `<img src="${escapeHtml(img)}" class="w-full h-full object-cover" />` : escapeHtml(name.slice(0, 1))}
+            <div onclick="setCustomImage('seiyuu:${escapeJsStr(name)}', event)" title="点击自定义头像链接" class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/30 to-pink-500/30 border border-white/10 flex items-center justify-center font-bold text-lg shrink-0 overflow-hidden hover:border-indigo-400 transition">
+              ${img ? `<img src="${escapeHtml(img)}" onerror="this.remove()" class="w-full h-full object-cover" />` : escapeHtml(name.slice(0, 1))}
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <div class="font-semibold text-sm truncate">${escapeHtml(name)}</div>
                 <button onclick="toggleOshi('${escapeJsStr(name)}', event)" class="text-base leading-none">${oshi ? "💖" : "🤍"}</button>
               </div>
-              <div class="text-xs text-zinc-400 truncate mt-0.5">${meta ? escapeHtml(meta.agency) : "事务所未收录"}</div>
+              <div class="text-xs text-zinc-400 truncate mt-0.5">${meta && meta.agency ? escapeHtml(meta.agency) : "事务所待同步"}</div>
               <div class="flex items-center justify-between mt-2 text-xs">
                 <span class="text-indigo-300 font-semibold">${count} 场 · 看详情</span>
-                ${meta ? `<a href="${meta.url}" onclick="event.stopPropagation()" target="_blank" rel="noopener" class="text-zinc-400 hover:text-white underline">官网 ↗</a>` : ""}
+                ${meta && meta.official_url ? `<a href="${escapeHtml(meta.official_url)}" onclick="event.stopPropagation()" target="_blank" rel="noopener" class="text-zinc-400 hover:text-white underline">官网 ↗</a>` : ""}
               </div>
             </div>
           </div>
@@ -759,7 +723,6 @@
       }).join("") || `<div class="col-span-full text-center text-zinc-500 py-10">没有找到匹配的声优</div>`;
     }
 
-    // 7. 场馆图鉴
     function renderVenueGrid() {
       const events = getFilteredEvents();
       const map = new Map();
@@ -785,7 +748,7 @@
       if (q) list = list.filter(([v, info]) => v.toLowerCase().includes(q) || info.region.toLowerCase().includes(q));
 
       document.getElementById("venueGrid").innerHTML = list.map(([venue, info]) => `
-        <div class="glass glass-hover rounded-2xl p-4 flex flex-col justify-between gap-3 transition">
+        <div onclick="openVenueDetail('${escapeJsStr(venue)}')" class="glass glass-hover rounded-2xl p-4 flex flex-col justify-between gap-3 transition cursor-pointer">
           <div>
             <div class="flex items-start justify-between gap-2">
               <div class="font-semibold text-sm leading-snug">${escapeHtml(venue)}</div>
@@ -793,14 +756,13 @@
             </div>
           </div>
           <div class="flex items-center justify-between text-xs pt-2 border-t border-white/5">
-            <span class="text-indigo-300 font-semibold">打卡 ${info.count} 次</span>
-            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}" target="_blank" rel="noopener" class="text-zinc-400 hover:text-white">Google Maps ↗</a>
+            <span class="text-indigo-300 font-semibold">打卡 ${info.count} 次 · 看活动</span>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}" onclick="event.stopPropagation()" target="_blank" rel="noopener" class="text-zinc-400 hover:text-white">Google Maps ↗</a>
           </div>
         </div>
       `).join("") || `<div class="col-span-full text-center text-zinc-500 py-10">没有找到匹配的场馆</div>`;
     }
 
-    // 8. 参战时间轴
     function renderTimeline() {
       const events = getFilteredEvents();
       const q = (document.getElementById("timelineSearch").value || "").trim().toLowerCase();
@@ -818,7 +780,7 @@
               <span class="font-mono text-indigo-300 font-semibold">${escapeHtml(ev.date)}</span>
               <span>·</span>
               <span class="px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">${escapeHtml(ev.prefecture || "その他")}</span>
-              <span class="truncate">${escapeHtml(ev.venue)}</span>
+              <button onclick="openVenueDetail('${escapeJsStr(ev.venue)}')" class="truncate hover:text-emerald-300 transition">${escapeHtml(ev.venue)}</button>
             </div>
             <div class="font-semibold text-sm sm:text-base">
               <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" class="hover:text-indigo-300 transition">${escapeHtml(ev.title)} ↗</a>
@@ -831,10 +793,9 @@
       `).join("") || `<div class="text-center text-zinc-500 py-10">暂无匹配活动</div>`;
     }
 
-    // 9. 弹窗与自定义头像
     function setCustomImage(key, event) {
       if (event) event.stopPropagation();
-      const url = prompt("请输入图片链接 URL（留空则清除）：", customImages[key] || "");
+      const url = prompt("请输入图片链接 URL（留空则恢复自动抓取）：", customImages[key] || "");
       if (url === null) return;
       if (url.trim()) customImages[key] = url.trim();
       else delete customImages[key];
@@ -847,12 +808,10 @@
       document.getElementById("oshiModal").classList.add("flex");
       renderOshiModalList();
     }
-
     function closeOshiModal() {
       document.getElementById("oshiModal").classList.add("hidden");
       document.getElementById("oshiModal").classList.remove("flex");
     }
-
     function renderOshiModalList() {
       const q = (document.getElementById("oshiSearch").value || "").trim().toLowerCase();
       const set = new Set();
@@ -875,12 +834,10 @@
       document.getElementById("importModal").classList.remove("hidden");
       document.getElementById("importModal").classList.add("flex");
     }
-
     function closeImportModal() {
       document.getElementById("importModal").classList.add("hidden");
       document.getElementById("importModal").classList.remove("flex");
     }
-
     function handleFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
@@ -891,16 +848,14 @@
           if (!Array.isArray(data.events)) throw new Error("格式不正确");
           localStorage.setItem("naoneru_custom_data", JSON.stringify(data));
           ALL_EVENTS = data.events;
+          ACTORS_META = data.actors || {};
           document.getElementById("statusBadge").textContent = "● 本地导入数据";
           initUI();
           closeImportModal();
-        } catch (err) {
-          alert("导入失败：" + err.message);
-        }
+        } catch (err) { alert("导入失败：" + err.message); }
       };
       reader.readAsText(file);
     }
-
     function clearLocalOverride() {
       localStorage.removeItem("naoneru_custom_data");
       closeImportModal();
