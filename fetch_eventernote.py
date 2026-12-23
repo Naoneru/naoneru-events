@@ -21,6 +21,11 @@ HEADERS = {
     "Accept-Language": "ja,en-US;q=0.9,en;q=0.8"
 }
 
+# 维基百科 API 专用合规请求头，避免被 403 拦截
+WIKI_HEADERS = {
+    "User-Agent": "NaoneruEventArchive/1.0 (https://github.com/Naoneru/naoneru-events)"
+}
+
 PREF_KEYWORDS = {
     "東京": ["東京", "新宿", "渋谷", "SHIBUYA", "池袋", "秋葉原", "有明", "お台場", "科学技術館", "サイエンスホール", "武道館", "中野", "恵比寿", "浜離宮", "有楽町", "大手町", "神田", "赤坂", "六本木", "品川", "銀座", "豊洲", "日比谷", "代官山", "高田馬場", "三鷹", "下北沢", "浅草", "雷5656", "星陵", "全電通", "二子玉川", "光が丘", "羽田", "明治大学", "中央大学", "学習院", "専修大学", "高千穂大学", "多摩", "聖蹟桜ヶ丘", "錦糸町", "上野", "一ツ橋", "文化放送", "メディアプラス", "虎ノ門", "ニッショー", "麹町", "松涛", "歌舞伎町", "汐留", "書泉", "北とぴあ", "山野ホール", "証券会館", "丸ビル"],
     "神奈川": ["神奈川", "横浜", "川崎", "パシフィコ", "Kアリーナ", "カルッツ", "チネチッタ", "クラブチッタ", "赤レンガ", "ブルク13", "新都市ホール", "はまぎん", "チッタデッラ"],
@@ -57,20 +62,21 @@ def guess_prefecture(venue: str) -> str:
     return "その他"
 
 def fetch_event_detail_cast(ev_id: str) -> list:
-    """直接访问单场活动独立页面抓取精准声优列表，过滤页头页脚链接"""
+    """只从活动详情页正文区抓取声优，彻底隔离页头/页脚/侧边栏"""
     url = f"https://www.eventernote.com/events/{ev_id}"
     try:
         r = requests.get(url, headers=HEADERS, timeout=15)
         if r.status_code != 200:
             return []
         soup = BeautifulSoup(r.text, "html5lib")
-        # 剔除页头、页脚、导航栏和侧边栏
-        for tag in soup.select("header, footer, nav, aside, .gb_header, .gb_footer, #header, #footer"):
+        # 彻底移除所有页头、页脚、导航、侧边栏容器
+        for tag in soup.select('header, footer, nav, aside, [class*="header"], [class*="footer"], [id*="header"], [id*="footer"]'):
             tag.decompose()
+        # 优先锁定 Eventernote 详情页主内容区（Bootstrap span8 或演员列表块）
+        container = soup.select_one("div.gb_actors_list") or soup.select_one("div.span8") or soup
         cast = []
-        for a in soup.select('a[href*="/actors/"]'):
+        for a in container.select('a[href*="/actors/"]'):
             href = a.get("href", "")
-            # 只保留真实声优个人页链接（/actors/声优名/数字ID）
             if not re.search(r"/actors/[^/]+/\d+", href):
                 continue
             name = a.get_text(strip=True)
@@ -94,13 +100,14 @@ def fetch_wiki_actor_info(name: str) -> dict:
         "agency": "",
         "official_url": "",
         "wiki_url": f"https://ja.wikipedia.org/wiki/{quote(clean_name)}",
-        "avatar": ""
+        "avatar": "",
+        "wiki_v2": True
     }
     try:
         r = requests.get(
             "https://ja.wikipedia.org/w/api.php",
             params={"action": "parse", "page": clean_name, "prop": "text", "format": "json", "redirects": 1},
-            headers=HEADERS,
+            headers=WIKI_HEADERS,
             timeout=12
         )
         data = r.json()
@@ -165,7 +172,7 @@ def try_download_avatar(name: str, official_url: str) -> str:
     return ""
 
 def fetch_events():
-    print(f"1/3 正在抓取 Eventernote [{USERNAME}] 的活动列表（仅提取 ID、日期、标题、场馆）...")
+    print(f"1/3 正在抓取 Eventernote [{USERNAME}] 的活动列表...")
     raw_events = []
     seen_ids = set()
 
@@ -226,7 +233,7 @@ def fetch_events():
 
     print(f"共找到 {len(raw_events)} 场活动。")
 
-    # 2/3 从独立活动详情页并发拉取精准 cast（带本地缓存，下次秒速完成）
+    # 2/3 读取活动缓存，若检测到旧版页脚污染（田村ゆかり异常高频）则自动清空重抓
     events_cache = {}
     if os.path.exists(EVENTS_CACHE_FILE):
         try:
@@ -235,12 +242,13 @@ def fetch_events():
         except Exception:
             events_cache = {}
 
-    BAD_MARKERS = {"声優/アーティスト情報", "声優/アーティストを探す", "人気の声優/アーティストランキング"}
-    missing_ids = [
-        ev["id"] for ev in raw_events
-        if ev["id"] not in events_cache or any(m in events_cache[ev["id"]] for m in BAD_MARKERS)
-    ]
-    print(f"2/3 正在从独立活动页精准抓取声优名单（需新抓取 {len(missing_ids)} 场，已缓存 {len(raw_events) - len(missing_ids)} 场）...")
+    yukari_hits = sum(1 for c in events_cache.values() if isinstance(c, list) and "田村ゆかり" in c)
+    if yukari_hits > 100:
+        print("检测到旧缓存含页脚污染，正在自动清空并重新精准抓取...")
+        events_cache = {}
+
+    missing_ids = [ev["id"] for ev in raw_events if ev["id"] not in events_cache]
+    print(f"2/3 正在抓取独立活动页声优名单（需抓取 {len(missing_ids)} 场，已缓存 {len(raw_events) - len(missing_ids)} 场）...")
 
     if missing_ids:
         done = 0
@@ -267,7 +275,7 @@ def fetch_events():
 
     events.sort(key=lambda x: x["date"], reverse=True)
 
-    # 3/3 增量查询日文维基百科（事务所 & 官网头像）
+    # 3/3 清理旧版垃圾声优词条，并用合规请求头重查维基百科补全事务所
     actors_cache = {}
     if os.path.exists(ACTORS_CACHE_FILE):
         try:
@@ -276,9 +284,13 @@ def fetch_events():
         except Exception:
             actors_cache = {}
 
+    # 自动剔除不在当前真实活动名单中的所有垃圾词条
+    actors_cache = {k: v for k, v in actors_cache.items() if k in actor_counter}
+
     queried = 0
     for name, cnt in actor_counter.most_common():
-        if name not in actors_cache and queried < 60:
+        cached = actors_cache.get(name)
+        if (not cached or not cached.get("wiki_v2")) and queried < 60:
             info = fetch_wiki_actor_info(name)
             if info["official_url"]:
                 info["avatar"] = try_download_avatar(name, info["official_url"])
