@@ -251,7 +251,7 @@ def fetch_events():
         print("检测到旧缓存含页脚污染，正在自动清空并重新精准抓取...")
         events_cache = {}
 
-    missing_ids = [ev["id"] for ev in raw_events if ev["id"] not in events_cache]
+    missing_ids = [ev["id"] for ev in raw_events if not events_cache.get(ev["id"])]
     print(f"2/3 正在抓取独立活动页声优名单（需抓取 {len(missing_ids)} 场，已缓存 {len(raw_events) - len(missing_ids)} 场）...")
 
     if missing_ids:
