@@ -6,6 +6,7 @@
   <title>Naoneru's Event Archive</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     body {
       background: radial-gradient(circle at top left, #1e1b4b 0%, #09090b 45%, #020617 100%);
@@ -28,13 +29,75 @@
       color: #fff;
       border-color: transparent;
     }
+    .countdown-glow {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(236, 72, 153, 0.14));
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.12);
+    }
+    .jp-grid {
+      display: grid;
+      grid-template-columns: repeat(14, minmax(0, 1fr));
+      grid-template-rows: repeat(10, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .jp-tile {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      font-size: 9px;
+      line-height: 1.1;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .jp-tile:hover {
+      transform: scale(1.12);
+      z-index: 10;
+      filter: brightness(1.2);
+    }
+    .heatmap-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 11px);
+      gap: 3px;
+    }
+    .heatmap-cell {
+      width: 11px;
+      height: 11px;
+      border-radius: 2.5px;
+      transition: transform 0.12s ease;
+    }
+    .heatmap-cell:hover {
+      transform: scale(1.35);
+      outline: 1px solid rgba(255,255,255,0.6);
+    }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 999px; }
   </style>
 </head>
 <body class="antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+
+    <!-- Next Event Countdown Banner -->
+    <div id="countdownBanner" class="hidden countdown-glow rounded-2xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="countdownIcon" class="text-xl shrink-0">⏳</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap text-xs">
+            <span id="countdownLabel" class="font-semibold text-indigo-300">下一场参战倒计时</span>
+            <span id="countdownDate" class="font-mono text-zinc-300"></span>
+            <span id="countdownVenue" class="text-zinc-400 truncate"></span>
+          </div>
+          <a id="countdownTitle" href="#" target="_blank" rel="noopener" class="block text-sm sm:text-base font-bold text-white hover:text-pink-300 transition truncate mt-0.5"></a>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <div id="countdownDays" class="text-right"></div>
+      </div>
+    </div>
+
     <!-- Header -->
     <header class="glass rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
       <div class="flex items-center gap-4">
@@ -60,8 +123,11 @@
           <button onclick="setMode('attended')" id="btn-mode-attended" class="px-3 py-1.5 rounded-lg font-medium transition">已参战</button>
           <button onclick="setMode('upcoming')" id="btn-mode-upcoming" class="px-3 py-1.5 rounded-lg font-medium transition">参加予定</button>
         </div>
-        <button onclick="openImportModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white transition shadow-lg shadow-indigo-600/20">
-          ⚙️ 导入 / 同步
+        <button onclick="openPosterModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-gradient-to-r from-pink-600 to-indigo-600 hover:from-pink-500 hover:to-indigo-500 text-white transition shadow-lg shadow-pink-600/20">
+          📸 年度海报
+        </button>
+        <button onclick="openImportModal()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 transition">
+          ⚙️ 同步 / Repo
         </button>
       </div>
     </header>
@@ -99,7 +165,29 @@
         <div class="glass rounded-2xl p-5">
           <div class="text-xs text-zinc-400">远征地区数</div>
           <div id="kpi-regions" class="text-3xl font-bold mt-1 text-emerald-400">0</div>
-          <div class="text-xs text-zinc-500 mt-1">个都道府县 / 海外</div>
+          <div id="kpi-jp-progress" class="text-xs text-emerald-400/80 mt-1">日本制霸 0 / 47</div>
+        </div>
+      </div>
+
+      <!-- Heatmap Card -->
+      <div class="glass rounded-2xl p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-base font-semibold">🟩 参战热力图</h2>
+            <select id="heatmapYearSelect" onchange="renderHeatmap()" class="bg-zinc-900 border border-white/10 rounded-lg px-2.5 py-1 text-xs text-zinc-200 focus:outline-none focus:border-indigo-500"></select>
+            <span id="heatmapSummary" class="text-xs text-zinc-400"></span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-zinc-400">
+            <span>少</span>
+            <span class="w-2.5 h-2.5 rounded-sm bg-zinc-800/80"></span>
+            <span class="w-2.5 h-2.5 rounded-sm bg-indigo-500/60"></span>
+            <span class="w-2.5 h-2.5 rounded-sm bg-purple-500/85"></span>
+            <span class="w-2.5 h-2.5 rounded-sm bg-pink-500"></span>
+            <span>特种兵(3+)</span>
+          </div>
+        </div>
+        <div class="overflow-x-auto pb-1">
+          <div id="heatmapContainer" class="heatmap-grid w-max"></div>
         </div>
       </div>
 
@@ -129,24 +217,44 @@
         </div>
       </div>
 
-      <!-- Chart & Regions -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="glass rounded-2xl p-5 lg:col-span-2">
+      <!-- Achievements & Co-star Bonds -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold">🏅 参战成就与特种兵纪录</h2>
+            <span class="text-xs text-zinc-400">基于当前筛选动态解锁</span>
+          </div>
+          <div id="achievementsGrid" class="grid grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="glass rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold">🤝 最常同台羁绊 TOP 8</h2>
+            <span class="text-xs text-zinc-400">点击查看共同参战场次</span>
+          </div>
+          <div id="costarList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Japan 47-Prefecture Map & Trend Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="glass rounded-2xl p-5 lg:col-span-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-semibold">🗾 日本全国远征制霸地图</h2>
+            <span id="jpMapBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">0 / 47</span>
+          </div>
+          <div id="jpMapGrid" class="jp-grid w-full max-w-md mx-auto py-1"></div>
+          <div id="overseasRegions" class="flex flex-wrap gap-1.5 pt-2 border-t border-white/5"></div>
+        </div>
+
+        <div class="glass rounded-2xl p-5 lg:col-span-6 flex flex-col">
           <div class="flex items-center justify-between mb-4">
             <h2 id="chartTitle" class="text-base font-semibold">📈 历年参战趋势</h2>
             <span class="text-xs text-zinc-400">按年份 / 月份统计</span>
           </div>
-          <div class="h-64 relative">
+          <div class="flex-1 min-h-[260px] relative">
             <canvas id="trendChart"></canvas>
           </div>
-        </div>
-
-        <div class="glass rounded-2xl p-5">
-          <div class="flex items-center justify-between mb-4">
-            <h2 class="text-base font-semibold">🗺️ 远征地区分布</h2>
-            <span id="regionCountBadge" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">0 地区</span>
-          </div>
-          <div id="regionList" class="space-y-2.5 max-h-64 overflow-y-auto pr-1"></div>
         </div>
       </div>
 
@@ -188,14 +296,18 @@
 
     <!-- Timeline Tab -->
     <section id="view-timeline" class="hidden space-y-4">
-      <div class="glass rounded-2xl p-4">
-        <input id="timelineSearch" oninput="renderTimeline()" type="text" placeholder="搜索活动名称、场馆、声优或日期 (如 2026-12)..." class="bg-zinc-900/80 border border-white/10 rounded-xl px-4 py-2 text-sm w-full focus:outline-none focus:border-indigo-500" />
+      <div class="glass rounded-2xl p-4 flex flex-col sm:flex-row gap-3 justify-between">
+        <input id="timelineSearch" oninput="renderTimeline()" type="text" placeholder="搜索活动名称、场馆、声优、日期或个人 Repo..." class="bg-zinc-900/80 border border-white/10 rounded-xl px-4 py-2 text-sm w-full focus:outline-none focus:border-indigo-500" />
+        <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer shrink-0">
+          <input id="timelineOnlyNotes" onchange="renderTimeline()" type="checkbox" class="rounded bg-zinc-800 border-white/20 text-amber-500" />
+          只看已写 Repo (📝)
+        </label>
       </div>
       <div id="timelineList" class="space-y-3"></div>
     </section>
   </div>
 
-  <!-- Detail Modal (Seiyuu & Venue shared) -->
+  <!-- Detail Modal (Seiyuu / Venue / Region / Day / Co-star shared) -->
   <div id="detailModal" onclick="if(event.target===this) closeDetailModal()" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="glass rounded-2xl max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="p-5 border-b border-white/10 flex items-center justify-between gap-4">
@@ -206,7 +318,7 @@
               <h3 id="detailName" class="text-lg font-bold truncate"></h3>
               <span id="detailCountBadge" class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold"></span>
             </div>
-            <div id="detailSub" class="text-xs text-zinc-400 mt-0.5"></div>
+            <div id="detailSub" class="text-xs text-zinc-400 mt-0.5 flex items-center gap-2 flex-wrap"></div>
           </div>
         </div>
         <button onclick="closeDetailModal()" class="text-zinc-400 hover:text-white text-2xl leading-none px-1">&times;</button>
@@ -215,6 +327,68 @@
       <div class="p-4 border-t border-white/10 flex items-center justify-between">
         <div id="detailFilterNote" class="text-xs text-zinc-500"></div>
         <button onclick="closeDetailModal()" class="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Annual Summary Poster Modal -->
+  <div id="posterModal" onclick="if(event.target===this) closePosterModal()" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4 overflow-y-auto">
+    <div class="max-w-md w-full my-auto space-y-3">
+      <div id="posterCard" class="rounded-3xl p-6 text-white relative overflow-hidden border border-white/15 shadow-2xl" style="background: linear-gradient(160deg, #1e1b4b 0%, #09090b 52%, #1f102e 100%);">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <div>
+            <div class="text-[11px] tracking-widest uppercase text-indigo-300 font-semibold">Naoneru Event Archive</div>
+            <h2 id="posterTitle" class="text-2xl font-extrabold mt-0.5">2026 年度参战总结</h2>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center text-lg font-bold">N</div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 my-4 text-center">
+          <div class="rounded-xl bg-white/5 p-2.5 border border-white/10">
+            <div id="p-events" class="text-xl font-bold text-white">0</div>
+            <div class="text-[10px] text-zinc-400 mt-0.5">参战场次</div>
+          </div>
+          <div class="rounded-xl bg-white/5 p-2.5 border border-white/10">
+            <div id="p-seiyuu" class="text-xl font-bold text-pink-400">0</div>
+            <div class="text-[10px] text-zinc-400 mt-0.5">见面声优</div>
+          </div>
+          <div class="rounded-xl bg-white/5 p-2.5 border border-white/10">
+            <div id="p-venues" class="text-xl font-bold text-indigo-400">0</div>
+            <div class="text-[10px] text-zinc-400 mt-0.5">打卡场馆</div>
+          </div>
+          <div class="rounded-xl bg-white/5 p-2.5 border border-white/10">
+            <div id="p-regions" class="text-xl font-bold text-emerald-400">0</div>
+            <div class="text-[10px] text-zinc-400 mt-0.5">远征地区</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="text-xs font-semibold text-zinc-300 tracking-wide">🏆 见面最多声优 TOP 5</div>
+          <div id="posterTopSeiyuu" class="space-y-2"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-white/10">
+          <div>
+            <div class="text-[11px] font-semibold text-zinc-300 mb-1.5">🏛️ 最常打卡场馆</div>
+            <div id="posterTopVenues" class="space-y-1 text-xs text-zinc-300"></div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold text-zinc-300 mb-1.5">✨ 年度高光纪录</div>
+            <div id="posterHighlights" class="space-y-1 text-xs text-zinc-300"></div>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] text-zinc-500">
+          <span>@Naoneru · Eventernote Sync</span>
+          <span id="posterFooterDate"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="downloadPoster()" id="btnDownloadPoster" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-sm font-semibold text-white transition shadow-lg">
+          ⬇️ 下载高清 PNG 海报
+        </button>
+        <button onclick="closePosterModal()" class="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm text-zinc-200">关闭</button>
       </div>
     </div>
   </div>
@@ -236,19 +410,28 @@
     </div>
   </div>
 
-  <!-- Import Modal -->
+  <!-- Import & Notes Export Modal -->
   <div id="importModal" onclick="if(event.target===this) closeImportModal()" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
     <div class="glass rounded-2xl max-w-md w-full p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-semibold">⚙️ 导入 / 同步数据</h3>
+        <h3 class="font-semibold">⚙️ 数据同步与个人 Repo 备忘</h3>
         <button onclick="closeImportModal()" class="text-zinc-400 hover:text-white text-xl leading-none">&times;</button>
       </div>
-      <p class="text-xs text-zinc-400 leading-relaxed">
-        当前默认实时拉取 GitHub 仓库的 <code class="text-indigo-300">data.json</code> 与 <code class="text-indigo-300">avatars/</code> 头像。你也可以手动上传本地 <code class="text-indigo-300">data.json</code> 文件进行预览。
-      </p>
-      <input type="file" id="fileInput" accept=".json" onchange="handleFileUpload(event)" class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer" />
+      <div class="space-y-2">
+        <div class="text-xs font-medium text-zinc-200">📝 个人 Repo / 座位备忘 (`notes.json`)</div>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          你在网页里写的每条 Repo 会自动保存在当前浏览器。点击下方导出 <code class="text-amber-300">notes.json</code> 并上传到 GitHub 仓库根目录，即可跨设备永久同步。
+        </p>
+        <button onclick="exportNotesJson()" class="w-full py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/30 text-xs font-medium transition">
+          💾 导出 notes.json（已记录 <span id="notesCountText">0</span> 条）
+        </button>
+      </div>
+      <div class="border-t border-white/10 pt-3 space-y-2">
+        <div class="text-xs font-medium text-zinc-200">📂 手动预览本地 `data.json`</div>
+        <input type="file" id="fileInput" accept=".json" onchange="handleFileUpload(event)" class="block w-full text-xs text-zinc-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-medium file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 cursor-pointer" />
+      </div>
       <div class="flex justify-between pt-2">
-        <button onclick="clearLocalOverride()" class="text-xs text-zinc-400 hover:text-red-400">清除本地缓存并重新拉取</button>
+        <button onclick="clearLocalOverride()" class="text-xs text-zinc-400 hover:text-red-400">清除本地数据覆盖并重拉</button>
         <button onclick="closeImportModal()" class="px-4 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs">关闭</button>
       </div>
     </div>
@@ -256,12 +439,54 @@
 
   <script>
     const RAW_BASE = "https://raw.githubusercontent.com/Naoneru/naoneru-events/main/";
-    const TODAY = new Date().toISOString().slice(0, 10);
+    // 按日本标准时间 (JST, UTC+9) 计算今日日期
+    const TODAY = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+
+    // 47 都道府县瓦片地图坐标 (14列 x 10行)
+    const JP_PREFS = [
+      { n: "北海道", c: 14, r: 1, s: "北海" },
+      { n: "青森", c: 14, r: 2 }, { n: "秋田", c: 13, r: 3 }, { n: "岩手", c: 14, r: 3 },
+      { n: "山形", c: 13, r: 4 }, { n: "宮城", c: 14, r: 4 }, { n: "福島", c: 13, r: 5 },
+      { n: "新潟", c: 12, r: 5 }, { n: "富山", c: 11, r: 5 }, { n: "石川", c: 10, r: 5 },
+      { n: "福井", c: 10, r: 6 }, { n: "長野", c: 11, r: 6 }, { n: "群馬", c: 12, r: 6 },
+      { n: "栃木", c: 13, r: 6 }, { n: "茨城", c: 14, r: 6 },
+      { n: "岐阜", c: 10, r: 7 }, { n: "山梨", c: 11, r: 7 }, { n: "埼玉", c: 12, r: 7 },
+      { n: "東京", c: 13, r: 7 }, { n: "千葉", c: 14, r: 7 },
+      { n: "愛知", c: 10, r: 8 }, { n: "静岡", c: 11, r: 8 }, { n: "神奈川", c: 13, r: 8, s: "神奈" },
+      { n: "滋賀", c: 9, r: 6 }, { n: "京都", c: 8, r: 6 }, { n: "兵庫", c: 7, r: 6 },
+      { n: "三重", c: 9, r: 7 }, { n: "奈良", c: 8, r: 7 }, { n: "大阪", c: 7, r: 7 },
+      { n: "和歌山", c: 8, r: 8, s: "和歌" },
+      { n: "鳥取", c: 6, r: 6 }, { n: "島根", c: 5, r: 6 },
+      { n: "岡山", c: 6, r: 7 }, { n: "広島", c: 5, r: 7 }, { n: "山口", c: 4, r: 7 },
+      { n: "愛媛", c: 5, r: 9 }, { n: "香川", c: 6, r: 9 },
+      { n: "高知", c: 5, r: 10 }, { n: "徳島", c: 6, r: 10 },
+      { n: "福岡", c: 3, r: 7 }, { n: "佐賀", c: 2, r: 7 }, { n: "長崎", c: 1, r: 8 },
+      { n: "熊本", c: 2, r: 8 }, { n: "大分", c: 3, r: 8 }, { n: "宮崎", c: 3, r: 9 },
+      { n: "鹿児島", c: 2, r: 9, s: "鹿児" }, { n: "沖縄", c: 1, r: 10 }
+    ];
+    const JP_PREF_SET = new Set(JP_PREFS.map(p => p.n));
+
+    // 默认推し应援色（可在声优详情弹窗随时自定义）
+    const DEFAULT_OSHI_COLORS = {
+      "川村玲奈": "#f472b6",
+      "飯田ヒカル": "#fbbf24",
+      "東山奈央": "#38bdf8",
+      "富田美憂": "#a78bfa",
+      "本渡楓": "#fb7185",
+      "鈴木みのり": "#34d399",
+      "湊みや": "#c084fc",
+      "花岩香奈": "#fb923c",
+      "七瀬つむぎ": "#60a5fa",
+      "薄井友里": "#f43f5e",
+      "小原好美": "#2dd4bf",
+      "石見舞菜香": "#818cf8"
+    };
 
     let ALL_EVENTS = [];
     let ACTORS_META = {};
+    let EVENT_NOTES = {};
     let currentTab = "overview";
-    let currentMode = "all"; // 默认：全部 (含予定)
+    let currentMode = "all";
     let currentYear = "ALL";
     let currentRankMode = "all";
     let trendChartInstance = null;
@@ -270,12 +495,71 @@
     const DEFAULT_OSHI = ["川村玲奈", "飯田ヒカル", "花岩香奈", "湊みや", "七瀬つむぎ", "薄井友里", "東山奈央", "鈴木みのり", "富田美憂", "本渡楓", "小原好美"];
     let oshiList = JSON.parse(localStorage.getItem("naoneru_oshi") || "null") || DEFAULT_OSHI;
     let customImages = JSON.parse(localStorage.getItem("naoneru_images") || "{}");
+    let customColors = JSON.parse(localStorage.getItem("naoneru_colors") || "{}");
+    let localNotes = JSON.parse(localStorage.getItem("naoneru_notes") || "{}");
 
     function escapeHtml(str) {
       return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
     }
     function escapeJsStr(str) {
       return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+    function normPref(p) {
+      if (!p) return "その他";
+      if (p === "北海道") return "北海道";
+      return p.replace(/[都府県]$/, "");
+    }
+
+    function getOshiColor(name) {
+      const clean = (name || "").replace(/\s+/g, "");
+      if (customColors[clean]) return customColors[clean];
+      if (DEFAULT_OSHI_COLORS[clean]) return DEFAULT_OSHI_COLORS[clean];
+      return isOshi(name) ? "#ec4899" : "";
+    }
+
+    function setOshiColor(name, color) {
+      const clean = (name || "").replace(/\s+/g, "");
+      customColors[clean] = color;
+      localStorage.setItem("naoneru_colors", JSON.stringify(customColors));
+      renderAll();
+    }
+
+    function getEventNote(evId) {
+      return localNotes[evId] !== undefined ? localNotes[evId] : (EVENT_NOTES[evId] || "");
+    }
+
+    function editEventNote(evId, title, event) {
+      if (event) event.stopPropagation();
+      const cur = getEventNote(evId);
+      const val = prompt(`编辑「${title}」的个人 Repo / 座位备忘（留空则清除）：`, cur);
+      if (val === null) return;
+      if (val.trim()) localNotes[evId] = val.trim();
+      else localNotes[evId] = "";
+      localStorage.setItem("naoneru_notes", JSON.stringify(localNotes));
+      renderAll();
+      // 如果详情弹窗正开着，顺手刷新文本
+      const noteEl = document.getElementById("note-box-" + evId);
+      if (noteEl) {
+        if (val.trim()) {
+          noteEl.textContent = "📝 " + val.trim();
+          noteEl.classList.remove("hidden");
+        } else {
+          noteEl.classList.add("hidden");
+        }
+      }
+    }
+
+    function exportNotesJson() {
+      const merged = { ...EVENT_NOTES };
+      Object.keys(localNotes).forEach(k => {
+        if (localNotes[k]) merged[k] = localNotes[k];
+        else delete merged[k];
+      });
+      const blob = new Blob([JSON.stringify(merged, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "notes.json";
+      a.click();
     }
 
     function getActorMeta(name) {
@@ -315,6 +599,12 @@
     async function loadData() {
       const badge = document.getElementById("statusBadge");
       const updatedEl = document.getElementById("updatedAtText");
+      // 顺手异步拉取仓库的 notes.json（不存在也不报错）
+      fetch(RAW_BASE + "notes.json?t=" + Date.now())
+        .then(r => r.ok ? r.json() : {})
+        .then(d => { EVENT_NOTES = d || {}; renderAll(); })
+        .catch(() => {});
+
       try {
         const res = await fetch(RAW_BASE + "data.json?t=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -355,10 +645,42 @@
     }
 
     function initUI() {
+      renderCountdown();
       renderYearPills();
+      initHeatmapYears();
       updateModeButtons();
       updateTabButtons();
       renderAll();
+    }
+
+    // 1. 顶部下一场活动倒计时横幅
+    function renderCountdown() {
+      const banner = document.getElementById("countdownBanner");
+      const upcoming = ALL_EVENTS.filter(ev => ev.date >= TODAY).sort((a, b) => a.date.localeCompare(b.date));
+      if (!upcoming.length) {
+        banner.classList.add("hidden");
+        return;
+      }
+      const next = upcoming[0];
+      const diffMs = new Date(next.date + "T00:00:00+09:00") - new Date(TODAY + "T00:00:00+09:00");
+      const diffDays = Math.round(diffMs / 86400000);
+
+      document.getElementById("countdownDate").textContent = next.date;
+      document.getElementById("countdownVenue").textContent = "· " + (next.venue || "");
+      const titleEl = document.getElementById("countdownTitle");
+      titleEl.textContent = next.title;
+      titleEl.href = next.url;
+
+      if (diffDays === 0) {
+        document.getElementById("countdownIcon").textContent = "🔥";
+        document.getElementById("countdownLabel").textContent = "今日参战！";
+        document.getElementById("countdownDays").innerHTML = `<span class="px-3 py-1 rounded-full bg-pink-500 text-white text-xs font-bold shadow-lg shadow-pink-500/40">TODAY</span>`;
+      } else {
+        document.getElementById("countdownIcon").textContent = "⏳";
+        document.getElementById("countdownLabel").textContent = "距离下一场活动";
+        document.getElementById("countdownDays").innerHTML = `<div class="flex items-baseline gap-1"><span class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-pink-300">${diffDays}</span><span class="text-xs text-zinc-400">天后</span></div>`;
+      }
+      banner.classList.remove("hidden");
     }
 
     function setMode(mode) { currentMode = mode; updateModeButtons(); renderAll(); }
@@ -370,7 +692,16 @@
       });
     }
 
-    function setYear(year) { currentYear = year; renderYearPills(); renderAll(); }
+    function setYear(year) {
+      currentYear = year;
+      renderYearPills();
+      if (year !== "ALL") {
+        const sel = document.getElementById("heatmapYearSelect");
+        if (sel && Array.from(sel.options).some(o => o.value === year)) sel.value = year;
+      }
+      renderAll();
+    }
+
     function renderYearPills() {
       const years = Array.from(new Set(ALL_EVENTS.map(e => (e.date || "").slice(0, 4)).filter(Boolean))).sort((a, b) => b.localeCompare(a));
       document.getElementById("yearPills").innerHTML = ["ALL", ...years].map(y => `
@@ -378,6 +709,15 @@
           currentYear === y ? "pill-active" : "glass text-zinc-400 hover:text-white"
         }">${y === "ALL" ? "全部年份" : y}</button>
       `).join("");
+    }
+
+    function initHeatmapYears() {
+      const years = Array.from(new Set(ALL_EVENTS.map(e => (e.date || "").slice(0, 4)).filter(Boolean))).sort((a, b) => b.localeCompare(a));
+      const sel = document.getElementById("heatmapYearSelect");
+      if (!sel) return;
+      sel.innerHTML = years.map(y => `<option value="${y}">${y} 年</option>`).join("");
+      const curY = TODAY.slice(0, 4);
+      if (years.includes(curY)) sel.value = curY;
     }
 
     function setTab(tab) {
@@ -404,7 +744,47 @@
       if (currentTab === "timeline") renderTimeline();
     }
 
-    // 声优详情弹窗
+    // 2. 参战热力图渲染
+    function renderHeatmap() {
+      const sel = document.getElementById("heatmapYearSelect");
+      if (!sel || !sel.value) return;
+      const year = parseInt(sel.value, 10);
+      const dayMap = new Map();
+      let totalInYear = 0;
+      ALL_EVENTS.forEach(ev => {
+        if (!ev.date || !ev.date.startsWith(String(year))) return;
+        if (currentMode === "attended" && ev.date > TODAY) return;
+        if (currentMode === "upcoming" && ev.date <= TODAY) return;
+        if (!dayMap.has(ev.date)) dayMap.set(ev.date, []);
+        dayMap.get(ev.date).push(ev);
+        totalInYear++;
+      });
+
+      document.getElementById("heatmapSummary").textContent = `${totalInYear} 场 · 活跃 ${dayMap.size} 天`;
+
+      const start = new Date(Date.UTC(year, 0, 1));
+      const end = new Date(Date.UTC(year, 11, 31));
+      const startDow = start.getUTCDay(); // 0=Sun
+      let html = "";
+      for (let i = 0; i < startDow; i++) {
+        html += `<div class="w-[11px] h-[11px]"></div>`;
+      }
+      for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+        const ds = d.toISOString().slice(0, 10);
+        const evs = dayMap.get(ds) || [];
+        const cnt = evs.length;
+        let cls = "bg-zinc-800/60";
+        if (cnt === 1) cls = "bg-indigo-500/60 cursor-pointer";
+        else if (cnt === 2) cls = "bg-purple-500/85 cursor-pointer";
+        else if (cnt >= 3) cls = "bg-pink-500 shadow-[0_0_8px_rgba(236,72,153,0.75)] cursor-pointer";
+        const tip = cnt ? `${ds} (${cnt}场):\n${evs.map(e => "• " + e.title).join("\n")}` : `${ds}: 无活动`;
+        const clickAttr = cnt ? `onclick="openDayDetail('${ds}')"` : "";
+        html += `<div ${clickAttr} title="${escapeHtml(tip)}" class="heatmap-cell ${cls}"></div>`;
+      }
+      document.getElementById("heatmapContainer").innerHTML = html;
+    }
+
+    // 3. 各种详情弹窗入口
     function openSeiyuuDetail(name) {
       const cleanTarget = (name || "").replace(/\s+/g, "");
       const meta = getActorMeta(name);
@@ -413,28 +793,33 @@
       ).sort((a, b) => b.date.localeCompare(a.date));
 
       const img = getActorAvatarUrl(name);
-      document.getElementById("detailAvatar").innerHTML = img
-        ? `<img src="${escapeHtml(img)}" onerror="this.remove()" class="w-full h-full object-cover" />`
+      const oshiCol = getOshiColor(name);
+      const avEl = document.getElementById("detailAvatar");
+      avEl.style.border = oshiCol ? `2px solid ${oshiCol}` : "none";
+      avEl.innerHTML = img
+        ? `<img src="${escapeHtml(img)}" crossorigin="anonymous" onerror="this.remove()" class="w-full h-full object-cover" />`
         : escapeHtml(name.slice(0, 1));
       document.getElementById("detailName").textContent = name;
       document.getElementById("detailCountBadge").textContent = `共 ${events.length} 场`;
 
       const links = [];
-      if (meta && meta.agency) links.push(escapeHtml(meta.agency));
+      if (meta && meta.agency) links.push(`<span>${escapeHtml(meta.agency)}</span>`);
       if (meta && meta.official_url) links.push(`<a href="${escapeHtml(meta.official_url)}" target="_blank" rel="noopener" class="text-indigo-300 hover:underline">公式页 ↗</a>`);
       if (meta && meta.wiki_url) links.push(`<a href="${escapeHtml(meta.wiki_url)}" target="_blank" rel="noopener" class="text-zinc-400 hover:text-white">Wiki ↗</a>`);
-      document.getElementById("detailSub").innerHTML = links.length ? links.join(" · ") : "待同步维基百科信息";
+      links.push(`<label class="inline-flex items-center gap-1 cursor-pointer text-zinc-400 hover:text-white">应援色<input type="color" value="${oshiCol || '#ec4899'}" onchange="setOshiColor('${escapeJsStr(name)}', this.value)" class="w-4 h-4 rounded bg-transparent border-0 cursor-pointer" /></label>`);
+      document.getElementById("detailSub").innerHTML = links.join(" · ");
 
-      renderDetailEvents(events);
+      renderDetailEvents(events, false);
     }
 
-    // 场馆详情弹窗
     function openVenueDetail(venue) {
       const events = getFilteredEvents().filter(ev => (ev.venue || "会場未定") === venue)
         .sort((a, b) => b.date.localeCompare(a.date));
       const region = events.length ? (events[0].prefecture || "その他") : "その他";
 
-      document.getElementById("detailAvatar").innerHTML = "🏛️";
+      const avEl = document.getElementById("detailAvatar");
+      avEl.style.border = "none";
+      avEl.innerHTML = "🏛️";
       document.getElementById("detailName").textContent = venue;
       document.getElementById("detailCountBadge").textContent = `打卡 ${events.length} 次`;
       document.getElementById("detailSub").innerHTML = `${escapeHtml(region)} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}" target="_blank" rel="noopener" class="text-emerald-300 hover:underline">Google Maps ↗</a>`;
@@ -442,11 +827,49 @@
       renderDetailEvents(events, true);
     }
 
+    function openRegionDetail(reg) {
+      const target = normPref(reg);
+      const events = getFilteredEvents().filter(ev => normPref(ev.prefecture) === target)
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const avEl = document.getElementById("detailAvatar");
+      avEl.style.border = "none";
+      avEl.innerHTML = "🗾";
+      document.getElementById("detailName").textContent = `${reg} 远征记录`;
+      document.getElementById("detailCountBadge").textContent = `共 ${events.length} 场`;
+      document.getElementById("detailSub").textContent = `包含当地所有打卡场馆与活动`;
+      renderDetailEvents(events, true);
+    }
+
+    function openDayDetail(dateStr) {
+      const events = ALL_EVENTS.filter(ev => ev.date === dateStr);
+      const avEl = document.getElementById("detailAvatar");
+      avEl.style.border = "none";
+      avEl.innerHTML = "📅";
+      document.getElementById("detailName").textContent = `${dateStr} 参战记录`;
+      document.getElementById("detailCountBadge").textContent = `单日 ${events.length} 场`;
+      document.getElementById("detailSub").textContent = events.length >= 3 ? "🔥 单日连战特种兵认证！" : "当日参战行程";
+      renderDetailEvents(events, true);
+    }
+
+    function openCostarDetail(a, b) {
+      const events = getFilteredEvents().filter(ev => (ev.cast || []).includes(a) && (ev.cast || []).includes(b))
+        .sort((a1, b1) => b1.date.localeCompare(a1.date));
+      const avEl = document.getElementById("detailAvatar");
+      avEl.style.border = "none";
+      avEl.innerHTML = "🤝";
+      document.getElementById("detailName").textContent = `${a} × ${b}`;
+      document.getElementById("detailCountBadge").textContent = `同台 ${events.length} 场`;
+      document.getElementById("detailSub").textContent = `两位声优在你参战活动中的共同出演记录`;
+      renderDetailEvents(events, false);
+    }
+
     function renderDetailEvents(events, showCast = false) {
       const modeLabel = currentMode === "attended" ? "已参战" : currentMode === "upcoming" ? "参加予定" : "全部 (含予定)";
       document.getElementById("detailFilterNote").textContent = `当前筛选：${modeLabel} / ${currentYear === "ALL" ? "全部年份" : currentYear + "年"}`;
 
-      document.getElementById("detailEventsList").innerHTML = events.length ? events.map(ev => `
+      document.getElementById("detailEventsList").innerHTML = events.length ? events.map(ev => {
+        const note = getEventNote(ev.id);
+        return `
         <div class="rounded-xl bg-zinc-900/70 hover:bg-zinc-800/90 border border-white/5 hover:border-indigo-500/40 p-3.5 transition">
           <div class="flex items-center justify-between gap-2 text-xs text-zinc-400">
             <div class="flex items-center gap-2 min-w-0">
@@ -454,16 +877,20 @@
               <span class="px-1.5 py-0.5 rounded bg-white/5 text-zinc-300 shrink-0">${escapeHtml(ev.prefecture || "その他")}</span>
               <span class="truncate">${escapeHtml(ev.venue)}</span>
             </div>
-            <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300 shrink-0">EN ↗</a>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="editEventNote('${escapeJsStr(ev.id)}', '${escapeJsStr(ev.title)}', event)" class="text-amber-300/80 hover:text-amber-200">${note ? "📝 编辑" : "📝 Repo"}</button>
+              <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" class="text-indigo-400 hover:text-indigo-300">EN ↗</a>
+            </div>
           </div>
           <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" class="block text-sm font-medium text-zinc-100 hover:text-indigo-300 mt-1.5 leading-snug">${escapeHtml(ev.title)}</a>
+          <div id="note-box-${escapeHtml(ev.id)}" class="${note ? "" : "hidden"} mt-2 text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2.5 py-1.5">📝 ${escapeHtml(note)}</div>
           ${showCast && ev.cast && ev.cast.length ? `
             <div class="flex flex-wrap gap-1 mt-2">
               ${ev.cast.map(c => `<button onclick="openSeiyuuDetail('${escapeJsStr(c)}')" class="text-[11px] px-1.5 py-0.5 rounded bg-white/5 hover:bg-indigo-500/30 text-zinc-300">${escapeHtml(c)}</button>`).join("")}
             </div>
           ` : ""}
-        </div>
-      `).join("") : `<div class="text-center text-zinc-500 py-8 text-sm">当前筛选条件下暂无活动记录</div>`;
+        </div>`;
+      }).join("") : `<div class="text-center text-zinc-500 py-8 text-sm">当前筛选条件下暂无活动记录</div>`;
 
       const modal = document.getElementById("detailModal");
       modal.classList.remove("hidden");
@@ -476,40 +903,63 @@
       modal.classList.remove("flex");
     }
 
+    // 4. 数据总览渲染
     function renderOverview() {
       const events = getFilteredEvents();
       const seiyuuMap = new Map();
       const venueMap = new Map();
       const regionMap = new Map();
       const agencyMap = new Map();
+      const dayCountMap = new Map();
+      const monthCountMap = new Map();
+      const pairMap = new Map();
 
       events.forEach(ev => {
         const v = ev.venue || "会場未定";
         venueMap.set(v, (venueMap.get(v) || 0) + 1);
-        const r = ev.prefecture || "その他";
+        const r = normPref(ev.prefecture || "その他");
         regionMap.set(r, (regionMap.get(r) || 0) + 1);
+        if (ev.date) {
+          dayCountMap.set(ev.date, (dayCountMap.get(ev.date) || 0) + 1);
+          const ym = ev.date.slice(0, 7);
+          monthCountMap.set(ym, (monthCountMap.get(ym) || 0) + 1);
+        }
 
-        (ev.cast || []).forEach(c => {
-          const name = c.trim();
-          if (!name) return;
+        const cast = (ev.cast || []).map(c => c.trim()).filter(Boolean);
+        cast.forEach(name => {
           seiyuuMap.set(name, (seiyuuMap.get(name) || 0) + 1);
           const meta = getActorMeta(name);
           if (meta && meta.agency) {
-            if (!agencyMap.has(meta.agency)) {
-              agencyMap.set(meta.agency, { count: 0, actors: new Map() });
-            }
+            if (!agencyMap.has(meta.agency)) agencyMap.set(meta.agency, { count: 0, actors: new Map() });
             const ag = agencyMap.get(meta.agency);
             ag.count += 1;
             ag.actors.set(name, (ag.actors.get(name) || 0) + 1);
           }
         });
+
+        // 统计同台组合（排除超大拼盘 > 25 人避免稀释真实同台感）
+        if (cast.length >= 2 && cast.length <= 25) {
+          const uniq = Array.from(new Set(cast)).sort();
+          for (let i = 0; i < uniq.length; i++) {
+            for (let j = i + 1; j < uniq.length; j++) {
+              const key = uniq[i] + "|||" + uniq[j];
+              pairMap.set(key, (pairMap.get(key) || 0) + 1);
+            }
+          }
+        }
       });
+
+      const jpConquered = JP_PREFS.filter(p => regionMap.has(p.n)).length;
 
       document.getElementById("kpi-events").textContent = events.length;
       document.getElementById("kpi-seiyuu").textContent = seiyuuMap.size;
       document.getElementById("kpi-venues").textContent = venueMap.size;
       document.getElementById("kpi-regions").textContent = regionMap.size;
+      document.getElementById("kpi-jp-progress").textContent = `日本制霸 ${jpConquered} / 47`;
 
+      renderHeatmap();
+
+      // 声优排行
       document.getElementById("rank-btn-all").className = "px-3 py-1.5 rounded-lg font-medium transition " + (currentRankMode === "all" ? "pill-active" : "text-zinc-400 hover:text-white");
       document.getElementById("rank-btn-oshi").className = "px-3 py-1.5 rounded-lg font-medium transition " + (currentRankMode === "oshi" ? "pill-active" : "text-zinc-400 hover:text-white");
 
@@ -520,26 +970,29 @@
       const maxSeiyuu = seiyuuRank.length ? seiyuuRank[0][1] : 1;
       document.getElementById("seiyuuRankList").innerHTML = seiyuuRank.length ? seiyuuRank.map(([name, count], idx) => {
         const meta = getActorMeta(name);
+        const col = getOshiColor(name);
         const pct = Math.max(6, Math.round((count / maxSeiyuu) * 100));
         const rankColor = idx === 0 ? "bg-amber-400 text-zinc-950" : idx === 1 ? "bg-zinc-300 text-zinc-950" : idx === 2 ? "bg-amber-700 text-white" : "bg-zinc-800 text-zinc-400";
+        const barStyle = col ? `width:${pct}%; background: linear-gradient(90deg, ${col}, #6366f1);` : `width:${pct}%;`;
         return `
           <div onclick="openSeiyuuDetail('${escapeJsStr(name)}')" class="space-y-1 cursor-pointer group">
             <div class="flex items-center justify-between text-sm">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-5 h-5 rounded-md text-xs font-bold flex items-center justify-center shrink-0 ${rankColor}">${idx + 1}</span>
+                ${col ? `<span class="w-2 h-2 rounded-full shrink-0" style="background:${col}; box-shadow:0 0 6px ${col}"></span>` : ""}
                 <span class="font-medium truncate group-hover:text-indigo-300 transition">${escapeHtml(name)}</span>
                 ${meta && meta.agency ? `<span class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 text-zinc-400 border border-white/10 truncate">${escapeHtml(meta.agency)}</span>` : ""}
               </div>
               <span class="text-xs font-semibold text-indigo-300 shrink-0 ml-2">${count} 场 →</span>
             </div>
             <div class="h-1.5 rounded-full bg-zinc-800/80 overflow-hidden">
-              <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-pink-500" style="width:${pct}%"></div>
+              <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-pink-500" style="${barStyle}"></div>
             </div>
           </div>
         `;
       }).join("") : `<div class="text-sm text-zinc-500 py-8 text-center">暂无数据</div>`;
 
-      // 场馆 TOP 10（可点击看详情）
+      // 场馆 TOP 10
       const venueRank = Array.from(venueMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10);
       const maxVenue = venueRank.length ? venueRank[0][1] : 1;
       document.getElementById("venueRankList").innerHTML = venueRank.length ? venueRank.map(([name, count], idx) => {
@@ -560,24 +1013,23 @@
         `;
       }).join("") : `<div class="text-sm text-zinc-500 py-8 text-center">暂无数据</div>`;
 
-      // 地区分布
-      const regionRank = Array.from(regionMap.entries()).sort((a, b) => b[1] - a[1]);
-      const maxReg = regionRank.length ? regionRank[0][1] : 1;
-      document.getElementById("regionCountBadge").textContent = regionRank.length + " 地区";
-      document.getElementById("regionList").innerHTML = regionRank.map(([reg, count]) => {
-        const pct = Math.max(8, Math.round((count / maxReg) * 100));
+      // 成就与特种兵纪录
+      renderAchievements(events, dayCountMap, monthCountMap, seiyuuMap, regionMap, jpConquered);
+
+      // 同台羁绊 TOP 8
+      const topPairs = Array.from(pairMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      document.getElementById("costarList").innerHTML = topPairs.length ? topPairs.map(([key, cnt]) => {
+        const [a, b] = key.split("|||");
         return `
-          <div onclick="jumpToRegion('${escapeJsStr(reg)}')" class="cursor-pointer group">
-            <div class="flex justify-between text-xs mb-1">
-              <span class="text-zinc-300 group-hover:text-white">${escapeHtml(reg)}</span>
-              <span class="text-zinc-400">${count} 场</span>
-            </div>
-            <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
-              <div class="h-full rounded-full bg-emerald-500/80 group-hover:bg-emerald-400 transition" style="width:${pct}%"></div>
-            </div>
-          </div>
+          <button onclick="openCostarDetail('${escapeJsStr(a)}', '${escapeJsStr(b)}')" class="rounded-xl bg-zinc-900/70 hover:bg-zinc-800 border border-white/5 hover:border-pink-500/40 px-3 py-2.5 text-left flex items-center justify-between gap-2 transition">
+            <span class="text-xs font-medium text-zinc-200 truncate">${escapeHtml(a)} <span class="text-pink-400">×</span> ${escapeHtml(b)}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-300 shrink-0 font-semibold">${cnt} 场</span>
+          </button>
         `;
-      }).join("");
+      }).join("") : `<div class="col-span-full text-xs text-zinc-500 py-6 text-center">暂无同台记录</div>`;
+
+      // 日本 47 都道府县瓦片地图
+      renderJapanMap(regionMap, jpConquered);
 
       // 事务所分布 + 柱状图
       const agencyRank = Array.from(agencyMap.entries()).sort((a, b) => b[1].count - a[1].count);
@@ -601,9 +1053,73 @@
             </div>
           </div>
         `;
-      }).join("") : `<div class="text-xs text-zinc-500 col-span-full py-4 text-center">请先在 GitHub Actions 运行一次新脚本以从维基百科同步事务所信息</div>`;
+      }).join("") : `<div class="text-xs text-zinc-500 col-span-full py-4 text-center">暂无已同步事务所数据</div>`;
 
       renderTrendChart(events);
+    }
+
+    function renderAchievements(events, dayCountMap, monthCountMap, seiyuuMap, regionMap, jpConquered) {
+      let maxDay = ["-", 0];
+      dayCountMap.forEach((cnt, d) => { if (cnt > maxDay[1]) maxDay = [d, cnt]; });
+
+      let maxMonth = ["-", 0];
+      monthCountMap.forEach((cnt, m) => { if (cnt > maxMonth[1]) maxMonth = [m, cnt]; });
+
+      // 计算最长连续出勤周数
+      const weekNums = Array.from(new Set(events.map(e => {
+        const dt = new Date(e.date + "T00:00:00Z");
+        return Math.floor((dt.getTime() + 3 * 86400000) / (7 * 86400000));
+      }))).sort((a, b) => a - b);
+      let maxStreak = 0, curStreak = 0;
+      for (let i = 0; i < weekNums.length; i++) {
+        curStreak = (i > 0 && weekNums[i] === weekNums[i - 1] + 1) ? curStreak + 1 : 1;
+        if (curStreak > maxStreak) maxStreak = curStreak;
+      }
+
+      const overseasCount = ["香港", "上海", "広州", "台湾", "韓国"].reduce((s, k) => s + (regionMap.get(k) || 0), 0);
+
+      const cards = [
+        { icon: "🔥", title: "单日特种兵极限", val: `${maxDay[1]} 场 / 天`, sub: maxDay[0] !== "-" ? `记录日：${maxDay[0]}` : "暂无", click: maxDay[1] > 0 ? `openDayDetail('${maxDay[0]}')` : "" },
+        { icon: "⚡", title: "史上最高产月份", val: `${maxMonth[1]} 场 / 月`, sub: maxMonth[0] !== "-" ? `${maxMonth[0]}` : "暂无", click: "" },
+        { icon: "📅", title: "最长连续周出勤", val: `${maxStreak} 周连战`, sub: "每周至少 1 场不间断", click: "" },
+        { icon: "✈️", title: "跨海远征与制霸", val: `海外 ${overseasCount} 场`, sub: `日本 ${jpConquered} / 47 都道府县`, click: "" }
+      ];
+
+      document.getElementById("achievementsGrid").innerHTML = cards.map(c => `
+        <div ${c.click ? `onclick="${c.click}"` : ""} class="rounded-xl bg-zinc-900/70 border border-white/5 p-3.5 ${c.click ? "cursor-pointer hover:border-pink-500/40 transition" : ""}">
+          <div class="text-xs text-zinc-400 flex items-center gap-1.5"><span>${c.icon}</span><span>${c.title}</span></div>
+          <div class="text-lg font-bold text-white mt-1">${c.val}</div>
+          <div class="text-[11px] text-zinc-500 mt-0.5 truncate">${c.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderJapanMap(regionMap, jpConquered) {
+      document.getElementById("jpMapBadge").textContent = `日本制霸 ${jpConquered} / 47`;
+      document.getElementById("jpMapGrid").innerHTML = JP_PREFS.map(p => {
+        const cnt = regionMap.get(p.n) || 0;
+        let bg = "bg-zinc-900/80 text-zinc-600 border border-white/5";
+        if (cnt >= 30) bg = "bg-pink-500 text-white font-bold shadow-[0_0_10px_rgba(236,72,153,0.5)] cursor-pointer";
+        else if (cnt >= 10) bg = "bg-indigo-500 text-white font-semibold cursor-pointer";
+        else if (cnt >= 3) bg = "bg-emerald-500/75 text-white font-medium cursor-pointer";
+        else if (cnt >= 1) bg = "bg-emerald-500/35 text-emerald-200 border border-emerald-400/40 cursor-pointer";
+        const click = cnt ? `onclick="openRegionDetail('${p.n}')"` : "";
+        return `
+          <div ${click} title="${p.n}: ${cnt} 场" style="grid-column:${p.c}; grid-row:${p.r};" class="jp-tile ${bg}">
+            <span>${p.s || p.n}</span>
+            ${cnt ? `<span class="text-[8px] opacity-85">${cnt}</span>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const others = Array.from(regionMap.entries())
+        .filter(([k]) => !JP_PREF_SET.has(k))
+        .sort((a, b) => b[1] - a[1]);
+      document.getElementById("overseasRegions").innerHTML = others.length ? others.map(([k, cnt]) => `
+        <button onclick="openRegionDetail('${escapeJsStr(k)}')" class="text-xs px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-indigo-500/25 border border-white/10 text-zinc-300 hover:text-white transition">
+          🌍 ${escapeHtml(k)} <span class="text-indigo-300 font-semibold">${cnt}</span>
+        </button>
+      `).join("") : `<span class="text-xs text-zinc-500">暂无海外 / LV 记录</span>`;
     }
 
     function renderTrendChart(events) {
@@ -676,12 +1192,7 @@
       } catch (e) { console.error(e); }
     }
 
-    function jumpToRegion(reg) {
-      setTab("venues");
-      document.getElementById("venueRegionFilter").value = reg;
-      renderVenueGrid();
-    }
-
+    // 5. 声优图鉴
     function renderSeiyuuGrid() {
       const events = getFilteredEvents();
       const q = (document.getElementById("seiyuuSearch").value || "").trim().toLowerCase();
@@ -701,11 +1212,13 @@
       document.getElementById("seiyuuGrid").innerHTML = list.map(([name, count]) => {
         const meta = getActorMeta(name);
         const oshi = isOshi(name);
+        const col = getOshiColor(name);
         const img = getActorAvatarUrl(name);
+        const cardStyle = col ? `border-color: ${col}55; box-shadow: 0 0 18px ${col}18;` : "";
         return `
-          <div onclick="openSeiyuuDetail('${escapeJsStr(name)}')" class="glass glass-hover rounded-2xl p-4 flex items-center gap-3.5 transition cursor-pointer">
+          <div onclick="openSeiyuuDetail('${escapeJsStr(name)}')" style="${cardStyle}" class="glass glass-hover rounded-2xl p-4 flex items-center gap-3.5 transition cursor-pointer">
             <div onclick="setCustomImage('seiyuu:${escapeJsStr(name)}', event)" title="点击自定义头像链接" class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/30 to-pink-500/30 border border-white/10 flex items-center justify-center font-bold text-lg shrink-0 overflow-hidden hover:border-indigo-400 transition">
-              ${img ? `<img src="${escapeHtml(img)}" onerror="this.remove()" class="w-full h-full object-cover" />` : escapeHtml(name.slice(0, 1))}
+              ${img ? `<img src="${escapeHtml(img)}" crossorigin="anonymous" onerror="this.remove()" class="w-full h-full object-cover" />` : escapeHtml(name.slice(0, 1))}
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
@@ -723,13 +1236,14 @@
       }).join("") || `<div class="col-span-full text-center text-zinc-500 py-10">没有找到匹配的声优</div>`;
     }
 
+    // 6. 场馆图鉴
     function renderVenueGrid() {
       const events = getFilteredEvents();
       const map = new Map();
       const regions = new Set();
       events.forEach(ev => {
         const v = ev.venue || "会場未定";
-        const r = ev.prefecture || "その他";
+        const r = normPref(ev.prefecture || "その他");
         regions.add(r);
         if (!map.has(v)) map.set(v, { count: 0, region: r });
         map.get(v).count++;
@@ -763,36 +1277,143 @@
       `).join("") || `<div class="col-span-full text-center text-zinc-500 py-10">没有找到匹配的场馆</div>`;
     }
 
+    // 7. 参战时间轴（支持显示和编辑个人 Repo）
     function renderTimeline() {
       const events = getFilteredEvents();
       const q = (document.getElementById("timelineSearch").value || "").trim().toLowerCase();
-      const list = q ? events.filter(ev =>
-        (ev.title || "").toLowerCase().includes(q) ||
-        (ev.venue || "").toLowerCase().includes(q) ||
-        (ev.date || "").includes(q) ||
-        (ev.cast || []).some(c => c.toLowerCase().includes(q))
-      ) : events;
+      const onlyNotes = document.getElementById("timelineOnlyNotes").checked;
+      let list = events;
+      if (onlyNotes) list = list.filter(ev => !!getEventNote(ev.id));
+      if (q) {
+        list = list.filter(ev =>
+          (ev.title || "").toLowerCase().includes(q) ||
+          (ev.venue || "").toLowerCase().includes(q) ||
+          (ev.date || "").includes(q) ||
+          getEventNote(ev.id).toLowerCase().includes(q) ||
+          (ev.cast || []).some(c => c.toLowerCase().includes(q))
+        );
+      }
 
-      document.getElementById("timelineList").innerHTML = list.map(ev => `
-        <div class="glass glass-hover rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
-          <div class="space-y-1.5 min-w-0">
-            <div class="flex items-center gap-2 text-xs text-zinc-400">
-              <span class="font-mono text-indigo-300 font-semibold">${escapeHtml(ev.date)}</span>
+      document.getElementById("timelineList").innerHTML = list.map(ev => {
+        const note = getEventNote(ev.id);
+        return `
+        <div class="glass glass-hover rounded-2xl p-4 flex flex-col gap-2 transition">
+          <div class="flex items-center justify-between gap-2 text-xs text-zinc-400">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono text-indigo-300 font-semibold shrink-0">${escapeHtml(ev.date)}</span>
               <span>·</span>
-              <span class="px-1.5 py-0.5 rounded bg-white/5 text-zinc-300">${escapeHtml(ev.prefecture || "その他")}</span>
+              <span class="px-1.5 py-0.5 rounded bg-white/5 text-zinc-300 shrink-0">${escapeHtml(ev.prefecture || "その他")}</span>
               <button onclick="openVenueDetail('${escapeJsStr(ev.venue)}')" class="truncate hover:text-emerald-300 transition">${escapeHtml(ev.venue)}</button>
             </div>
-            <div class="font-semibold text-sm sm:text-base">
-              <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" class="hover:text-indigo-300 transition">${escapeHtml(ev.title)} ↗</a>
-            </div>
-            <div class="flex flex-wrap gap-1.5 pt-1">
-              ${(ev.cast || []).map(c => `<button onclick="openSeiyuuDetail('${escapeJsStr(c)}')" class="text-[11px] px-2 py-0.5 rounded-md transition ${isOshi(c) ? "bg-pink-500/20 text-pink-200 border border-pink-500/30 hover:bg-pink-500/30" : "bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700"}">${escapeHtml(c)}</button>`).join("")}
-            </div>
+            <button onclick="editEventNote('${escapeJsStr(ev.id)}', '${escapeJsStr(ev.title)}', event)" class="shrink-0 text-xs px-2 py-0.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/25 text-amber-300 border border-amber-500/20 transition">
+              ${note ? "📝 编辑 Repo" : "📝 写 Repo"}
+            </button>
           </div>
-        </div>
-      `).join("") || `<div class="text-center text-zinc-500 py-10">暂无匹配活动</div>`;
+          <div class="font-semibold text-sm sm:text-base">
+            <a href="${escapeHtml(ev.url)}" target="_blank" rel="noopener" class="hover:text-indigo-300 transition">${escapeHtml(ev.title)} ↗</a>
+          </div>
+          ${note ? `<div class="text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">📝 ${escapeHtml(note)}</div>` : ""}
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            ${(ev.cast || []).map(c => `<button onclick="openSeiyuuDetail('${escapeJsStr(c)}')" class="text-[11px] px-2 py-0.5 rounded-md transition ${isOshi(c) ? "bg-pink-500/20 text-pink-200 border border-pink-500/30 hover:bg-pink-500/30" : "bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700"}">${escapeHtml(c)}</button>`).join("")}
+          </div>
+        </div>`;
+      }).join("") || `<div class="text-center text-zinc-500 py-10">暂无匹配活动</div>`;
     }
 
+    // 8. 年度总结海报生成与下载
+    function openPosterModal() {
+      const events = getFilteredEvents();
+      const seiyuuMap = new Map(), venueMap = new Map(), regionSet = new Set(), dayMap = new Map(), monthMap = new Map();
+      events.forEach(ev => {
+        venueMap.set(ev.venue || "会場未定", (venueMap.get(ev.venue || "会場未定") || 0) + 1);
+        regionSet.add(normPref(ev.prefecture));
+        if (ev.date) {
+          dayMap.set(ev.date, (dayMap.get(ev.date) || 0) + 1);
+          monthMap.set(ev.date.slice(0, 7), (monthMap.get(ev.date.slice(0, 7)) || 0) + 1);
+        }
+        (ev.cast || []).forEach(c => { const n = c.trim(); if (n) seiyuuMap.set(n, (seiyuuMap.get(n) || 0) + 1); });
+      });
+
+      document.getElementById("posterTitle").textContent = currentYear === "ALL" ? "全生涯参战总结" : `${currentYear} 年度参战总结`;
+      document.getElementById("p-events").textContent = events.length;
+      document.getElementById("p-seiyuu").textContent = seiyuuMap.size;
+      document.getElementById("p-venues").textContent = venueMap.size;
+      document.getElementById("p-regions").textContent = regionSet.size;
+
+      const top5 = Array.from(seiyuuMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const maxS = top5.length ? top5[0][1] : 1;
+      document.getElementById("posterTopSeiyuu").innerHTML = top5.map(([name, cnt], i) => {
+        const img = getActorAvatarUrl(name);
+        const pct = Math.max(12, Math.round((cnt / maxS) * 100));
+        return `
+          <div class="flex items-center gap-2.5">
+            <span class="w-4 text-xs font-bold text-indigo-300">${i + 1}</span>
+            <div class="w-8 h-8 rounded-full bg-indigo-500/30 border border-white/15 flex items-center justify-center text-xs font-bold overflow-hidden shrink-0">
+              ${img ? `<img src="${escapeHtml(img)}" crossorigin="anonymous" onerror="this.remove()" class="w-full h-full object-cover" />` : escapeHtml(name.slice(0, 1))}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between text-xs mb-0.5">
+                <span class="font-medium truncate">${escapeHtml(name)}</span>
+                <span class="text-pink-300 font-semibold">${cnt} 场</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-indigo-400 to-pink-400" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      const topV = Array.from(venueMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 3);
+      document.getElementById("posterTopVenues").innerHTML = topV.map(([v, c], i) =>
+        `<div class="truncate">${i + 1}. ${escapeHtml(v)} <span class="text-emerald-300">(${c})</span></div>`
+      ).join("") || "<div>暂无</div>";
+
+      let maxD = ["-", 0], maxM = ["-", 0];
+      dayMap.forEach((c, d) => { if (c > maxD[1]) maxD = [d, c]; });
+      monthMap.forEach((c, m) => { if (c > maxM[1]) maxM = [m, c]; });
+      const jpC = JP_PREFS.filter(p => regionSet.has(p.n)).length;
+      document.getElementById("posterHighlights").innerHTML = `
+        <div>🔥 单日最高：<b>${maxD[1]}</b> 场</div>
+        <div>⚡ 最高产月：<b>${maxM[0]}</b> (${maxM[1]})</div>
+        <div>🗾 日本制霸：<b>${jpC} / 47</b></div>
+      `;
+      document.getElementById("posterFooterDate").textContent = "Generated " + TODAY;
+
+      const m = document.getElementById("posterModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closePosterModal() {
+      const m = document.getElementById("posterModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    async function downloadPoster() {
+      const btn = document.getElementById("btnDownloadPoster");
+      btn.textContent = "⏳ 正在渲染高清图片...";
+      btn.disabled = true;
+      try {
+        const canvas = await html2canvas(document.getElementById("posterCard"), {
+          backgroundColor: "#09090b",
+          scale: 2,
+          useCORS: true,
+          allowTaint: false
+        });
+        const link = document.createElement("a");
+        link.download = `Naoneru_Events_${currentYear}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+      } catch (e) {
+        alert("生成图片失败，请直接截图保存：" + e.message);
+      } finally {
+        btn.textContent = "⬇️ 下载高清 PNG 海报";
+        btn.disabled = false;
+      }
+    }
+
+    // 9. 其他弹窗
     function setCustomImage(key, event) {
       if (event) event.stopPropagation();
       const url = prompt("请输入图片链接 URL（留空则恢复自动抓取）：", customImages[key] || "");
@@ -831,6 +1452,9 @@
     }
 
     function openImportModal() {
+      const merged = { ...EVENT_NOTES, ...localNotes };
+      const cnt = Object.values(merged).filter(Boolean).length;
+      document.getElementById("notesCountText").textContent = cnt;
       document.getElementById("importModal").classList.remove("hidden");
       document.getElementById("importModal").classList.add("flex");
     }
