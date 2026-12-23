@@ -307,4 +307,73 @@ def fetch_events():
                 eid = future_map[fut]
                 events_cache[eid] = fut.result()
                 done += 1
-                if done % 50 ==
+                if done % 50 == 0 or done == len(missing_ids):
+                    print(f"  进度：{done}/{len(missing_ids)}")
+
+        with open(EVENTS_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(events_cache, f, ensure_ascii=False, indent=2)
+
+    actor_counter = Counter()
+    events = []
+    for ev in raw_events:
+        cast = events_cache.get(ev["id"], [])
+        for name in cast:
+            actor_counter[name] += 1
+        ev["cast"] = cast
+        events.append(ev)
+
+    events.sort(key=lambda x: x["date"], reverse=True)
+
+    # 3/3 增量查询维基百科（含自动消歧义 + X头像兜底）
+    actors_cache = {}
+    if os.path.exists(ACTORS_CACHE_FILE):
+        try:
+            with open(ACTORS_CACHE_FILE, "r", encoding="utf-8") as f:
+                actors_cache = json.load(f)
+        except Exception:
+            actors_cache = {}
+
+    actors_cache = {k: v for k, v in actors_cache.items() if k in actor_counter}
+
+    queried = 0
+    for name, cnt in actor_counter.most_common():
+        cached = actors_cache.get(name)
+        need_update = (not cached) or (
+            not cached.get("wiki_v4") and (not cached.get("agency") or not cached.get("avatar"))
+        )
+        if need_update and queried < 60:
+            info = fetch_wiki_actor_info(name)
+            if cached:
+                if not info["agency"] and cached.get("agency"):
+                    info["agency"] = cached["agency"]
+                if cached.get("avatar"):
+                    info["avatar"] = cached["avatar"]
+            if not info["avatar"]:
+                info["avatar"] = try_download_avatar(name, info["official_url"], info.get("twitter", ""))
+            actors_cache[name] = info
+            queried += 1
+            time.sleep(0.2)
+
+    with open(ACTORS_CACHE_FILE, "w", encoding="utf-8") as f:
+        json.dump(actors_cache, f, ensure_ascii=False, indent=2)
+
+    output = {
+        "updatedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "user": USERNAME,
+        "total": len(events),
+        "actors": actors_cache,
+        "events": events
+    }
+
+    with open("data.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, ensure_ascii=False, indent=2)
+
+    print(f"\n全部完成！共 {len(events)} 场活动，本次新查/补全维基 {queried} 人。")
+    print("声优场次 TOP 10 校验：")
+    for name, cnt in actor_counter.most_common(10):
+        ag = actors_cache.get(name, {}).get("agency", "未查询")
+        av = "有头像" if actors_cache.get(name, {}).get("avatar") else "无头像"
+        print(f"  - {name} ({ag} / {av}): {cnt} 场")
+
+if __name__ == "__main__":
+    fetch_events()
