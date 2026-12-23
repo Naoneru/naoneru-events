@@ -3,6 +3,7 @@ import os
 import re
 import time
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from urllib.parse import urljoin, quote
 import requests
@@ -11,7 +12,8 @@ from bs4 import BeautifulSoup
 USERNAME = "Naoneru"
 MIN_YEAR = 2016
 BASE_URL = f"https://www.eventernote.com/users/{USERNAME}/events"
-CACHE_FILE = "actors_cache.json"
+EVENTS_CACHE_FILE = "events_cache.json"
+ACTORS_CACHE_FILE = "actors_cache.json"
 AVATAR_DIR = "avatars"
 
 HEADERS = {
@@ -20,7 +22,7 @@ HEADERS = {
 }
 
 PREF_KEYWORDS = {
-    "東京": ["東京", "新宿", "渋谷", "池袋", "秋葉原", "有明", "お台場", "科学技術館", "サイエンスホール", "武道館", "中野", "恵比寿", "浜離宮", "有楽町", "大手町", "神田", "赤坂", "六本木", "品川", "銀座", "豊洲", "日比谷", "代官山", "高田馬場", "三鷹", "下北沢", "浅草", "雷5656", "星陵", "全電通", "二子玉川", "光が丘", "羽田", "明治大学", "中央大学", "学習院", "専修大学", "高千穂大学", "多摩", "聖蹟桜ヶ丘", "錦糸町", "上野", "一ツ橋", "文化放送", "メディアプラス", "虎ノ門", "ニッショー", "麹町", "松涛", "歌舞伎町", "汐留", "書泉", "北とぴあ", "山野ホール", "証券会館", "丸ビル"],
+    "東京": ["東京", "新宿", "渋谷", "SHIBUYA", "池袋", "秋葉原", "有明", "お台場", "科学技術館", "サイエンスホール", "武道館", "中野", "恵比寿", "浜離宮", "有楽町", "大手町", "神田", "赤坂", "六本木", "品川", "銀座", "豊洲", "日比谷", "代官山", "高田馬場", "三鷹", "下北沢", "浅草", "雷5656", "星陵", "全電通", "二子玉川", "光が丘", "羽田", "明治大学", "中央大学", "学習院", "専修大学", "高千穂大学", "多摩", "聖蹟桜ヶ丘", "錦糸町", "上野", "一ツ橋", "文化放送", "メディアプラス", "虎ノ門", "ニッショー", "麹町", "松涛", "歌舞伎町", "汐留", "書泉", "北とぴあ", "山野ホール", "証券会館", "丸ビル"],
     "神奈川": ["神奈川", "横浜", "川崎", "パシフィコ", "Kアリーナ", "カルッツ", "チネチッタ", "クラブチッタ", "赤レンガ", "ブルク13", "新都市ホール", "はまぎん", "チッタデッラ"],
     "埼玉": ["埼玉", "さいたま", "所沢", "ベルーナ", "西武ドーム", "大宮", "川越", "三郷", "サクラタウン", "レイボック", "ステラタウン", "けやきひろば"],
     "千葉": ["千葉", "幕張", "船橋", "中山競馬場"],
@@ -54,14 +56,32 @@ def guess_prefecture(venue: str) -> str:
             return pref
     return "その他"
 
+def fetch_event_detail_cast(ev_id: str) -> list:
+    """直接访问单场活动独立页面抓取精准声优列表，100% 杜绝串场"""
+    url = f"https://www.eventernote.com/events/{ev_id}"
+    try:
+        r = requests.get(url, headers=HEADERS, timeout=15)
+        if r.status_code != 200:
+            return []
+        soup = BeautifulSoup(r.text, "html5lib")
+        cast = []
+        # 优先在活动详情主区域内提取出演者
+        container = soup.select_one("div.gb_event_detail") or soup.select_one("div.event_detail") or soup
+        for a in container.select('a[href*="/actors/"]'):
+            name = a.get_text(strip=True)
+            if name and name not in cast:
+                cast.append(name)
+        return cast
+    except Exception:
+        return []
+
 def clean_wiki_text(text: str) -> str:
-    text = re.sub(r"\[[^\]]*\]", "", text)  # 去掉 [1] 引用标记
-    text = re.sub(r"（[^）]*）|\([^)]*\)", "", text)  # 去掉括号备注
+    text = re.sub(r"\[[^\]]*\]", "", text)
+    text = re.sub(r"（[^）]*）|\([^)]*\)", "", text)
     text = text.split("\n")[0].strip()
     return text.strip(" ・,、")
 
 def fetch_wiki_actor_info(name: str) -> dict:
-    """从日文维基百科自动提取事务所与公式页链接"""
     clean_name = name.replace(" ", "").replace(" ", "")
     info = {
         "agency": "",
@@ -70,26 +90,20 @@ def fetch_wiki_actor_info(name: str) -> dict:
         "avatar": ""
     }
     try:
-        api_url = "https://ja.wikipedia.org/w/api.php"
-        params = {
-            "action": "parse",
-            "page": clean_name,
-            "prop": "text",
-            "format": "json",
-            "redirects": 1
-        }
-        r = requests.get(api_url, params=params, headers=HEADERS, timeout=12)
+        r = requests.get(
+            "https://ja.wikipedia.org/w/api.php",
+            params={"action": "parse", "page": clean_name, "prop": "text", "format": "json", "redirects": 1},
+            headers=HEADERS,
+            timeout=12
+        )
         data = r.json()
         if "error" in data:
             return info
-
-        html = data["parse"]["text"]["*"]
-        soup = BeautifulSoup(html, "html5lib")
+        soup = BeautifulSoup(data["parse"]["text"]["*"], "html5lib")
         infobox = soup.select_one("table.infobox")
         if infobox:
             for tr in infobox.select("tr"):
-                th = tr.find("th")
-                td = tr.find("td")
+                th, td = tr.find("th"), tr.find("td")
                 if not th or not td:
                     continue
                 label = th.get_text(strip=True)
@@ -101,12 +115,11 @@ def fetch_wiki_actor_info(name: str) -> dict:
                     a = td.find("a", href=True)
                     if a and a["href"].startswith("http"):
                         info["official_url"] = a["href"]
-    except Exception as e:
-        print(f"  [Wiki查询跳过] {name}: {e}")
+    except Exception:
+        pass
     return info
 
 def try_download_avatar(name: str, official_url: str) -> str:
-    """尝试从事务所公式页自动抓取头像并保存到 avatars/ 目录"""
     if not official_url or not official_url.startswith("http"):
         return ""
     os.makedirs(AVATAR_DIR, exist_ok=True)
@@ -114,32 +127,26 @@ def try_download_avatar(name: str, official_url: str) -> str:
     local_path = f"{AVATAR_DIR}/{safe_name}.jpg"
     if os.path.exists(local_path) and os.path.getsize(local_path) > 2000:
         return local_path
-
     try:
         r = requests.get(official_url, headers=HEADERS, timeout=10)
         if r.status_code != 200:
             return ""
         soup = BeautifulSoup(r.text, "html5lib")
         img_url = ""
-
-        # 优先尝试 og:image
         og = soup.find("meta", property="og:image")
         if og and og.get("content"):
             cand = urljoin(official_url, og["content"])
-            if not any(bad in cand.lower() for bad in ["logo", "ogp_default", "noimage", "banner", "icon"]):
+            if not any(b in cand.lower() for b in ["logo", "ogp_default", "noimage", "banner", "icon"]):
                 img_url = cand
-
-        # 其次查找页面内像公式照的 img
         if not img_url:
             for img in soup.find_all("img", src=True):
                 src = urljoin(official_url, img["src"])
                 low = src.lower()
-                if any(bad in low for bad in ["logo", "icon", "btn", "nav", "header", "footer", "banner", ".svg", ".gif"]):
+                if any(b in low for b in ["logo", "icon", "btn", "nav", "header", "footer", "banner", ".svg", ".gif"]):
                     continue
-                if any(good in low for good in ["profile", "talent", "actor", "cast", "photo", "portrait", "uploads", "member"]):
+                if any(g in low for g in ["profile", "talent", "actor", "cast", "photo", "portrait", "uploads", "member"]):
                     img_url = src
                     break
-
         if img_url:
             img_r = requests.get(img_url, headers={**HEADERS, "Referer": official_url}, timeout=10)
             if img_r.status_code == 200 and len(img_r.content) > 4000 and "image" in img_r.headers.get("Content-Type", ""):
@@ -151,38 +158,30 @@ def try_download_avatar(name: str, official_url: str) -> str:
     return ""
 
 def fetch_events():
-    print(f"正在使用 html5lib 逐页抓取 Eventernote [{USERNAME}] 的全部活动...")
-    events = []
+    print(f"1/3 正在抓取 Eventernote [{USERNAME}] 的活动列表（仅提取 ID、日期、标题、场馆）...")
+    raw_events = []
     seen_ids = set()
-    actor_counter = Counter()
 
     for page in range(1, 60):
-        url = f"{BASE_URL}?page={page}"
-        resp = requests.get(url, headers=HEADERS, timeout=30)
+        resp = requests.get(f"{BASE_URL}?page={page}", headers=HEADERS, timeout=30)
         resp.raise_for_status()
-        # 使用 html5lib，与 Chrome 浏览器 DOM 解析 100% 一致，杜绝错位
         soup = BeautifulSoup(resp.text, "html5lib")
-
         ul = soup.select_one("div.gb_event_list > ul")
         if not ul:
             break
-
         items = ul.find_all("li", class_="clearfix", recursive=False)
         if not items:
             break
 
         new_in_page = 0
         reached_min_year = False
-
         for li in items:
             ev_div = li.find("div", class_="event", recursive=False)
             if not ev_div:
                 continue
-
             title_a = ev_div.select_one('h4 a[href*="/events/"]')
             if not title_a:
                 continue
-
             m_id = re.search(r"/events/(\d+)", title_a.get("href", ""))
             if not m_id:
                 continue
@@ -191,72 +190,92 @@ def fetch_events():
                 continue
 
             date_div = li.find("div", class_="date", recursive=False)
-            date_text = date_div.get_text(" ", strip=True) if date_div else ""
-            m_date = re.search(r"(\d{4}-\d{2}-\d{2})", date_text)
+            m_date = re.search(r"(\d{4}-\d{2}-\d{2})", date_div.get_text(" ", strip=True) if date_div else "")
             if not m_date:
                 continue
             date_str = m_date.group(1)
-
             if int(date_str[:4]) < MIN_YEAR:
                 reached_min_year = True
                 continue
 
-            title = title_a.get_text(strip=True)
             place_div = ev_div.find("div", class_="place", recursive=False)
             place_a = place_div.find("a") if place_div else None
             venue = place_a.get_text(strip=True) if place_a else "会場未定"
 
-            cast = []
-            actor_div = ev_div.find("div", class_="actor", recursive=False)
-            if actor_div:
-                for a in actor_div.select('a[href*="/actors/"]'):
-                    name = a.get_text(strip=True)
-                    if name and name not in cast:
-                        cast.append(name)
-                        actor_counter[name] += 1
-
             seen_ids.add(ev_id)
             new_in_page += 1
-            events.append({
+            raw_events.append({
                 "id": ev_id,
                 "date": date_str,
-                "title": title,
+                "title": title_a.get_text(strip=True),
                 "venue": venue,
                 "prefecture": guess_prefecture(venue),
-                "cast": cast,
                 "url": f"https://www.eventernote.com/events/{ev_id}"
             })
 
-        print(f"第 {page} 页抓取完成：新增 {new_in_page} 场（累计 {len(events)} 场）")
         if new_in_page == 0 or reached_min_year:
             break
-        time.sleep(0.3)
+        time.sleep(0.2)
+
+    print(f"共找到 {len(raw_events)} 场活动。")
+
+    # 2/3 从独立活动详情页并发拉取精准 cast（带本地缓存，下次秒速完成）
+    events_cache = {}
+    if os.path.exists(EVENTS_CACHE_FILE):
+        try:
+            with open(EVENTS_CACHE_FILE, "r", encoding="utf-8") as f:
+                events_cache = json.load(f)
+        except Exception:
+            events_cache = {}
+
+    missing_ids = [ev["id"] for ev in raw_events if ev["id"] not in events_cache]
+    print(f"2/3 正在从独立活动页精准抓取声优名单（需新抓取 {len(missing_ids)} 场，已缓存 {len(raw_events) - len(missing_ids)} 场）...")
+
+    if missing_ids:
+        done = 0
+        with ThreadPoolExecutor(max_workers=5) as executor:
+            future_map = {executor.submit(fetch_event_detail_cast, eid): eid for eid in missing_ids}
+            for fut in as_completed(future_map):
+                eid = future_map[fut]
+                events_cache[eid] = fut.result()
+                done += 1
+                if done % 50 == 0 or done == len(missing_ids):
+                    print(f"  进度：{done}/{len(missing_ids)}")
+
+        with open(EVENTS_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(events_cache, f, ensure_ascii=False, indent=2)
+
+    actor_counter = Counter()
+    events = []
+    for ev in raw_events:
+        cast = events_cache.get(ev["id"], [])
+        for name in cast:
+            actor_counter[name] += 1
+        ev["cast"] = cast
+        events.append(ev)
 
     events.sort(key=lambda x: x["date"], reverse=True)
 
-    # 加载已有声优缓存（避免重复请求维基百科）
+    # 3/3 增量查询日文维基百科（事务所 & 官网头像）
     actors_cache = {}
-    if os.path.exists(CACHE_FILE):
+    if os.path.exists(ACTORS_CACHE_FILE):
         try:
-            with open(CACHE_FILE, "r", encoding="utf-8") as f:
+            with open(ACTORS_CACHE_FILE, "r", encoding="utf-8") as f:
                 actors_cache = json.load(f)
         except Exception:
             actors_cache = {}
 
-    # 优先为出现次数 >= 2 的声优（或新出现的声优）自动从维基百科补全事务所与头像
-    # 每次运行最多新查 60 人，防止 GitHub Actions 超时；多跑一两次即可全部补齐
     queried = 0
     for name, cnt in actor_counter.most_common():
         if name not in actors_cache and queried < 60:
-            print(f"  正在从日文维基百科查询：{name} ({cnt} 场)...")
             info = fetch_wiki_actor_info(name)
             if info["official_url"]:
                 info["avatar"] = try_download_avatar(name, info["official_url"])
             actors_cache[name] = info
             queried += 1
-            time.sleep(0.25)
+            time.sleep(0.2)
 
-    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+    with open(ACTORS_CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(actors_cache, f, ensure_ascii=False, indent=2)
 
     output = {
@@ -270,7 +289,7 @@ def fetch_events():
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"\n全部抓取完成！共 {len(events)} 场活动，本次新查询维基 {queried} 位声优。")
+    print(f"\n全部完成！共 {len(events)} 场活动，本次新查维基 {queried} 人。")
     print("声优场次 TOP 10 校验：")
     for name, cnt in actor_counter.most_common(10):
         ag = actors_cache.get(name, {}).get("agency", "未查询")
