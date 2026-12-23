@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 08:27",
+  "updatedAt": "2026-12-24 07:32 JST",
   "user": "Naoneru",
   "total": 439,
   "actors": {
@@ -4475,6 +4475,20 @@
       "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%AA%E7%94%B0%E9%9B%85%E5%8F%8B",
       "avatar": "",
       "wiki_v4": true
+    },
+    "野中ここな": {
+      "agency": "アミューズクリエイティブスタジオ",
+      "official_url": "https://www.amuse.co.jp/artist/A8878/index.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%87%8E%E4%B8%AD%E3%81%93%E3%81%93%E3%81%AA",
+      "avatar": "avatars/野中ここな.jpg",
+      "wiki_v4": true
+    },
+    "藤堂真衣": {
+      "agency": "賢プロダクション",
+      "official_url": "https://www.kenproduction.co.jp/talent/129",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E8%97%A4%E5%A0%82%E7%9C%9F%E8%A1%A3",
+      "avatar": "",
+      "wiki_v4": true
     }
   },
   "events": [
@@ -4786,17 +4800,6 @@
       ]
     },
     {
-      "id": "500823",
-      "date": "2027-02-21",
-      "title": "『10周年ありがとう ようこそ、私のふるさとへ こはらのへや in 川越』1st",
-      "venue": "川越プリンスホテル",
-      "prefecture": "埼玉",
-      "url": "https://www.eventernote.com/events/500823",
-      "cast": [
-        "小原好美"
-      ]
-    },
-    {
       "id": "504704",
       "date": "2027-02-13",
       "title": "薄井友里と川村玲奈がYATTEKURU【第2部】",
@@ -4974,17 +4977,6 @@
       ]
     },
     {
-      "id": "491186",
-      "date": "2027-01-10",
-      "title": "飯田ヒカルのヒカROOM Route OKINAWA  PHOTOBOOK 2部 サイン会 福岡",
-      "venue": "!_福岡県内某所",
-      "prefecture": "福岡",
-      "url": "https://www.eventernote.com/events/491186",
-      "cast": [
-        "飯田ヒカル"
-      ]
-    },
-    {
       "id": "491190",
       "date": "2027-01-10",
       "title": "飯田ヒカルのヒカROOM Route OKINAWA  PHOTOBOOK 4部 オフショットチェキお渡し会 福岡",
@@ -5144,6 +5136,18 @@
         "上田麗奈",
         "小原好美",
         "永瀬アンナ"
+      ]
+    },
+    {
+      "id": "485535",
+      "date": "2026-11-29",
+      "title": "『湊みやの一枚いいですか？』〜1st Location 福岡編〜【ゲスト：川村玲奈】夜の部",
+      "venue": "雷5656会館ときわホール",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/485535",
+      "cast": [
+        "湊みや",
+        "川村玲奈"
       ]
     },
     {
@@ -5697,6 +5701,19 @@
       ]
     },
     {
+      "id": "481425",
+      "date": "2026-08-08",
+      "title": "『声優グランプリPresents 浴衣のキミと夏祭り2026』昼の部",
+      "venue": "東京証券会館ホール",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/481425",
+      "cast": [
+        "川村玲奈",
+        "野中ここな",
+        "湊みや"
+      ]
+    },
+    {
       "id": "474855",
       "date": "2026-08-02",
       "title": "リーディングシアター『0と1と私／めぐる』8月2日 昼の部",
@@ -6128,6 +6145,17 @@
       ]
     },
     {
+      "id": "465649",
+      "date": "2026-05-24",
+      "title": "飯田ヒカル× GEKIROCK CLOTHING スペシャル・コラボ 特典会イベント",
+      "venue": "GEKIROCK CLOTHING渋谷店",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/465649",
+      "cast": [
+        "飯田ヒカル"
+      ]
+    },
+    {
       "id": "469595",
       "date": "2026-05-09",
       "title": "鈴木みのり「みのりダイアリー」番組2周年記念イベント 第①部",
@@ -6293,18 +6321,6 @@
       ]
     },
     {
-      "id": "462322",
-      "date": "2026-04-12",
-      "title": "ややとみの イベなり2026〜春の陣〜 昼の部",
-      "venue": "星陵会館",
-      "prefecture": "東京",
-      "url": "https://www.eventernote.com/events/462322",
-      "cast": [
-        "山根綺",
-        "富田美憂"
-      ]
-    },
-    {
       "id": "464976",
       "date": "2026-04-11",
       "title": "長月あおいのいたごち1stイベント ナガツキ春のお世話まつり〜転生したら関交協ハーモニックホールにいた件〜昼の部〜お茶会〜",
@@ -6337,28 +6353,6 @@
         "本村玲奈",
         "三波春香",
         "百瀬帆南"
-      ]
-    },
-    {
-      "id": "469955",
-      "date": "2026-04-05",
-      "title": "桑原由気のタンチカ！アンダーグラウンド＃1〈第1部〉",
-      "venue": "LOFT9 Shibuya(ロフトナイン渋谷)",
-      "prefecture": "東京",
-      "url": "https://www.eventernote.com/events/469955",
-      "cast": [
-        "桑原由気"
-      ]
-    },
-    {
-      "id": "469956",
-      "date": "2026-04-05",
-      "title": "桑原由気のタンチカ！アンダーグラウンド＃1〈第2部〉",
-      "venue": "LOFT9 Shibuya(ロフトナイン渋谷)",
-      "prefecture": "東京",
-      "url": "https://www.eventernote.com/events/469956",
-      "cast": [
-        "桑原由気"
       ]
     },
     {
@@ -7381,6 +7375,21 @@
       ]
     },
     {
+      "id": "413096",
+      "date": "2025-03-22",
+      "title": "「AnimeJapan 2025」DAY1 WHITE STAGE『「神椿市建設中。」スペシャルステージ』",
+      "venue": "東京ビッグサイト(東京国際展示場)",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/413096",
+      "cast": [
+        "佐倉綾音",
+        "富田美憂",
+        "阿座上洋平",
+        "藤堂真衣",
+        "伊藤静"
+      ]
+    },
+    {
       "id": "421340",
       "date": "2025-03-22",
       "title": "「AnimeJapan 2025」サテライトブース「『想星のアクエリオン Myth of Emotions』サテライトブーススペシャルステージ」",
@@ -7685,6 +7694,19 @@
       ]
     },
     {
+      "id": "391515",
+      "date": "2024-11-03",
+      "title": "超時空ファンクラブ マクロス魂 ミーティング2024.11.3 〜ラジオ公開収録とバースデイソングを一緒に歌おう♪〜【夜: バースデイソングを一緒に歌おう♪】",
+      "venue": "新都市ホール",
+      "prefecture": "神奈川",
+      "url": "https://www.eventernote.com/events/391515",
+      "cast": [
+        "鈴木みのり",
+        "Junna",
+        "安野希世乃"
+      ]
+    },
+    {
       "id": "391490",
       "date": "2024-11-02",
       "title": "第140回明大祭 石見舞菜香と市ノ瀬加那のGril's Talk Event In Meiji University",
@@ -7814,17 +7836,6 @@
         "前田拳太郎",
         "白石晴香",
         "石見舞菜香"
-      ]
-    },
-    {
-      "id": "386433",
-      "date": "2024-09-21",
-      "title": "京都国際マンガ・アニメフェア2024『京都アニものづくりアワード2024』",
-      "venue": "みやこめっせ(京都市勧業館)",
-      "prefecture": "京都",
-      "url": "https://www.eventernote.com/events/386433",
-      "cast": [
-        "山根綺"
       ]
     },
     {
@@ -8788,6 +8799,17 @@
       ]
     },
     {
+      "id": "355120",
+      "date": "2023-11-05",
+      "title": "小原好美トークショー　中央大学だョ！ここちゃんの元に全員集合！",
+      "venue": "中央大学 多摩キャンパス",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/355120",
+      "cast": [
+        "小原好美"
+      ]
+    },
+    {
       "id": "352125",
       "date": "2023-10-09",
       "title": "上坂すみれと小原好美トークショーin学習院",
@@ -9308,6 +9330,21 @@
       ]
     },
     {
+      "id": "333044",
+      "date": "2023-03-25",
+      "title": "「AnimeJapan 2023」AJステージ『【定期公演】2023年度 応援合戦（主催：かぐや様は告らせたい / 後援：四宮グループ）』",
+      "venue": "東京ビッグサイト(東京国際展示場)",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/333044",
+      "cast": [
+        "古賀葵",
+        "古川慎",
+        "小原好美",
+        "鈴木崚汰",
+        "富田美憂"
+      ]
+    },
+    {
       "id": "335769",
       "date": "2023-03-25",
       "title": "「AnimeJapan 2023」ANIPLEXブース『魔王学院の不適合者Ⅱ 〜史上最強の魔王の始祖、転生して子孫たちのAJで集う〜』",
@@ -9360,6 +9397,18 @@
       "url": "https://www.eventernote.com/events/321137",
       "cast": [
         "鈴木みのり"
+      ]
+    },
+    {
+      "id": "332939",
+      "date": "2023-02-23",
+      "title": "「鈴木みのりと笑顔満タンで！」公開録音イベント②部",
+      "venue": "科学技術館サイエンスホール",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/332939",
+      "cast": [
+        "鈴木みのり",
+        "花井美春"
       ]
     },
     {
@@ -9919,13 +9968,15 @@
       ]
     },
     {
-      "id": "210349",
-      "date": "2019-08-16",
-      "title": "2019麽多动漫嘉年华 初日",
+      "id": "210540",
+      "date": "2019-08-18",
+      "title": "麽多动漫嘉年华　Motto Animation carnival 2019 3日目 和氣あず未トークショー＆サインお渡し会",
       "venue": "广州市保利世貿博览馆(広州市保利世貿博覧館)",
       "prefecture": "広州",
-      "url": "https://www.eventernote.com/events/210349",
-      "cast": []
+      "url": "https://www.eventernote.com/events/210540",
+      "cast": [
+        "和氣あず未"
+      ]
     },
     {
       "id": "205065",
@@ -10041,15 +10092,6 @@
       "venue": "!_国内外各所 (ライブビューイング等)",
       "prefecture": "LV/配信",
       "url": "https://www.eventernote.com/events/188441",
-      "cast": []
-    },
-    {
-      "id": "189815",
-      "date": "2019-01-19",
-      "title": "ラブライブ！サンシャイン!! Aqours 4th Love Live! 〜Saling to the Sunshine〜 Day.2 録画上映会 上海",
-      "venue": "星在(シンザイ)文化センター 夢想劇場 (旧：バンダイナムコ上海文化センター 夢想劇場／浅水湾文化芸術中心 Q.Hall)",
-      "prefecture": "上海",
-      "url": "https://www.eventernote.com/events/189815",
       "cast": []
     },
     {
@@ -10396,15 +10438,6 @@
       "venue": "!_海外某所・各所",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/133329",
-      "cast": []
-    },
-    {
-      "id": "133330",
-      "date": "2017-10-06",
-      "title": "ラブライブ！サンシャイン!! Aqours 2nd LoveLive! HAPPY PARTY TRAIN TOUR 埼玉公演1日目(2017/09/29) 海外上映会10/6",
-      "venue": "!_海外某所・各所",
-      "prefecture": "その他",
-      "url": "https://www.eventernote.com/events/133330",
       "cast": []
     },
     {

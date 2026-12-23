@@ -4471,5 +4471,19 @@
     "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%AA%E7%94%B0%E9%9B%85%E5%8F%8B",
     "avatar": "",
     "wiki_v4": true
+  },
+  "野中ここな": {
+    "agency": "アミューズクリエイティブスタジオ",
+    "official_url": "https://www.amuse.co.jp/artist/A8878/index.html",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%87%8E%E4%B8%AD%E3%81%93%E3%81%93%E3%81%AA",
+    "avatar": "avatars/野中ここな.jpg",
+    "wiki_v4": true
+  },
+  "藤堂真衣": {
+    "agency": "賢プロダクション",
+    "official_url": "https://www.kenproduction.co.jp/talent/129",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%97%A4%E5%A0%82%E7%9C%9F%E8%A1%A3",
+    "avatar": "",
+    "wiki_v4": true
   }
 }
