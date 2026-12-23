@@ -21,9 +21,13 @@ HEADERS = {
     "Accept-Language": "ja,en-US;q=0.9,en;q=0.8"
 }
 
-# 维基百科 API 专用合规请求头，避免被 403 拦截
 WIKI_HEADERS = {
     "User-Agent": "NaoneruEventArchive/1.0 (https://github.com/Naoneru/naoneru-events)"
+}
+
+# 如有极少数冷门新人或刚移籍维基未更新，可在此手动覆盖
+MANUAL_OVERRIDES = {
+    "鈴木みのり": {"agency": "青二プロダクション", "official_url": "https://www.aoni.co.jp/search/suzuki-minori.html"}
 }
 
 PREF_KEYWORDS = {
@@ -71,7 +75,6 @@ def fetch_event_detail_cast(ev_id: str) -> list:
         soup = BeautifulSoup(r.text, "html5lib")
         for tag in soup.select("header, footer, nav, aside, .gb_header, .gb_footer, #header, #footer"):
             tag.decompose()
-        # 精准定位并移除页脚里的「人気ランキング / 水樹奈々のイベント / 田村ゆかり」所在列表，不误伤正文
         for a in soup.find_all("a"):
             txt = a.get_text(strip=True)
             if txt in ("人気の声優/アーティストランキング", "水樹奈々のイベント", "声優/アーティストを探す"):
@@ -98,25 +101,18 @@ def clean_wiki_text(text: str) -> str:
     text = text.split("\n")[0].strip()
     return text.strip(" ・,、")
 
-def fetch_wiki_actor_info(name: str) -> dict:
-    clean_name = name.replace(" ", "").replace(" ", "")
-    info = {
-        "agency": "",
-        "official_url": "",
-        "wiki_url": f"https://ja.wikipedia.org/wiki/{quote(clean_name)}",
-        "avatar": "",
-        "wiki_v2": True
-    }
+def _parse_wiki_page(page_title: str) -> dict:
+    res = {"agency": "", "official_url": "", "twitter": "", "wiki_url": f"https://ja.wikipedia.org/wiki/{quote(page_title)}"}
     try:
         r = requests.get(
             "https://ja.wikipedia.org/w/api.php",
-            params={"action": "parse", "page": clean_name, "prop": "text", "format": "json", "redirects": 1},
+            params={"action": "parse", "page": page_title, "prop": "text", "format": "json", "redirects": 1},
             headers=WIKI_HEADERS,
             timeout=12
         )
         data = r.json()
         if "error" in data:
-            return info
+            return res
         soup = BeautifulSoup(data["parse"]["text"]["*"], "html5lib")
         infobox = soup.select_one("table.infobox")
         if infobox:
@@ -128,51 +124,105 @@ def fetch_wiki_actor_info(name: str) -> dict:
                 if "事務所" in label or label == "所属":
                     agency = clean_wiki_text(td.get_text("\n", strip=True))
                     if agency and len(agency) <= 30:
-                        info["agency"] = agency
+                        res["agency"] = agency
                 elif "公式" in label or "プロフィール" in label or "サイト" in label:
                     a = td.find("a", href=True)
                     if a and a["href"].startswith("http"):
-                        info["official_url"] = a["href"]
+                        res["official_url"] = a["href"]
+
+        reserved = {"share", "intent", "home", "search", "hashtag", "i", "explore", "tos", "privacy"}
+        for a in soup.find_all("a", href=True):
+            m = re.match(r"^https?://(?:www\.|mobile\.)?(?:twitter\.com|x\.com)/([A-Za-z0-9_]{1,15})(?:[/?#]|$)", a["href"])
+            if m and m.group(1).lower() not in reserved:
+                res["twitter"] = m.group(1)
+                break
     except Exception:
         pass
+    return res
+
+def fetch_wiki_actor_info(name: str) -> dict:
+    clean_name = name.replace(" ", "").replace(" ", "")
+    # 1. 先查原名；若无事务所（例如遇到消歧义页），自动再查「原名 (声優)」
+    res = _parse_wiki_page(clean_name)
+    if not res["agency"]:
+        res_va = _parse_wiki_page(f"{clean_name} (声優)")
+        if res_va["agency"] or res_va["twitter"] or res_va["official_url"]:
+            res = res_va
+
+    info = {
+        "agency": res["agency"],
+        "official_url": res["official_url"],
+        "twitter": res["twitter"],
+        "wiki_url": res["wiki_url"],
+        "avatar": "",
+        "wiki_v4": True
+    }
+
+    # 应用手动覆盖项
+    if clean_name in MANUAL_OVERRIDES:
+        info.update(MANUAL_OVERRIDES[clean_name])
     return info
 
-def try_download_avatar(name: str, official_url: str) -> str:
-    if not official_url or not official_url.startswith("http"):
-        return ""
+def try_download_avatar(name: str, official_url: str, twitter_handle: str = "") -> str:
     os.makedirs(AVATAR_DIR, exist_ok=True)
     safe_name = re.sub(r'[\\/:*?"<>|]', "_", name.replace(" ", ""))
     local_path = f"{AVATAR_DIR}/{safe_name}.jpg"
     if os.path.exists(local_path) and os.path.getsize(local_path) > 2000:
         return local_path
-    try:
-        r = requests.get(official_url, headers=HEADERS, timeout=10)
-        if r.status_code != 200:
-            return ""
-        soup = BeautifulSoup(r.text, "html5lib")
-        img_url = ""
-        og = soup.find("meta", property="og:image")
-        if og and og.get("content"):
-            cand = urljoin(official_url, og["content"])
-            if not any(b in cand.lower() for b in ["logo", "ogp_default", "noimage", "banner", "icon"]):
-                img_url = cand
-        if not img_url:
-            for img in soup.find_all("img", src=True):
-                src = urljoin(official_url, img["src"])
-                low = src.lower()
-                if any(b in low for b in ["logo", "icon", "btn", "nav", "header", "footer", "banner", ".svg", ".gif"]):
-                    continue
-                if any(g in low for g in ["profile", "talent", "actor", "cast", "photo", "portrait", "uploads", "member"]):
-                    img_url = src
-                    break
-        if img_url:
-            img_r = requests.get(img_url, headers={**HEADERS, "Referer": official_url}, timeout=10)
-            if img_r.status_code == 200 and len(img_r.content) > 4000 and "image" in img_r.headers.get("Content-Type", ""):
-                with open(local_path, "wb") as f:
-                    f.write(img_r.content)
-                return local_path
-    except Exception:
-        pass
+
+    # 1. 优先尝试事务所官网公式照
+    if official_url and official_url.startswith("http"):
+        try:
+            r = requests.get(official_url, headers=HEADERS, timeout=10)
+            if r.status_code == 200:
+                soup = BeautifulSoup(r.text, "html5lib")
+                img_url = ""
+                og = soup.find("meta", property="og:image")
+                if og and og.get("content"):
+                    cand = urljoin(official_url, og["content"])
+                    if not any(b in cand.lower() for b in ["logo", "ogp_default", "noimage", "banner", "icon"]):
+                        img_url = cand
+                if not img_url:
+                    for img in soup.find_all("img", src=True):
+                        src = urljoin(official_url, img["src"])
+                        low = src.lower()
+                        if any(b in low for b in ["logo", "icon", "btn", "nav", "header", "footer", "banner", ".svg", ".gif"]):
+                            continue
+                        if any(g in low for g in ["profile", "talent", "actor", "cast", "photo", "portrait", "uploads", "member"]):
+                            img_url = src
+                            break
+                if img_url:
+                    img_r = requests.get(img_url, headers={**HEADERS, "Referer": official_url}, timeout=10)
+                    if img_r.status_code == 200 and len(img_r.content) > 4000 and "image" in img_r.headers.get("Content-Type", ""):
+                        with open(local_path, "wb") as f:
+                            f.write(img_r.content)
+                        return local_path
+        except Exception:
+            pass
+
+    # 2. 官网抓不到时，自动兜底抓 X (Twitter) 高清头像
+    if twitter_handle:
+        tw_urls = []
+        try:
+            fx = requests.get(f"https://api.fxtwitter.com/{twitter_handle}", headers=HEADERS, timeout=10)
+            if fx.status_code == 200:
+                av = fx.json().get("user", {}).get("avatar_url", "")
+                if av:
+                    tw_urls.append(av.replace("_normal.", "_400x400."))
+        except Exception:
+            pass
+        tw_urls.append(f"https://unavatar.io/x/{twitter_handle}")
+
+        for u in tw_urls:
+            try:
+                img_r = requests.get(u, headers=HEADERS, timeout=10)
+                if img_r.status_code == 200 and len(img_r.content) > 3000 and "image" in img_r.headers.get("Content-Type", ""):
+                    with open(local_path, "wb") as f:
+                        f.write(img_r.content)
+                    return local_path
+            except Exception:
+                continue
+
     return ""
 
 def fetch_events():
@@ -237,7 +287,7 @@ def fetch_events():
 
     print(f"共找到 {len(raw_events)} 场活动。")
 
-    # 2/3 读取活动缓存，若检测到旧版页脚污染（田村ゆかり异常高频）则自动清空重抓
+    # 2/3 读取活动缓存，只抓新增或为空的活动详情页
     events_cache = {}
     if os.path.exists(EVENTS_CACHE_FILE):
         try:
@@ -245,11 +295,6 @@ def fetch_events():
                 events_cache = json.load(f)
         except Exception:
             events_cache = {}
-
-    yukari_hits = sum(1 for c in events_cache.values() if isinstance(c, list) and "田村ゆかり" in c)
-    if yukari_hits > 100:
-        print("检测到旧缓存含页脚污染，正在自动清空并重新精准抓取...")
-        events_cache = {}
 
     missing_ids = [ev["id"] for ev in raw_events if not events_cache.get(ev["id"])]
     print(f"2/3 正在抓取独立活动页声优名单（需抓取 {len(missing_ids)} 场，已缓存 {len(raw_events) - len(missing_ids)} 场）...")
@@ -262,65 +307,4 @@ def fetch_events():
                 eid = future_map[fut]
                 events_cache[eid] = fut.result()
                 done += 1
-                if done % 50 == 0 or done == len(missing_ids):
-                    print(f"  进度：{done}/{len(missing_ids)}")
-
-        with open(EVENTS_CACHE_FILE, "w", encoding="utf-8") as f:
-            json.dump(events_cache, f, ensure_ascii=False, indent=2)
-
-    actor_counter = Counter()
-    events = []
-    for ev in raw_events:
-        cast = events_cache.get(ev["id"], [])
-        for name in cast:
-            actor_counter[name] += 1
-        ev["cast"] = cast
-        events.append(ev)
-
-    events.sort(key=lambda x: x["date"], reverse=True)
-
-    # 3/3 清理旧版垃圾声优词条，并用合规请求头重查维基百科补全事务所
-    actors_cache = {}
-    if os.path.exists(ACTORS_CACHE_FILE):
-        try:
-            with open(ACTORS_CACHE_FILE, "r", encoding="utf-8") as f:
-                actors_cache = json.load(f)
-        except Exception:
-            actors_cache = {}
-
-    # 自动剔除不在当前真实活动名单中的所有垃圾词条
-    actors_cache = {k: v for k, v in actors_cache.items() if k in actor_counter}
-
-    queried = 0
-    for name, cnt in actor_counter.most_common():
-        cached = actors_cache.get(name)
-        if (not cached or not cached.get("wiki_v2")) and queried < 60:
-            info = fetch_wiki_actor_info(name)
-            if info["official_url"]:
-                info["avatar"] = try_download_avatar(name, info["official_url"])
-            actors_cache[name] = info
-            queried += 1
-            time.sleep(0.2)
-
-    with open(ACTORS_CACHE_FILE, "w", encoding="utf-8") as f:
-        json.dump(actors_cache, f, ensure_ascii=False, indent=2)
-
-    output = {
-        "updatedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "user": USERNAME,
-        "total": len(events),
-        "actors": actors_cache,
-        "events": events
-    }
-
-    with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-
-    print(f"\n全部完成！共 {len(events)} 场活动，本次新查维基 {queried} 人。")
-    print("声优场次 TOP 10 校验：")
-    for name, cnt in actor_counter.most_common(10):
-        ag = actors_cache.get(name, {}).get("agency", "未查询")
-        print(f"  - {name} ({ag}): {cnt} 场")
-
-if __name__ == "__main__":
-    fetch_events()
+                if done % 50 ==
