@@ -1,0 +1,27 @@
+name: Sync Eventernote Data
+
+on:
+  schedule:
+    - cron: '0 18 * * *' # 每天日本时间凌晨 3:00 自动同步
+  workflow_dispatch:     # 支持在 GitHub 网页手动点按钮立刻同步
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests beautifulsoup4
+      - run: python fetch_eventernote.py
+      - name: Commit updated data.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --staged --quiet || git commit -m "chore: sync Eventernote data"
+          git push
