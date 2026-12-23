@@ -1,32 +1,36 @@
 import json
+import os
 import re
 import time
 from collections import Counter
 from datetime import datetime
+from urllib.parse import urljoin, quote
 import requests
 from bs4 import BeautifulSoup
 
 USERNAME = "Naoneru"
 MIN_YEAR = 2016
 BASE_URL = f"https://www.eventernote.com/users/{USERNAME}/events"
+CACHE_FILE = "actors_cache.json"
+AVATAR_DIR = "avatars"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
     "Accept-Language": "ja,en-US;q=0.9,en;q=0.8"
 }
 
 PREF_KEYWORDS = {
-    "東京": ["東京", "新宿", "渋谷", "池袋", "秋葉原", "有明", "お台場", "科学技術館", "サイエンスホール", "武道館", "中野", "恵比寿", "浜離宮", "有楽町", "大手町", "神田", "赤坂", "六本木", "品川", "銀座", "豊洲", "日比谷", "代官山", "高田馬場", "三鷹", "下北沢", "浅草", "雷5656", "星陵", "全電通", "二子玉川", "光が丘", "羽田", "明治大学", "中央大学", "学習院", "専修大学", "高千穂大学", "多摩", "聖蹟桜ヶ丘", "錦糸町", "上野", "一ツ橋", "文化放送", "メディアプラス"],
-    "神奈川": ["神奈川", "横浜", "川崎", "パシフィコ", "Kアリーナ", "カルッツ", "チネチッタ", "クラブチッタ", "赤レンガ", "ブルク13", "新都市ホール", "はまぎん"],
-    "埼玉": ["埼玉", "さいたま", "所沢", "ベルーナ", "西武ドーム", "大宮", "川越", "三郷", "サクラタウン"],
+    "東京": ["東京", "新宿", "渋谷", "池袋", "秋葉原", "有明", "お台場", "科学技術館", "サイエンスホール", "武道館", "中野", "恵比寿", "浜離宮", "有楽町", "大手町", "神田", "赤坂", "六本木", "品川", "銀座", "豊洲", "日比谷", "代官山", "高田馬場", "三鷹", "下北沢", "浅草", "雷5656", "星陵", "全電通", "二子玉川", "光が丘", "羽田", "明治大学", "中央大学", "学習院", "専修大学", "高千穂大学", "多摩", "聖蹟桜ヶ丘", "錦糸町", "上野", "一ツ橋", "文化放送", "メディアプラス", "虎ノ門", "ニッショー", "麹町", "松涛", "歌舞伎町", "汐留", "書泉", "北とぴあ", "山野ホール", "証券会館", "丸ビル"],
+    "神奈川": ["神奈川", "横浜", "川崎", "パシフィコ", "Kアリーナ", "カルッツ", "チネチッタ", "クラブチッタ", "赤レンガ", "ブルク13", "新都市ホール", "はまぎん", "チッタデッラ"],
+    "埼玉": ["埼玉", "さいたま", "所沢", "ベルーナ", "西武ドーム", "大宮", "川越", "三郷", "サクラタウン", "レイボック", "ステラタウン", "けやきひろば"],
     "千葉": ["千葉", "幕張", "船橋", "中山競馬場"],
     "群馬": ["群馬", "前橋", "高崎", "グリーンドーム"],
     "栃木": ["栃木", "宇都宮", "オリオンスクエア"],
     "茨城": ["茨城", "大洗"],
     "静岡": ["静岡", "七間町", "清水テルサ", "グランシップ"],
     "愛知": ["愛知", "名古屋", "栄", "ダイアモンドホール", "ナディアパーク", "ブロッサ"],
-    "大阪": ["大阪", "梅田", "難波", "なんば", "心斎橋", "日本橋", "八尾", "堺", "常翔ホール", "ちゃやまち", "BIGCAT", "Zepp Osaka"],
-    "兵庫": ["兵庫", "神戸", "西宮", "ワールド記念ホール"],
+    "大阪": ["大阪", "梅田", "難波", "なんば", "心斎橋", "日本橋", "八尾", "堺", "常翔ホール", "ちゃやまち", "BIGCAT", "Zepp Osaka", "ジョーシン", "アリオ八尾"],
+    "兵庫": ["兵庫", "神戸", "西宮", "ワールド記念ホール", "ポートオアシス"],
     "京都": ["京都", "ロームシアター", "みやこめっせ"],
     "福井": ["福井", "フェニックス・プラザ"],
     "新潟": ["新潟", "朱鷺メッセ"],
@@ -50,8 +54,104 @@ def guess_prefecture(venue: str) -> str:
             return pref
     return "その他"
 
+def clean_wiki_text(text: str) -> str:
+    text = re.sub(r"\[[^\]]*\]", "", text)  # 去掉 [1] 引用标记
+    text = re.sub(r"（[^）]*）|\([^)]*\)", "", text)  # 去掉括号备注
+    text = text.split("\n")[0].strip()
+    return text.strip(" ・,、")
+
+def fetch_wiki_actor_info(name: str) -> dict:
+    """从日文维基百科自动提取事务所与公式页链接"""
+    clean_name = name.replace(" ", "").replace(" ", "")
+    info = {
+        "agency": "",
+        "official_url": "",
+        "wiki_url": f"https://ja.wikipedia.org/wiki/{quote(clean_name)}",
+        "avatar": ""
+    }
+    try:
+        api_url = "https://ja.wikipedia.org/w/api.php"
+        params = {
+            "action": "parse",
+            "page": clean_name,
+            "prop": "text",
+            "format": "json",
+            "redirects": 1
+        }
+        r = requests.get(api_url, params=params, headers=HEADERS, timeout=12)
+        data = r.json()
+        if "error" in data:
+            return info
+
+        html = data["parse"]["text"]["*"]
+        soup = BeautifulSoup(html, "html5lib")
+        infobox = soup.select_one("table.infobox")
+        if infobox:
+            for tr in infobox.select("tr"):
+                th = tr.find("th")
+                td = tr.find("td")
+                if not th or not td:
+                    continue
+                label = th.get_text(strip=True)
+                if "事務所" in label or label == "所属":
+                    agency = clean_wiki_text(td.get_text("\n", strip=True))
+                    if agency and len(agency) <= 30:
+                        info["agency"] = agency
+                elif "公式" in label or "プロフィール" in label or "サイト" in label:
+                    a = td.find("a", href=True)
+                    if a and a["href"].startswith("http"):
+                        info["official_url"] = a["href"]
+    except Exception as e:
+        print(f"  [Wiki查询跳过] {name}: {e}")
+    return info
+
+def try_download_avatar(name: str, official_url: str) -> str:
+    """尝试从事务所公式页自动抓取头像并保存到 avatars/ 目录"""
+    if not official_url or not official_url.startswith("http"):
+        return ""
+    os.makedirs(AVATAR_DIR, exist_ok=True)
+    safe_name = re.sub(r'[\\/:*?"<>|]', "_", name.replace(" ", ""))
+    local_path = f"{AVATAR_DIR}/{safe_name}.jpg"
+    if os.path.exists(local_path) and os.path.getsize(local_path) > 2000:
+        return local_path
+
+    try:
+        r = requests.get(official_url, headers=HEADERS, timeout=10)
+        if r.status_code != 200:
+            return ""
+        soup = BeautifulSoup(r.text, "html5lib")
+        img_url = ""
+
+        # 优先尝试 og:image
+        og = soup.find("meta", property="og:image")
+        if og and og.get("content"):
+            cand = urljoin(official_url, og["content"])
+            if not any(bad in cand.lower() for bad in ["logo", "ogp_default", "noimage", "banner", "icon"]):
+                img_url = cand
+
+        # 其次查找页面内像公式照的 img
+        if not img_url:
+            for img in soup.find_all("img", src=True):
+                src = urljoin(official_url, img["src"])
+                low = src.lower()
+                if any(bad in low for bad in ["logo", "icon", "btn", "nav", "header", "footer", "banner", ".svg", ".gif"]):
+                    continue
+                if any(good in low for good in ["profile", "talent", "actor", "cast", "photo", "portrait", "uploads", "member"]):
+                    img_url = src
+                    break
+
+        if img_url:
+            img_r = requests.get(img_url, headers={**HEADERS, "Referer": official_url}, timeout=10)
+            if img_r.status_code == 200 and len(img_r.content) > 4000 and "image" in img_r.headers.get("Content-Type", ""):
+                with open(local_path, "wb") as f:
+                    f.write(img_r.content)
+                return local_path
+    except Exception:
+        pass
+    return ""
+
 def fetch_events():
-    print(f"正在按正常分页抓取 Eventernote 用户 [{USERNAME}] 的全部活动...")
+    print(f"正在使用 html5lib 逐页抓取 Eventernote [{USERNAME}] 的全部活动...")
     events = []
     seen_ids = set()
     actor_counter = Counter()
@@ -60,7 +160,8 @@ def fetch_events():
         url = f"{BASE_URL}?page={page}"
         resp = requests.get(url, headers=HEADERS, timeout=30)
         resp.raise_for_status()
-        soup = BeautifulSoup(resp.text, "lxml")
+        # 使用 html5lib，与 Chrome 浏览器 DOM 解析 100% 一致，杜绝错位
+        soup = BeautifulSoup(resp.text, "html5lib")
 
         ul = soup.select_one("div.gb_event_list > ul")
         if not ul:
@@ -133,20 +234,47 @@ def fetch_events():
 
     events.sort(key=lambda x: x["date"], reverse=True)
 
+    # 加载已有声优缓存（避免重复请求维基百科）
+    actors_cache = {}
+    if os.path.exists(CACHE_FILE):
+        try:
+            with open(CACHE_FILE, "r", encoding="utf-8") as f:
+                actors_cache = json.load(f)
+        except Exception:
+            actors_cache = {}
+
+    # 优先为出现次数 >= 2 的声优（或新出现的声优）自动从维基百科补全事务所与头像
+    # 每次运行最多新查 60 人，防止 GitHub Actions 超时；多跑一两次即可全部补齐
+    queried = 0
+    for name, cnt in actor_counter.most_common():
+        if name not in actors_cache and queried < 60:
+            print(f"  正在从日文维基百科查询：{name} ({cnt} 场)...")
+            info = fetch_wiki_actor_info(name)
+            if info["official_url"]:
+                info["avatar"] = try_download_avatar(name, info["official_url"])
+            actors_cache[name] = info
+            queried += 1
+            time.sleep(0.25)
+
+    with open(CACHE_FILE, "w", encoding="utf-8") as f:
+        json.dump(actors_cache, f, ensure_ascii=False, indent=2)
+
     output = {
         "updatedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "user": USERNAME,
         "total": len(events),
+        "actors": actors_cache,
         "events": events
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"\n全部抓取完成！共 {len(events)} 场活动（{MIN_YEAR}年至今）")
+    print(f"\n全部抓取完成！共 {len(events)} 场活动，本次新查询维基 {queried} 位声优。")
     print("声优场次 TOP 10 校验：")
     for name, cnt in actor_counter.most_common(10):
-        print(f"  - {name}: {cnt} 场")
+        ag = actors_cache.get(name, {}).get("agency", "未查询")
+        print(f"  - {name} ({ag}): {cnt} 场")
 
 if __name__ == "__main__":
     fetch_events()
