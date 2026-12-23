@@ -340,7 +340,7 @@
       const badge = document.getElementById("statusBadge");
       const updatedEl = document.getElementById("updatedAtText");
       try {
-        const res = await fetch("./data.json?t=" + Date.now());
+        const res = await fetch("https://raw.githubusercontent.com/Naoneru/naoneru-events/main/data.json?t=" + Date.now());
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         if (data && Array.isArray(data.events) && data.events.length > 0) {
