@@ -1,5 +1,6 @@
 import json
 import re
+from collections import Counter
 from datetime import datetime
 import requests
 from bs4 import BeautifulSoup
@@ -51,36 +52,43 @@ def fetch_events():
     print(f"正在抓取 Eventernote 用户 [{USERNAME}] 的全部活动...")
     resp = requests.get(URL, headers=HEADERS, timeout=30)
     resp.raise_for_status()
-    # 使用 lxml 容错解析器，避免 html.parser 嵌套错位
-    soup = BeautifulSoup(resp.text, "lxml")
+    raw_html = resp.text
 
-    container = soup.select_one("div.gb_event_list ul")
-    if not container:
-        raise RuntimeError("未找到活动列表容器 div.gb_event_list ul")
+    # 截取活动列表主体，避免抓到侧边栏或页脚
+    start_idx = raw_html.find('class="gb_event_list')
+    if start_idx == -1:
+        raise RuntimeError("未找到 gb_event_list 区域")
+    body_html = raw_html[start_idx:]
 
-    # 严格只取直接子级 li，防止嵌套重复遍历
-    items = container.find_all("li", class_="clearfix", recursive=False)
+    # 物理切分每一场活动，彻底杜绝未闭合标签导致的声优串场
+    chunks = re.split(r'<li[^>]*class="[^"]*clearfix[^"]*"[^>]*>', body_html)[1:]
 
     events = []
     seen_ids = set()
+    actor_counter = Counter()
 
-    for li in items:
-        ev_div = li.find("div", class_="event", recursive=False)
-        if not ev_div:
-            continue
+    for chunk in chunks:
+        # 防止最后一个 chunk 包含页面底部无关内容
+        end_pos = chunk.find('<div class="gb_pager')
+        if end_pos != -1:
+            chunk = chunk[:end_pos]
 
-        title_a = ev_div.select_one("h4 a")
+        soup = BeautifulSoup(chunk, "html.parser")
+
+        title_a = soup.select_one('div.event h4 a[href*="/events/"]')
         if not title_a:
             continue
 
         href = title_a.get("href", "")
         m_id = re.search(r"/events/(\d+)", href)
-        ev_id = m_id.group(1) if m_id else href
+        if not m_id:
+            continue
+        ev_id = m_id.group(1)
         if ev_id in seen_ids:
             continue
 
-        date_div = li.find("div", class_="date", recursive=False)
-        date_text = date_div.get_text(strip=True) if date_div else ""
+        date_div = soup.select_one("div.date")
+        date_text = date_div.get_text(" ", strip=True) if date_div else ""
         m_date = re.search(r"(\d{4}-\d{2}-\d{2})", date_text)
         if not m_date:
             continue
@@ -91,18 +99,16 @@ def fetch_events():
 
         title = title_a.get_text(strip=True)
 
-        place_div = ev_div.find("div", class_="place", recursive=False)
-        place_a = place_div.find("a") if place_div else None
+        place_a = soup.select_one('div.place a')
         venue = place_a.get_text(strip=True) if place_a else "会場未定"
 
-        # 严格只取当前 ev_div 下的直接 div.actor，绝不串场
+        # 严格只提取当前碎片内 div.actor 下的 /actors/ 链接
         cast = []
-        actor_div = ev_div.find("div", class_="actor", recursive=False)
-        if actor_div:
-            for a in actor_div.select("ul li a"):
-                name = a.get_text(strip=True)
-                if name and name not in cast:
-                    cast.append(name)
+        for a in soup.select('div.actor a[href*="/actors/"]'):
+            name = a.get_text(strip=True)
+            if name and name not in cast:
+                cast.append(name)
+                actor_counter[name] += 1
 
         seen_ids.add(ev_id)
         events.append({
@@ -127,7 +133,10 @@ def fetch_events():
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
 
-    print(f"抓取完成！共获取 {len(events)} 场活动（{MIN_YEAR}年至今），已保存到 data.json")
+    print(f"抓取完成！共获取 {len(events)} 场活动（{MIN_YEAR}年至今）")
+    print("声优场次 TOP 10 校验：")
+    for name, cnt in actor_counter.most_common(10):
+        print(f"  - {name}: {cnt} 场")
 
 if __name__ == "__main__":
     fetch_events()
