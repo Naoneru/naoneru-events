@@ -51,18 +51,25 @@ def fetch_events():
     print(f"正在抓取 Eventernote 用户 [{USERNAME}] 的全部活动...")
     resp = requests.get(URL, headers=HEADERS, timeout=30)
     resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
+    # 使用 lxml 容错解析器，避免 html.parser 嵌套错位
+    soup = BeautifulSoup(resp.text, "lxml")
 
-    items = soup.select("div.gb_event_list ul > li.clearfix")
-    if not items:
-        # 兼容备用选择器
-        items = soup.select("li.clearfix")
+    container = soup.select_one("div.gb_event_list ul")
+    if not container:
+        raise RuntimeError("未找到活动列表容器 div.gb_event_list ul")
+
+    # 严格只取直接子级 li，防止嵌套重复遍历
+    items = container.find_all("li", class_="clearfix", recursive=False)
 
     events = []
     seen_ids = set()
 
     for li in items:
-        title_a = li.select_one("div.event h4 a")
+        ev_div = li.find("div", class_="event", recursive=False)
+        if not ev_div:
+            continue
+
+        title_a = ev_div.select_one("h4 a")
         if not title_a:
             continue
 
@@ -72,8 +79,8 @@ def fetch_events():
         if ev_id in seen_ids:
             continue
 
-        date_el = li.select_one("div.date p")
-        date_text = date_el.get_text(strip=True) if date_el else ""
+        date_div = li.find("div", class_="date", recursive=False)
+        date_text = date_div.get_text(strip=True) if date_div else ""
         m_date = re.search(r"(\d{4}-\d{2}-\d{2})", date_text)
         if not m_date:
             continue
@@ -83,14 +90,19 @@ def fetch_events():
             continue
 
         title = title_a.get_text(strip=True)
-        place_a = li.select_one("div.place a")
+
+        place_div = ev_div.find("div", class_="place", recursive=False)
+        place_a = place_div.find("a") if place_div else None
         venue = place_a.get_text(strip=True) if place_a else "会場未定"
 
+        # 严格只取当前 ev_div 下的直接 div.actor，绝不串场
         cast = []
-        for a in li.select("div.actor ul li a"):
-            name = a.get_text(strip=True)
-            if name and name not in cast:
-                cast.append(name)
+        actor_div = ev_div.find("div", class_="actor", recursive=False)
+        if actor_div:
+            for a in actor_div.select("ul li a"):
+                name = a.get_text(strip=True)
+                if name and name not in cast:
+                    cast.append(name)
 
         seen_ids.add(ev_id)
         events.append({
@@ -103,7 +115,6 @@ def fetch_events():
             "url": f"https://www.eventernote.com/events/{ev_id}"
         })
 
-    # 按日期降序排列
     events.sort(key=lambda x: x["date"], reverse=True)
 
     output = {
