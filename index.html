@@ -92,7 +92,7 @@
                 <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white truncate">Naoneru's Event Archive</h1>
                 <span id="data-source-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/25">
                   <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                  内置完整数据 (2016–2027)
+                  预览模式 (内置数据)
                 </span>
               </div>
               <p class="text-xs text-slate-400 mt-0.5">@Naoneru 专属声优活动参战档案 · 2016–2027</p>
@@ -215,7 +215,7 @@
             <div>
               <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
                 <span class="w-1.5 h-5 rounded-full cyan-gradient"></span>
-                常去场馆排行 TOP 15
+                常去场馆排行 TOP 10
               </h2>
               <p class="text-xs text-slate-400 mt-0.5">点击查看场馆历史打卡明细与 Google Maps</p>
             </div>
@@ -361,12 +361,12 @@
 
     const AGENCY_URLS = {
       'アイムエンタープライズ': 'https://www.imenterprise.jp/',
-      '俳協': 'https://haikyo.co.jp/',
       'ラクーンドッグ': 'https://www.raccoon-dog.co.jp/',
-      'リマックス': 'https://remax-web.jp/',
-      'アーツビジョン': 'https://www.artsvision.co.jp/',
-      'インテンション': 'https://intention-k.com/',
+      '東京俳優生活協同組合 (俳協)': 'https://haikyo.co.jp/',
+      'ケッケコーポレーション': 'https://www.kekke.co.jp/',
+      'ホーリーピーク': 'https://holypeak.com/',
       '青二プロダクション': 'https://www.aoni.co.jp/',
+      'インテンション': 'https://intention-k.com/',
       'アミューズ': 'https://www.amuse.co.jp/',
       '大沢事務所': 'https://osawa-inc.co.jp/',
       '81プロデュース': 'https://www.81produce.co.jp/',
@@ -374,102 +374,102 @@
       'マウスプロモーション': 'https://mausu.net/',
       'ソニー・ミュージックアーティスツ': 'https://www.sma.co.jp/',
       'シグマ・セブン': 'https://sigma7.co.jp/',
+      'IAMエージェンシー': 'https://www.iam.tv/',
+      'アクロスエンタテインメント': 'https://across-ent.com/',
+      'リマックス': 'https://remax-web.jp/',
+      'ステイラック': 'https://stay-luck.com/',
       'tomorrow jam': '',
+      'StarCrew': 'https://starcrew.co.jp/',
+      'スタイルキューブ': 'https://stylecube.jp/',
+      'アーツビジョン': 'https://www.artsvision.co.jp/',
+      '響': 'https://hibiki-cast.jp/',
     };
 
     const SEIYUU_META = {
-      '川村玲奈': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/profile.php?id=168' },
-      '薄井友里': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/profile.php?id=102' },
+      // アイムエンタープライズ
+      '川村玲奈': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/' },
+      '薄井友里': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/' },
+      '小鹿なお': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/' },
       '本渡楓': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/' },
-      '浅見香月': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/' },
-      '花岩香奈': { agency: '俳協', url: 'https://haikyo.co.jp/' },
-      '湊みや': { agency: '俳協', url: 'https://haikyo.co.jp/' },
-      '和氣あず未': { agency: '俳協', url: 'https://haikyo.co.jp/' },
-      '紫月杏朱彩': { agency: '俳協', url: 'https://haikyo.co.jp/' },
+      '稲垣好': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/' },
+      '岡咲美保': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/' },
+      '関根瞳': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/' },
+      // ラクーンドッグ
       '飯田ヒカル': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
-      '伊藤舞音': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
+      '浅見香月': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
       '石見舞菜香': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
       '長月あおい': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
-      '小鹿なお': { agency: 'リマックス', url: 'https://remax-web.jp/' },
-      '七瀬つむぎ': { agency: 'アーツビジョン', url: 'https://www.artsvision.co.jp/' },
-      '東山奈央': { agency: 'インテンション', url: 'https://intention-k.com/' },
+      '天音ゆかり': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
+      '鬼頭明里': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
+      '長谷川育美': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
+      // 東京俳優生活協同組合 (俳協)
+      '花岩香奈': { agency: '東京俳優生活協同組合 (俳協)', url: 'https://haikyo.co.jp/' },
+      '湊みや': { agency: '東京俳優生活協同組合 (俳協)', url: 'https://haikyo.co.jp/' },
+      '紫月杏朱彩': { agency: '東京俳優生活協同組合 (俳協)', url: 'https://haikyo.co.jp/' },
+      '和氣あず未': { agency: '東京俳優生活協同組合 (俳協)', url: 'https://haikyo.co.jp/' },
+      '百瀬帆南': { agency: '東京俳優生活協同組合 (俳協)', url: 'https://haikyo.co.jp/' },
+      // ケッケコーポレーション
+      '伊藤舞音': { agency: 'ケッケコーポレーション', url: 'https://www.kekke.co.jp/' },
+      // ホーリーピーク
+      '七瀬つむぎ': { agency: 'ホーリーピーク', url: 'https://holypeak.com/' },
+      // 青二プロダクション
       '鈴木みのり': { agency: '青二プロダクション', url: 'https://www.aoni.co.jp/' },
+      '春日さくら': { agency: '青二プロダクション', url: 'https://www.aoni.co.jp/' },
+      '山根綺': { agency: '青二プロダクション', url: 'https://www.aoni.co.jp/' },
+      // インテンション
+      '東山奈央': { agency: 'インテンション', url: 'https://intention-k.com/' },
+      // アミューズ
       '富田美憂': { agency: 'アミューズ', url: 'https://www.amuse.co.jp/' },
       '前田佳織里': { agency: 'アミューズ', url: 'https://www.amuse.co.jp/' },
+      '野中ここな': { agency: 'アミューズ', url: 'https://www.amuse.co.jp/' },
+      // 大沢事務所
       '小原好美': { agency: '大沢事務所', url: 'https://osawa-inc.co.jp/' },
+      '内山夕実': { agency: '大沢事務所', url: 'https://osawa-inc.co.jp/' },
+      // 81プロデュース
       '上田麗奈': { agency: '81プロデュース', url: 'https://www.81produce.co.jp/' },
       '高橋李依': { agency: '81プロデュース', url: 'https://www.81produce.co.jp/' },
+      '三波春香': { agency: '81プロデュース', url: 'https://www.81produce.co.jp/' },
+      // 劇団ひまわり
       '宮本侑芽': { agency: '劇団ひまわり', url: 'https://www.himawari.net/' },
+      // マウスプロモーション
       '桑原由気': { agency: 'マウスプロモーション', url: 'https://mausu.net/' },
       '高田憂希': { agency: 'マウスプロモーション', url: 'https://mausu.net/' },
+      // ソニー・ミュージックアーティスツ
       '楠木ともり': { agency: 'ソニー・ミュージックアーティスツ', url: 'https://www.sma.co.jp/' },
+      '春咲暖': { agency: 'ソニー・ミュージックアーティスツ', url: 'https://www.sma.co.jp/' },
+      '陽高真白': { agency: 'ソニー・ミュージックアーティスツ', url: 'https://www.sma.co.jp/' },
+      // シグマ・セブン
       '市ノ瀬加那': { agency: 'シグマ・セブン', url: 'https://sigma7.co.jp/' },
+      // IAMエージェンシー
+      '花井美春': { agency: 'IAMエージェンシー', url: 'https://www.iam.tv/' },
+      // アクロスエンタテインメント
+      '伊瀬茉莉也': { agency: 'アクロスエンタテインメント', url: 'https://across-ent.com/' },
+      '本村玲奈': { agency: 'アクロスエンタテインメント', url: 'https://across-ent.com/' },
+      // リマックス
+      '松田彩音': { agency: 'リマックス', url: 'https://remax-web.jp/' },
+      // ステイラック
+      '咲川ひなの': { agency: 'ステイラック', url: 'https://stay-luck.com/' },
+      // tomorrow jam
       '花守ゆみり': { agency: 'tomorrow jam', url: '' },
+      // StarCrew
+      '瀬戸麻沙美': { agency: 'StarCrew', url: 'https://starcrew.co.jp/' },
+      // スタイルキューブ
+      '伊藤美来': { agency: 'スタイルキューブ', url: 'https://stylecube.jp/' },
+      // アーツビジョン
+      '鈴代紗弓': { agency: 'アーツビジョン', url: 'https://www.artsvision.co.jp/' },
+      '立花日菜': { agency: 'アーツビジョン', url: 'https://www.artsvision.co.jp/' },
+      // 響
+      '青木陽菜': { agency: '響', url: 'https://hibiki-cast.jp/' },
     };
 
-    const DEFAULT_OSHI = ['川村玲奈', '飯田ヒカル', '花岩香奈', '湊みや', '薄井友里', '東山奈央', '鈴木みのり', '富田美憂', '本渡楓', '小原好美'];
+    // 忽略半角/全角空格进行声优事务所匹配（兼容 Eventernote 带空格的姓名）
+    function getSeiyuuMeta(name) {
+      if (!name) return null;
+      const key = String(name).replace(/[\s　]+/g, '');
+      return SEIYUU_META[key] || null;
+    }
 
-    // =========================================================================
-    // 2. 完整 2016–2027 内置真实参战数据集 (Naoneru Eventernote)
-    // =========================================================================
-    const RAW_FALLBACK = `
-2016-07-24 | Bilibili Macro Link - Star Phase 2016 | 梅赛德斯-奔驰文化中心 | 上海 | 鈴木みのり,東山奈央 | 77409
-2016-09-11 | 新田恵海2016上海见面会 | 上海音乐学院贺绿汀音乐厅 | 上海 | 新田恵海 | 86166
-2016-10-29 | 飯田里穂Birthday TOUR2016in上海 | 星在文化センター 未来劇場 | 上海 | 飯田里穂 | 81245
-2017-02-19 | May'n ASIA TOUR 2017「OVER∞EASY」上海公演 | 星在文化センター 夢想劇場 | 上海 | May'n | 95255
-2017-03-04 | Aqours First Love Live! Day.1 録画上映会 上海 | 星在文化センター 夢想劇場 | 上海 | Aqours | 105084
-2017-03-04 | Aqours First Love Live! Day.2 録画上映会 上海 | 星在文化センター 夢想劇場 | 上海 | Aqours | 120204
-2017-07-22 | BILIBILI WORLD 2017 2日目 | 上海世博展览馆 | 上海 | Aqours | 119870
-2017-07-22 | BILIBILI MACRO LINK - STAR PHASE × ANISONG WORLD MATSURI 2017 | 梅赛德斯-奔驰文化中心 | 上海 | Aqours | 117236
-2017-08-19 | Aqours 2nd LoveLive! 兵庫公演1日目 LV | 国内外各所(LV) | LV/配信 | Aqours | 121351
-2017-08-20 | Aqours 2nd LoveLive! 兵庫公演2日目 | ワールド記念ホール | 兵庫 | Aqours | 107760
-2017-08-21 | BanG Dream! 4th☆LIVE at 日本武道館 LV | 国内外各所(LV) | LV/配信 | Poppin'Party | 121324
-2017-08-25 | Animelo Summer Live 2017 1日目 | さいたまスーパーアリーナ | 埼玉 | Aqours | 104410
-2017-08-26 | Animelo Summer Live 2017 2日目 | さいたまスーパーアリーナ | 埼玉 | 東山奈央,中島愛,三森すずこ | 104412
-2017-10-06 | Aqours 2nd LoveLive! 埼玉公演1日目 海外上映会 | 星在文化センター 夢想劇場 | 上海 | Aqours | 133330
-2017-10-06 | Aqours 2nd LoveLive! 埼玉公演2日目 海外上映会 | 星在文化センター 夢想劇場 | 上海 | Aqours | 133329
-2018-01-20 | Aqours クラブ活動 LIVE & FAN MEETING 上海公演 1回目 | 上海静安体育中心 | 上海 | Aqours | 139596
-2018-01-20 | Aqours クラブ活動 LIVE & FAN MEETING 上海公演 2回目 | 上海静安体育中心 | 上海 | Aqours | 139597
-2018-02-03 | 東山奈央 1st LIVE "Rainbow" at 日本武道館 | 日本武道館 | 東京 | 東山奈央 | 127499
-2018-02-25 | ワルキューレ 3rd LIVE『ワルキューレは裏切らない』2日目 LV | 国内外各所(LV) | LV/配信 | 鈴木みのり,東山奈央,JUNNA,安野希世乃,西田望見 | 145047
-2018-06-09 | Aqours 3rd LoveLive! Tour 埼玉公演 Day.1 | ベルーナドーム | 埼玉 | Aqours | 138294
-2018-06-10 | 東山奈央「灯火のまにまに」発売記念イベント | 東京ドームシティ ラクーアガーデンステージ | 東京 | 東山奈央 | 156714
-2018-06-10 | Aqours 3rd LoveLive! Tour 埼玉公演 Day.2 | ベルーナドーム | 埼玉 | Aqours | 138295
-2018-07-21 | BML - STAR PHASE × ANISONG WORLD MATSURI 2018 | 梅赛德斯-奔驰文化中心 | 上海 | 東山奈央 | 156138
-2018-07-28 | 劇場版マクロスΔ 舞台挨拶付き応援上映ワルキューレ・リレー 第4弾 | TOHOシネマズ上野 | 東京 | 東山奈央 | 164458
-2018-08-04 | スクフェス感謝祭2018 東京 1日目 (含3场ステージ) | 東京ビッグサイト | 東京 | 楠木ともり,相良茉優,久保田未夢 | 152389
-2018-08-05 | コカ・コーラ SUMMER STATION 音楽LIVE 東山奈央 | 六本木ヒルズアリーナ | 東京 | 東山奈央 | 165834
-2018-12-22 | 温泉むすめ 4th LIVE 昼の部 | カルッツかわさき | 神奈川 | 高田憂希,長江里加,桑原由気,富田美憂,楠木ともり | 170033
-2018-12-22 | 温泉むすめ 4th LIVE 夜の部 | カルッツかわさき | 神奈川 | 高田憂希,長江里加,桑原由気,富田美憂,楠木ともり | 171729
-2018-12-24 | 東山奈央「にじかいっ!! vol.1」1回目 | 中野サンプラザホール | 東京 | 東山奈央 | 160845
-2018-12-24 | 東山奈央「にじかいっ!! vol.1」2回目 | 中野サンプラザホール | 東京 | 東山奈央 | 160846
-2019-01-19 | Aqours 4th Love Live! Day.2 録画上映会 上海 | 星在文化センター 夢想劇場 | 上海 | Aqours | 189815
-2019-02-23 | BanG Dream! 7th☆LIVE LV DAY3 | 国内外各所(LV) | LV/配信 | Poppin'Party | 188441
-2019-02-24 | C3AFA Hong Kong 2019「ブラッククローバー」Special Stage | 香港會議展覽中心 | 香港 | 梶原岳人,諏訪部順一 | 197742
-2019-02-24 | C3AFA Hong Kong 2019 Nao Toyama Special Live | 香港會議展覽中心 | 香港 | 東山奈央 | 192235
-2019-03-16 | i☆Ris LIVE in Shanghai 2019 | 星在文化センター 夢想劇場 | 上海 | 芹澤優,久保田未夢 | 189102
-2019-03-24 | Aqours World LoveLive! ASIA TOUR 2019 上海 2日目 | 国家会展中心（上海）虹馆EH | 上海 | Aqours | 190821
-2019-05-24 | Shiena Nishizawa CHINA TOUR 2019 in 上海 | 上海 瓦肆 VAS ear | 上海 | 西沢幸奏 | 205050
-2019-07-21 | BILIBILI MACRO LINK 2019 STAR PHASE | 梅赛德斯-奔驰文化中心 | 上海 | 東山奈央 | 205065
-2019-08-18 | 麽多动漫嘉年华 2019 和氣あず未トークショー＆サインお渡し会 | 广州市保利世貿博览馆 | 広州 | 和氣あず未 | 210540
-2019-09-07 | 東山奈央 1st TOUR “LIVE Infinity” 横浜1日目 | パシフィコ横浜 国立大ホール | 神奈川 | 東山奈央 | 188218
-2019-09-08 | ヴァイオレット・エヴァーガーデン 外伝 舞台挨拶 | TOHOシネマズ錦糸町楽天地 | 東京 | 石川由依,茅原実里 | 223245
-2019-09-08 | フレッシュたかまつ×パリパリパーリィ☆ 合同イベント 昼の部 | 一ツ橋ホール | 東京 | 高田憂希,松田颯水,桑原由気,本渡楓 | 213897
-2019-09-08 | 東山奈央 1st TOUR “LIVE Infinity” 横浜2日目 | パシフィコ横浜 国立大ホール | 神奈川 | 東山奈央 | 188219
-2019-09-22 | 「東山奈央 1st TOUR Live Infinity」上海公演 | 星在文化センター 夢想劇場 | 上海 | 東山奈央 | 206400
-2019-11-15 | 富田美憂「Present Moment」フリーイベント | お台場パレットプラザ | 東京 | 富田美憂 | 225866
-2019-11-16 | 富田美憂「Present Moment」インストアイベント | とらのあな秋葉原店C | 東京 | 富田美憂 | 225837
-2019-11-17 | 富田美憂「Present Moment」インストアイベント | タワーレコード新宿店 | 東京 | 富田美憂 | 225841
-2019-11-17 | きららファンタジア 2nd Anniversary Fes. | 山野ホール | 東京 | 楠木ともり,和氣あず未,桑原由気,日笠陽子,高田憂希,長縄まりあ | 224187
-2019-12-28 | リスアニ！LIVE SHANGHAI | 星在文化センター 夢想劇場 | 上海 | 鈴木みのり | 232191
-2020-01-11 | 東山奈央「にじかいっ!! vol.2」1回目 | Zepp Tokyo | 東京 | 東山奈央 | 225421
-2020-01-11 | 東山奈央「にじかいっ!! vol.2」2回目 | Zepp Tokyo | 東京 | 東山奈央 | 225422
-2022-09-04 | TVアニメ「パリピ孔明」歌いまくり♪Party Time! 昼の部 | 幕張国際研修センター | 千葉 | 本渡楓 | 307518
-2022-09-17 | 「＋ you」first fan meeting 2022 2部 | ベノア銀座店 | 東京 | 富田美憂 | 316266
-2022-09-24 | 和氣あず未 アコースティックライブ2022 夜公演 | 品川プリンスホテル Club eX | 東京 | 和氣あず未 | 309319
-2022-10-02 | みのりんご収穫祭2022 昼公演 | ヒューリックホール東京 | 東京 | 鈴木みのり | 317139
-2022-10-02 | みのりんご収穫祭2022 夜公演 | ヒューリックホール東京 | 東京 | 鈴木みのり | 318883
-2022-10-15 | 私に天使が舞い降りた！舞台挨拶 | EJアニメシアター新宿 | 東京 | 指出毬亜,長江里加 | 321944
+    const DEFAULT_OSHI = ['川村玲奈', '飯田ヒカル', '花岩香奈', '湊みや', '七瀬つむぎ', '東山奈央', '鈴木みのり', '富田美憂', '本渡楓', '小原好美'];
 2022-10-29 | かぐや様は告らせたい 奉心祭 1日目 (全4公演) | 秋葉原UDX | 東京 | 古賀葵,小原好美,富田美憂,花守ゆみり,鈴木崚汰 | 309677
 2022-10-30 | かぐや様は告らせたい LIVE is WAR DAY2 | 秋葉原UDX | 東京 | 古賀葵,小原好美,富田美憂,日高里菜,鈴木崚汰 | 313696
 2022-11-03 | 東山奈央 5th ANNIVERSARY TOUR 神奈川公演 | パシフィコ横浜 国立大ホール | 神奈川 | 東山奈央 | 315686
@@ -877,7 +877,7 @@
         el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> 本地导入数据';
       } else {
         el.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/25';
-        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 内置完整数据 (2016–2027)';
+        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 预览模式 (内置数据)';
       }
     }
 
@@ -1159,7 +1159,7 @@
       const barClass = state.seiyuuRankMode === 'oshi' ? 'pink-gradient' : 'accent-gradient';
       document.getElementById('rank-seiyuu').innerHTML = list.map(([name, count], idx) => {
         const pct = count === 0 ? 0 : Math.max(Math.round((count / maxS) * 100), 6);
-        const meta = SEIYUU_META[name];
+        const meta = getSeiyuuMeta(name);
         const rankBadge = idx === 0 ? 'bg-amber-400 text-slate-950' : idx === 1 ? 'bg-slate-300 text-slate-950' : idx === 2 ? 'bg-amber-700 text-white' : 'bg-white/10 text-slate-400';
         return `
           <div onclick="openSeiyuuModal('${esc(name)}')" class="group cursor-pointer p-2 -mx-2 rounded-2xl hover:bg-white/5 transition">
@@ -1179,7 +1179,7 @@
     }
 
     function renderVenueRank(venueMap, venueRegionMap) {
-      const topV = Array.from(venueMap.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 15);
+      const topV = Array.from(venueMap.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
       const maxV = topV[0]?.[1] || 1;
       document.getElementById('rank-venues').innerHTML = topV.map(([name, count], idx) => {
         const pct = Math.round((count / maxV) * 100);
@@ -1205,7 +1205,7 @@
     function renderAgencyDistribution(seiyuuMap) {
       const agMap = new Map();
       seiyuuMap.forEach((count, name) => {
-        const meta = SEIYUU_META[name];
+        const meta = getSeiyuuMeta(name);
         if (!meta) return;
         const ag = meta.agency;
         if (!agMap.has(ag)) agMap.set(ag, { agency: ag, visits: 0, members: new Set(), url: AGENCY_URLS[ag] || '' });
@@ -1222,7 +1222,7 @@
               ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="text-xs font-bold text-indigo-300 hover:text-indigo-200 underline decoration-indigo-400/40 underline-offset-2">${esc(item.agency)} ↗</a>`
               : `<span class="text-xs font-bold text-slate-200">${esc(item.agency)}</span>`
             }
-            <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[11px] font-bold shrink-0">${item.visits} 人次</span>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[11px] font-bold shrink-0">${item.visits} 人次 · ${item.members.size} 人</span>
           </div>
           <div class="text-[11px] text-slate-400 truncate">${Array.from(item.members).join(' / ')}</div>
         </div>
@@ -1275,7 +1275,7 @@
       if (state.seiyuuOshiOnly) list = list.filter(it => state.oshiList.includes(it.name));
       if (q) {
         list = list.filter(it => {
-          const m = SEIYUU_META[it.name] || {};
+          const m = getSeiyuuMeta(it.name) || {};
           return it.name.toLowerCase().includes(q) || (m.agency || '').toLowerCase().includes(q);
         });
       }
@@ -1283,7 +1283,7 @@
       else list.sort((a, b) => a.name.localeCompare(b.name, 'ja'));
 
       document.getElementById('seiyuu-grid').innerHTML = list.map(it => {
-        const m = SEIYUU_META[it.name];
+        const m = getSeiyuuMeta(it.name);
         const isOshi = state.oshiList.includes(it.name);
         return `
           <div onclick="openSeiyuuModal('${esc(it.name)}')" class="bento-card bento-card-hover rounded-2xl p-4 shadow-bento transition cursor-pointer flex items-start gap-3.5 relative">
@@ -1429,7 +1429,7 @@
     // =========================================================================
     function openSeiyuuModal(name) {
       const allEv = getStatusEvents().filter(e => e.cast.includes(name)).sort((a, b) => b.date.localeCompare(a.date));
-      const m = SEIYUU_META[name];
+      const m = getSeiyuuMeta(name);
       const isOshi = state.oshiList.includes(name);
 
       document.getElementById('detail-modal-content').innerHTML = `
