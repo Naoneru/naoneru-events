@@ -235,7 +235,11 @@ def fetch_events():
         except Exception:
             events_cache = {}
 
-    missing_ids = [ev["id"] for ev in raw_events if ev["id"] not in events_cache]
+    BAD_MARKERS = {"声優/アーティスト情報", "声優/アーティストを探す", "人気の声優/アーティストランキング"}
+    missing_ids = [
+        ev["id"] for ev in raw_events
+        if ev["id"] not in events_cache or any(m in events_cache[ev["id"]] for m in BAD_MARKERS)
+    ]
     print(f"2/3 正在从独立活动页精准抓取声优名单（需新抓取 {len(missing_ids)} 场，已缓存 {len(raw_events) - len(missing_ids)} 场）...")
 
     if missing_ids:
