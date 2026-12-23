@@ -358,5 +358,365 @@
     "official_url": "",
     "wiki_url": "https://ja.wikipedia.org/wiki/%E5%86%85%E5%B1%B1%E5%A4%95%E5%AE%9F",
     "avatar": ""
+  },
+  "Junna": {
+    "agency": "キューブ",
+    "official_url": "https://junnarockyou.com/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/Junna",
+    "avatar": ""
+  },
+  "小宮有紗": {
+    "agency": "ボックスコーポレーション",
+    "official_url": "http://www.box-corporation.com/arisa_komiya",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E5%AE%AE%E6%9C%89%E7%B4%97",
+    "avatar": ""
+  },
+  "花井美春": {
+    "agency": "アトレイズ",
+    "official_url": "https://atrays.jp/actor/talent/hanai-miharu/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8A%B1%E4%BA%95%E7%BE%8E%E6%98%A5",
+    "avatar": "avatars/花井美春.jpg"
+  },
+  "安野希世乃": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%AE%89%E9%87%8E%E5%B8%8C%E4%B8%96%E4%B9%83",
+    "avatar": ""
+  },
+  "鬼頭明里": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%AC%BC%E9%A0%AD%E6%98%8E%E9%87%8C",
+    "avatar": ""
+  },
+  "古賀葵": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%8F%A4%E8%B3%80%E8%91%B5",
+    "avatar": ""
+  },
+  "春咲暖": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%98%A5%E5%92%B2%E6%9A%96",
+    "avatar": ""
+  },
+  "山根綺": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B1%B1%E6%A0%B9%E7%B6%BA",
+    "avatar": ""
+  },
+  "小野賢章": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E9%87%8E%E8%B3%A2%E7%AB%A0",
+    "avatar": ""
+  },
+  "森遥香": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%A3%AE%E9%81%A5%E9%A6%99",
+    "avatar": ""
+  },
+  "Machico": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/Machico",
+    "avatar": ""
+  },
+  "大塚剛央": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E5%A1%9A%E5%89%9B%E5%A4%AE",
+    "avatar": ""
+  },
+  "若山詩音": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8B%A5%E5%B1%B1%E8%A9%A9%E9%9F%B3",
+    "avatar": ""
+  },
+  "千葉翔也": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%8D%83%E8%91%89%E7%BF%94%E4%B9%9F",
+    "avatar": ""
+  },
+  "長江里加": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%95%B7%E6%B1%9F%E9%87%8C%E5%8A%A0",
+    "avatar": ""
+  },
+  "ワルキューレ": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E3%83%AF%E3%83%AB%E3%82%AD%E3%83%A5%E3%83%BC%E3%83%AC",
+    "avatar": ""
+  },
+  "久保田未夢": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B9%85%E4%BF%9D%E7%94%B0%E6%9C%AA%E5%A4%A2",
+    "avatar": ""
+  },
+  "陽高真白": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%99%BD%E9%AB%98%E7%9C%9F%E7%99%BD",
+    "avatar": ""
+  },
+  "井澤詩織": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BA%95%E6%BE%A4%E8%A9%A9%E7%B9%94",
+    "avatar": ""
+  },
+  "佳原萌枝": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BD%B3%E5%8E%9F%E8%90%8C%E6%9E%9D",
+    "avatar": ""
+  },
+  "長谷川育美": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%95%B7%E8%B0%B7%E5%B7%9D%E8%82%B2%E7%BE%8E",
+    "avatar": ""
+  },
+  "古川慎": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%8F%A4%E5%B7%9D%E6%85%8E",
+    "avatar": ""
+  },
+  "菱川花菜": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8F%B1%E5%B7%9D%E8%8A%B1%E8%8F%9C",
+    "avatar": ""
+  },
+  "瀬戸麻沙美": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%80%AC%E6%88%B8%E9%BA%BB%E6%B2%99%E7%BE%8E",
+    "avatar": ""
+  },
+  "立花日菜": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%AB%8B%E8%8A%B1%E6%97%A5%E8%8F%9C",
+    "avatar": ""
+  },
+  "田澤茉純": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%94%B0%E6%BE%A4%E8%8C%89%E7%B4%94",
+    "avatar": ""
+  },
+  "西田望見": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%A5%BF%E7%94%B0%E6%9C%9B%E8%A6%8B",
+    "avatar": ""
+  },
+  "西脇辰弥": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%A5%BF%E8%84%87%E8%BE%B0%E5%BC%A5",
+    "avatar": ""
+  },
+  "BOH": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/BOH",
+    "avatar": ""
+  },
+  "外園一馬": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%96%E5%9C%92%E4%B8%80%E9%A6%AC",
+    "avatar": ""
+  },
+  "篠崎恭一": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%AF%A0%E5%B4%8E%E6%81%AD%E4%B8%80",
+    "avatar": ""
+  },
+  "黒田晃年": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%BB%92%E7%94%B0%E6%99%83%E5%B9%B4",
+    "avatar": ""
+  },
+  "メロディー・チューバック": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%AD%E3%83%87%E3%82%A3%E3%83%BC%E3%83%BB%E3%83%81%E3%83%A5%E3%83%BC%E3%83%90%E3%83%83%E3%82%AF",
+    "avatar": ""
+  },
+  "May'n": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/May%27n",
+    "avatar": ""
+  },
+  "安倍彩野夏": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%AE%89%E5%80%8D%E5%BD%A9%E9%87%8E%E5%A4%8F",
+    "avatar": ""
+  },
+  "雨宮天": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E9%9B%A8%E5%AE%AE%E5%A4%A9",
+    "avatar": ""
+  },
+  "川島零士": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B7%9D%E5%B3%B6%E9%9B%B6%E5%A3%AB",
+    "avatar": ""
+  },
+  "稲垣好": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%A8%B2%E5%9E%A3%E5%A5%BD",
+    "avatar": ""
+  },
+  "内田雄馬": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%86%85%E7%94%B0%E9%9B%84%E9%A6%AC",
+    "avatar": ""
+  },
+  "衣川里佳": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%A1%A3%E5%B7%9D%E9%87%8C%E4%BD%B3",
+    "avatar": ""
+  },
+  "田中美海": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%94%B0%E4%B8%AD%E7%BE%8E%E6%B5%B7",
+    "avatar": ""
+  },
+  "徳井青空": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%BE%B3%E4%BA%95%E9%9D%92%E7%A9%BA",
+    "avatar": ""
+  },
+  "白石晴香": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%99%BD%E7%9F%B3%E6%99%B4%E9%A6%99",
+    "avatar": ""
+  },
+  "芹澤優": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8A%B9%E6%BE%A4%E5%84%AA",
+    "avatar": ""
+  },
+  "儀武ゆう子": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%84%80%E6%AD%A6%E3%82%86%E3%81%86%E5%AD%90",
+    "avatar": ""
+  },
+  "島袋美由利": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B3%B6%E8%A2%8B%E7%BE%8E%E7%94%B1%E5%88%A9",
+    "avatar": ""
+  },
+  "日高里菜": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%97%A5%E9%AB%98%E9%87%8C%E8%8F%9C",
+    "avatar": ""
+  },
+  "中島由貴": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E5%B3%B6%E7%94%B1%E8%B2%B4",
+    "avatar": ""
+  },
+  "茅原実里": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8C%85%E5%8E%9F%E5%AE%9F%E9%87%8C",
+    "avatar": ""
+  },
+  "佐野康夫": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BD%90%E9%87%8E%E5%BA%B7%E5%A4%AB",
+    "avatar": ""
+  },
+  "茜屋日海夏": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8C%9C%E5%B1%8B%E6%97%A5%E6%B5%B7%E5%A4%8F",
+    "avatar": ""
+  },
+  "紫月杏朱彩": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E7%B4%AB%E6%9C%88%E6%9D%8F%E6%9C%B1%E5%BD%A9",
+    "avatar": ""
+  },
+  "堀金蒼平": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A0%80%E9%87%91%E8%92%BC%E5%B9%B3",
+    "avatar": ""
+  },
+  "村井雄治": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%9D%91%E4%BA%95%E9%9B%84%E6%B2%BB",
+    "avatar": ""
+  },
+  "山崎直宣": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B1%B1%E5%B4%8E%E7%9B%B4%E5%AE%A3",
+    "avatar": ""
+  },
+  "波間まさし": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%B3%A2%E9%96%93%E3%81%BE%E3%81%95%E3%81%97",
+    "avatar": ""
+  },
+  "清水大登": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%B8%85%E6%B0%B4%E5%A4%A7%E7%99%BB",
+    "avatar": ""
+  },
+  "花まどか": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8A%B1%E3%81%BE%E3%81%A9%E3%81%8B",
+    "avatar": ""
+  },
+  "原菜乃華": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%8E%9F%E8%8F%9C%E4%B9%83%E8%8F%AF",
+    "avatar": ""
+  },
+  "岡咲美保": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B2%A1%E5%92%B2%E7%BE%8E%E4%BF%9D",
+    "avatar": ""
   }
 }
