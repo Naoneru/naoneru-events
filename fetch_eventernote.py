@@ -4,7 +4,7 @@ import re
 import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from urllib.parse import urljoin, quote
 import requests
 from bs4 import BeautifulSoup
@@ -338,7 +338,7 @@ def fetch_events():
         json.dump(actors_cache, f, ensure_ascii=False, indent=2)
 
     output = {
-        "updatedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "updatedAt": datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d %H:%M JST"),
         "user": USERNAME,
         "total": len(events),
         "actors": actors_cache,
