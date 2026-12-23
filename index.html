@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naoneru's Event Archive · 声优活动参战记录 (2016–2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans SC"', '"Noto Sans JP"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070911',
+            surface: '#111626',
+          },
+          boxShadow: {
+            bento: '0 10px 36px -10px rgba(0, 0, 0, 0.7)',
+            glow: '0 0 24px rgba(129, 140, 248, 0.28)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070911;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(99, 102, 241, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 8%, rgba(236, 72, 153, 0.13) 0%, transparent 38%),
+        radial-gradient(circle at 50% 100%, rgba(6, 182, 212, 0.10) 0%, transparent 46%);
+      background-attachment: fixed;
+      color: #F1F5F9;
+      -webkit-font-smoothing: antialiased;
+    }
+    .bento-card {
+      background: rgba(17, 22, 38, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .bento-card-hover:hover {
+      border-color: rgba(129, 140, 248, 0.36);
+      background: rgba(22, 29, 49, 0.88);
+    }
+    .accent-gradient {
+      background: linear-gradient(135deg, #6366F1 0%, #A855F7 52%, #EC4899 100%);
+    }
+    .cyan-gradient {
+      background: linear-gradient(135deg, #06B6D4 0%, #3B82F6 55%, #6366F1 100%);
+    }
+    .pink-gradient {
+      background: linear-gradient(135deg, #EC4899 0%, #F43F5E 55%, #FB7185 100%);
+    }
+    .bar-fill {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-enter {
+      animation: modalIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500/40 selection:text-white">
+
+  <!-- ==================== 顶部粘性导航 ==================== -->
+  <header class="sticky top-0 z-40 bg-[#070911]/85 backdrop-blur-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 space-y-3">
+      <!-- 第一行：品牌标识 + 数据源状态 + 状态筛选 + 同步管理 -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl accent-gradient flex items-center justify-center text-white shadow-glow shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white truncate">Naoneru's Event Archive</h1>
+                <span id="data-source-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/25">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  内置完整数据 (2016–2027)
+                </span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">@Naoneru 专属声优活动参战档案 · 2016–2027</p>
+            </div>
+          </div>
+
+          <button onclick="openManageModal()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-white accent-gradient shadow-glow active:scale-95 transition shrink-0">
+            ⚙️ 导入/同步
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between lg:justify-end gap-2.5 flex-wrap">
+          <div id="statusSwitcher" class="inline-flex items-center bg-white/5 p-1 rounded-2xl border border-white/10 overflow-x-auto no-scrollbar max-w-full"></div>
+          <button onclick="openManageModal()" class="hidden lg:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white accent-gradient shadow-glow hover:opacity-95 active:scale-95 transition">
+            ⚙️ 导入 / 同步
+          </button>
+        </div>
+      </div>
+
+      <!-- 第二行：4大板块切换 + 年份胶囊 -->
+      <div class="pt-2.5 border-t border-white/10 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">📊 数据总览</button>
+          <button data-tab="seiyuu" onclick="switchTab('seiyuu')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">🎙️ 声优图鉴</button>
+          <button data-tab="venues" onclick="switchTab('venues')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">🏟️ 场馆图鉴</button>
+          <button data-tab="timeline" onclick="switchTab('timeline')" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap">📅 参战时间轴</button>
+        </nav>
+
+        <div id="yearSwitcher" class="inline-flex items-center bg-white/5 p-1 rounded-2xl border border-white/10 overflow-x-auto no-scrollbar max-w-full"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 主内容区 ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- 1. 数据总览 -->
+    <section id="view-dashboard" class="space-y-6">
+      <!-- KPI 卡片 -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bento-card rounded-3xl p-5 shadow-bento">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">参战总数</span>
+            <span class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-300 flex items-center justify-center text-sm">🎫</span>
+          </div>
+          <div id="kpi-events" class="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">0</div>
+          <div id="kpi-events-sub" class="text-xs text-slate-400 mt-1">场活动</div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-5 shadow-bento">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">见面声优数</span>
+            <span class="w-8 h-8 rounded-xl bg-pink-500/15 text-pink-300 flex items-center justify-center text-sm">✨</span>
+          </div>
+          <div id="kpi-seiyuu" class="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">0</div>
+          <div class="text-xs text-slate-400 mt-1">位不同声优 / 组合</div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-5 shadow-bento">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">打卡场馆数</span>
+            <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-300 flex items-center justify-center text-sm">🏛️</span>
+          </div>
+          <div id="kpi-venues" class="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">0</div>
+          <div class="text-xs text-slate-400 mt-1">座不同会场</div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-5 shadow-bento">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-400">远征地区数</span>
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-300 flex items-center justify-center text-sm">✈️</span>
+          </div>
+          <div id="kpi-regions" class="text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">0</div>
+          <div class="text-xs text-slate-400 mt-1">个都道府县 / 海外</div>
+        </div>
+      </div>
+
+      <!-- 趋势柱状图 (Chart.js) + 远征地区分布进度条 (无地图) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bento-card rounded-3xl p-5 sm:p-6 shadow-bento flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 id="activity-chart-title" class="text-base sm:text-lg font-bold text-white">历年参战趋势 (2016–2027)</h2>
+              <p id="activity-chart-sub" class="text-xs text-slate-400 mt-0.5">点击年份柱体可快速筛选该年数据</p>
+            </div>
+          </div>
+          <div class="relative w-full h-60 flex-1">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-5 sm:p-6 shadow-bento flex flex-col">
+          <div class="flex items-center justify-between mb-1">
+            <h2 class="text-base sm:text-lg font-bold text-white">远征地区分布</h2>
+            <span id="region-total-tag" class="text-[11px] font-semibold text-cyan-300 bg-cyan-500/15 px-2 py-0.5 rounded-lg">0 地区</span>
+          </div>
+          <p class="text-xs text-slate-400 mb-4">点击地区跳转至对应场馆列表</p>
+          <div id="region-bars" class="space-y-2.5 overflow-y-auto max-h-60 pr-1"></div>
+        </div>
+      </div>
+
+      <!-- 双栏排行榜：声优 (全部 / 我的推し) & 常去场馆 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bento-card rounded-3xl p-5 sm:p-6 shadow-bento">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <div class="inline-flex items-center bg-white/5 p-1 rounded-2xl border border-white/10 self-start">
+              <button id="rank-mode-all" onclick="setSeiyuuRankMode('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">🏆 全部声优 TOP 15</button>
+              <button id="rank-mode-oshi" onclick="setSeiyuuRankMode('oshi')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition">💖 我的推し专属排行</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="openOshiModal()" class="px-2.5 py-1.5 rounded-xl bg-pink-500/15 hover:bg-pink-500/25 text-pink-300 border border-pink-400/25 text-xs font-semibold transition">✏️ 编辑推し名单</button>
+              <button onclick="switchTab('seiyuu')" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300">全部 →</button>
+            </div>
+          </div>
+          <div id="rank-seiyuu" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bento-card rounded-3xl p-5 sm:p-6 shadow-bento">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full cyan-gradient"></span>
+                常去场馆排行 TOP 15
+              </h2>
+              <p class="text-xs text-slate-400 mt-0.5">点击查看场馆历史打卡明细与 Google Maps</p>
+            </div>
+            <button onclick="switchTab('venues')" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300">全部场馆 →</button>
+          </div>
+          <div id="rank-venues" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- 所属事务所分布 -->
+      <div class="bento-card rounded-3xl p-5 sm:p-6 shadow-bento">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full accent-gradient"></span>
+              声优所属事务所分布
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">统计当前筛选范围内各事务所声优见面人次，点击事务所名称可直达官网</p>
+          </div>
+        </div>
+        <div id="agency-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- 2. 声优图鉴 -->
+    <section id="view-seiyuu" class="hidden space-y-5">
+      <div class="bento-card rounded-2xl p-4 shadow-bento flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="relative flex-1">
+          <input id="seiyuu-search" type="text" placeholder="搜索声优姓名或所属事务所..." oninput="renderSeiyuuGrid()" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="seiyuu-oshi-only-btn" onclick="toggleSeiyuuOshiOnly()" class="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition">💖 仅看推し</button>
+          <select id="seiyuu-sort" onchange="renderSeiyuuGrid()" class="px-3 py-2.5 rounded-xl bg-[#111626] border border-white/10 text-sm font-medium text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+            <option value="count">按参战次数（高→低）</option>
+            <option value="name">按姓名排序</option>
+          </select>
+        </div>
+      </div>
+      <div id="seiyuu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- 3. 场馆图鉴 -->
+    <section id="view-venues" class="hidden space-y-5">
+      <div class="bento-card rounded-2xl p-4 shadow-bento space-y-3">
+        <input id="venue-search" type="text" placeholder="搜索场馆名称或地区..." oninput="renderVenuesGrid()" class="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50" />
+        <div id="venue-region-pills" class="flex items-center gap-1.5 flex-wrap"></div>
+      </div>
+      <div id="venues-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- 4. 参战时间轴 -->
+    <section id="view-timeline" class="hidden space-y-5">
+      <div class="bento-card rounded-2xl p-4 shadow-bento flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <input id="timeline-search" type="text" placeholder="搜索活动标题、场馆、地区或出演声优..." oninput="renderTimeline()" class="w-full flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+        <div id="timeline-count" class="text-xs font-semibold text-slate-400 px-2 whitespace-nowrap"></div>
+      </div>
+      <div id="timeline-list" class="space-y-8"></div>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 border-t border-white/10 bg-[#070911]/70 py-6 text-center text-xs text-slate-500">
+    <p>Naoneru's Event Archive · 专属声优活动参战记录（@Naoneru）</p>
+    <p class="mt-1">自动检测同目录 ./data.json 实时同步 · 支持本地拖拽 JSON / .ics 导入</p>
+  </footer>
+
+  <!-- ==================== 详情弹窗（声优 / 场馆） ==================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4" onclick="if(event.target===this) closeDetailModal()">
+    <div class="bg-[#111626] border border-white/15 rounded-3xl max-w-2xl w-full max-h-[88vh] overflow-hidden shadow-2xl flex flex-col modal-enter">
+      <div id="detail-modal-content" class="overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 编辑推し名单弹窗 ==================== -->
+  <div id="oshi-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4" onclick="if(event.target===this) closeOshiModal()">
+    <div class="bg-[#111626] border border-white/15 rounded-3xl max-w-xl w-full max-h-[85vh] overflow-hidden shadow-2xl flex flex-col modal-enter">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">💖 编辑我的推し名单</h3>
+          <p class="text-xs text-slate-400 mt-0.5">勾选你想单独对比排行的声优（自动保存至本地）</p>
+        </div>
+        <button onclick="closeOshiModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">✕</button>
+      </div>
+      <div class="p-4 border-b border-white/10">
+        <input id="oshi-search" type="text" placeholder="搜索声优姓名..." oninput="renderOshiModalList()" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-pink-500/50" />
+      </div>
+      <div id="oshi-modal-list" class="p-4 overflow-y-auto flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      <div class="px-6 py-3.5 border-t border-white/10 flex items-center justify-between bg-white/[0.02]">
+        <span id="oshi-selected-count" class="text-xs font-semibold text-pink-300">已选 0 人</span>
+        <button onclick="closeOshiModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-white pink-gradient">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 导入 / 同步弹窗 ==================== -->
+  <div id="manage-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-md p-4" onclick="if(event.target===this) closeManageModal()">
+    <div class="bg-[#111626] border border-white/15 rounded-3xl max-w-xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col modal-enter">
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white">⚙️ 导入 / 同步 @Naoneru 数据</h3>
+          <p class="text-xs text-slate-400 mt-0.5">支持拖拽 data.json、Google 日历 .ics 或导出备份</p>
+        </div>
+        <button onclick="closeManageModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">✕</button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-5">
+        <div>
+          <label class="block text-xs font-bold text-indigo-300 uppercase tracking-wider mb-2">1. 拖拽或选择 data.json / .ics 文件</label>
+          <div id="file-dropzone" class="border-2 border-dashed border-indigo-400/35 hover:border-indigo-400 bg-indigo-500/10 rounded-2xl p-6 text-center transition cursor-pointer" onclick="document.getElementById('sync-file-input').click()">
+            <input id="sync-file-input" type="file" accept=".json,.ics,application/json,text/calendar" class="hidden" onchange="handleSyncFile(this.files[0])" />
+            <div class="text-2xl mb-1">📥</div>
+            <p class="text-sm font-semibold text-indigo-200">点击选择或拖拽 data.json / .ics 到这里</p>
+            <p class="text-xs text-slate-400 mt-1">支持 fetch_eventernote.py 生成的 data.json 或 Google 日历导出文件</p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10 space-y-3">
+          <label class="block text-xs font-bold text-indigo-300 uppercase tracking-wider">2. 备份与重置</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="exportJsonBackup()" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">📤 导出完整 JSON 备份</button>
+            <div id="reset-area">
+              <button onclick="showResetConfirm()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-semibold transition">🔄 恢复内置完整数据</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 轻提示 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-3 rounded-2xl bg-indigo-600 text-white text-sm font-semibold shadow-2xl border border-indigo-400/40"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 常量与核对后的声优元数据（不含 tomorrowjam.co.jp）
+    // =========================================================================
+    const CUTOFF_DATE = '2026-12-23';
+    const STORAGE_KEYS = {
+      EVENTS: 'naoneru_v4_events',
+      OSHI: 'naoneru_v4_oshi',
+      SEIYUU_PHOTOS: 'naoneru_v4_seiyuu_photos',
+      VENUE_PHOTOS: 'naoneru_v4_venue_photos',
+    };
+
+    const AGENCY_URLS = {
+      'アイムエンタープライズ': 'https://www.imenterprise.jp/',
+      '俳協': 'https://haikyo.co.jp/',
+      'ラクーンドッグ': 'https://www.raccoon-dog.co.jp/',
+      'リマックス': 'https://remax-web.jp/',
+      'アーツビジョン': 'https://www.artsvision.co.jp/',
+      'インテンション': 'https://intention-k.com/',
+      '青二プロダクション': 'https://www.aoni.co.jp/',
+      'アミューズ': 'https://www.amuse.co.jp/',
+      '大沢事務所': 'https://osawa-inc.co.jp/',
+      '81プロデュース': 'https://www.81produce.co.jp/',
+      '劇団ひまわり': 'https://www.himawari.net/',
+      'マウスプロモーション': 'https://mausu.net/',
+      'ソニー・ミュージックアーティスツ': 'https://www.sma.co.jp/',
+      'シグマ・セブン': 'https://sigma7.co.jp/',
+      'tomorrow jam': '',
+    };
+
+    const SEIYUU_META = {
+      '川村玲奈': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/profile.php?id=168' },
+      '薄井友里': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/profile.php?id=102' },
+      '本渡楓': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/' },
+      '浅見香月': { agency: 'アイムエンタープライズ', url: 'https://www.imenterprise.jp/' },
+      '花岩香奈': { agency: '俳協', url: 'https://haikyo.co.jp/' },
+      '湊みや': { agency: '俳協', url: 'https://haikyo.co.jp/' },
+      '和氣あず未': { agency: '俳協', url: 'https://haikyo.co.jp/' },
+      '紫月杏朱彩': { agency: '俳協', url: 'https://haikyo.co.jp/' },
+      '飯田ヒカル': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
+      '伊藤舞音': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
+      '石見舞菜香': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
+      '長月あおい': { agency: 'ラクーンドッグ', url: 'https://www.raccoon-dog.co.jp/' },
+      '小鹿なお': { agency: 'リマックス', url: 'https://remax-web.jp/' },
+      '七瀬つむぎ': { agency: 'アーツビジョン', url: 'https://www.artsvision.co.jp/' },
+      '東山奈央': { agency: 'インテンション', url: 'https://intention-k.com/' },
+      '鈴木みのり': { agency: '青二プロダクション', url: 'https://www.aoni.co.jp/' },
+      '富田美憂': { agency: 'アミューズ', url: 'https://www.amuse.co.jp/' },
+      '前田佳織里': { agency: 'アミューズ', url: 'https://www.amuse.co.jp/' },
+      '小原好美': { agency: '大沢事務所', url: 'https://osawa-inc.co.jp/' },
+      '上田麗奈': { agency: '81プロデュース', url: 'https://www.81produce.co.jp/' },
+      '高橋李依': { agency: '81プロデュース', url: 'https://www.81produce.co.jp/' },
+      '宮本侑芽': { agency: '劇団ひまわり', url: 'https://www.himawari.net/' },
+      '桑原由気': { agency: 'マウスプロモーション', url: 'https://mausu.net/' },
+      '高田憂希': { agency: 'マウスプロモーション', url: 'https://mausu.net/' },
+      '楠木ともり': { agency: 'ソニー・ミュージックアーティスツ', url: 'https://www.sma.co.jp/' },
+      '市ノ瀬加那': { agency: 'シグマ・セブン', url: 'https://sigma7.co.jp/' },
+      '花守ゆみり': { agency: 'tomorrow jam', url: '' },
+    };
+
+    const DEFAULT_OSHI = ['川村玲奈', '飯田ヒカル', '花岩香奈', '湊みや', '薄井友里', '東山奈央', '鈴木みのり', '富田美憂', '本渡楓', '小原好美'];
+
+    // =========================================================================
+    // 2. 完整 2016–2027 内置真实参战数据集 (Naoneru Eventernote)
+    // =========================================================================
+    const RAW_FALLBACK = `
+2016-07-24 | Bilibili Macro Link - Star Phase 2016 | 梅赛德斯-奔驰文化中心 | 上海 | 鈴木みのり,東山奈央 | 77409
+2016-09-11 | 新田恵海2016上海见面会 | 上海音乐学院贺绿汀音乐厅 | 上海 | 新田恵海 | 86166
+2016-10-29 | 飯田里穂Birthday TOUR2016in上海 | 星在文化センター 未来劇場 | 上海 | 飯田里穂 | 81245
+2017-02-19 | May'n ASIA TOUR 2017「OVER∞EASY」上海公演 | 星在文化センター 夢想劇場 | 上海 | May'n | 95255
+2017-03-04 | Aqours First Love Live! Day.1 録画上映会 上海 | 星在文化センター 夢想劇場 | 上海 | Aqours | 105084
+2017-03-04 | Aqours First Love Live! Day.2 録画上映会 上海 | 星在文化センター 夢想劇場 | 上海 | Aqours | 120204
+2017-07-22 | BILIBILI WORLD 2017 2日目 | 上海世博展览馆 | 上海 | Aqours | 119870
+2017-07-22 | BILIBILI MACRO LINK - STAR PHASE × ANISONG WORLD MATSURI 2017 | 梅赛德斯-奔驰文化中心 | 上海 | Aqours | 117236
+2017-08-19 | Aqours 2nd LoveLive! 兵庫公演1日目 LV | 国内外各所(LV) | LV/配信 | Aqours | 121351
+2017-08-20 | Aqours 2nd LoveLive! 兵庫公演2日目 | ワールド記念ホール | 兵庫 | Aqours | 107760
+2017-08-21 | BanG Dream! 4th☆LIVE at 日本武道館 LV | 国内外各所(LV) | LV/配信 | Poppin'Party | 121324
+2017-08-25 | Animelo Summer Live 2017 1日目 | さいたまスーパーアリーナ | 埼玉 | Aqours | 104410
+2017-08-26 | Animelo Summer Live 2017 2日目 | さいたまスーパーアリーナ | 埼玉 | 東山奈央,中島愛,三森すずこ | 104412
+2017-10-06 | Aqours 2nd LoveLive! 埼玉公演1日目 海外上映会 | 星在文化センター 夢想劇場 | 上海 | Aqours | 133330
+2017-10-06 | Aqours 2nd LoveLive! 埼玉公演2日目 海外上映会 | 星在文化センター 夢想劇場 | 上海 | Aqours | 133329
+2018-01-20 | Aqours クラブ活動 LIVE & FAN MEETING 上海公演 1回目 | 上海静安体育中心 | 上海 | Aqours | 139596
+2018-01-20 | Aqours クラブ活動 LIVE & FAN MEETING 上海公演 2回目 | 上海静安体育中心 | 上海 | Aqours | 139597
+2018-02-03 | 東山奈央 1st LIVE "Rainbow" at 日本武道館 | 日本武道館 | 東京 | 東山奈央 | 127499
+2018-02-25 | ワルキューレ 3rd LIVE『ワルキューレは裏切らない』2日目 LV | 国内外各所(LV) | LV/配信 | 鈴木みのり,東山奈央,JUNNA,安野希世乃,西田望見 | 145047
+2018-06-09 | Aqours 3rd LoveLive! Tour 埼玉公演 Day.1 | ベルーナドーム | 埼玉 | Aqours | 138294
+2018-06-10 | 東山奈央「灯火のまにまに」発売記念イベント | 東京ドームシティ ラクーアガーデンステージ | 東京 | 東山奈央 | 156714
+2018-06-10 | Aqours 3rd LoveLive! Tour 埼玉公演 Day.2 | ベルーナドーム | 埼玉 | Aqours | 138295
+2018-07-21 | BML - STAR PHASE × ANISONG WORLD MATSURI 2018 | 梅赛德斯-奔驰文化中心 | 上海 | 東山奈央 | 156138
+2018-07-28 | 劇場版マクロスΔ 舞台挨拶付き応援上映ワルキューレ・リレー 第4弾 | TOHOシネマズ上野 | 東京 | 東山奈央 | 164458
+2018-08-04 | スクフェス感謝祭2018 東京 1日目 (含3场ステージ) | 東京ビッグサイト | 東京 | 楠木ともり,相良茉優,久保田未夢 | 152389
+2018-08-05 | コカ・コーラ SUMMER STATION 音楽LIVE 東山奈央 | 六本木ヒルズアリーナ | 東京 | 東山奈央 | 165834
+2018-12-22 | 温泉むすめ 4th LIVE 昼の部 | カルッツかわさき | 神奈川 | 高田憂希,長江里加,桑原由気,富田美憂,楠木ともり | 170033
+2018-12-22 | 温泉むすめ 4th LIVE 夜の部 | カルッツかわさき | 神奈川 | 高田憂希,長江里加,桑原由気,富田美憂,楠木ともり | 171729
+2018-12-24 | 東山奈央「にじかいっ!! vol.1」1回目 | 中野サンプラザホール | 東京 | 東山奈央 | 160845
+2018-12-24 | 東山奈央「にじかいっ!! vol.1」2回目 | 中野サンプラザホール | 東京 | 東山奈央 | 160846
+2019-01-19 | Aqours 4th Love Live! Day.2 録画上映会 上海 | 星在文化センター 夢想劇場 | 上海 | Aqours | 189815
+2019-02-23 | BanG Dream! 7th☆LIVE LV DAY3 | 国内外各所(LV) | LV/配信 | Poppin'Party | 188441
+2019-02-24 | C3AFA Hong Kong 2019「ブラッククローバー」Special Stage | 香港會議展覽中心 | 香港 | 梶原岳人,諏訪部順一 | 197742
+2019-02-24 | C3AFA Hong Kong 2019 Nao Toyama Special Live | 香港會議展覽中心 | 香港 | 東山奈央 | 192235
+2019-03-16 | i☆Ris LIVE in Shanghai 2019 | 星在文化センター 夢想劇場 | 上海 | 芹澤優,久保田未夢 | 189102
+2019-03-24 | Aqours World LoveLive! ASIA TOUR 2019 上海 2日目 | 国家会展中心（上海）虹馆EH | 上海 | Aqours | 190821
+2019-05-24 | Shiena Nishizawa CHINA TOUR 2019 in 上海 | 上海 瓦肆 VAS ear | 上海 | 西沢幸奏 | 205050
+2019-07-21 | BILIBILI MACRO LINK 2019 STAR PHASE | 梅赛德斯-奔驰文化中心 | 上海 | 東山奈央 | 205065
+2019-08-18 | 麽多动漫嘉年华 2019 和氣あず未トークショー＆サインお渡し会 | 广州市保利世貿博览馆 | 広州 | 和氣あず未 | 210540
+2019-09-07 | 東山奈央 1st TOUR “LIVE Infinity” 横浜1日目 | パシフィコ横浜 国立大ホール | 神奈川 | 東山奈央 | 188218
+2019-09-08 | ヴァイオレット・エヴァーガーデン 外伝 舞台挨拶 | TOHOシネマズ錦糸町楽天地 | 東京 | 石川由依,茅原実里 | 223245
+2019-09-08 | フレッシュたかまつ×パリパリパーリィ☆ 合同イベント 昼の部 | 一ツ橋ホール | 東京 | 高田憂希,松田颯水,桑原由気,本渡楓 | 213897
+2019-09-08 | 東山奈央 1st TOUR “LIVE Infinity” 横浜2日目 | パシフィコ横浜 国立大ホール | 神奈川 | 東山奈央 | 188219
+2019-09-22 | 「東山奈央 1st TOUR Live Infinity」上海公演 | 星在文化センター 夢想劇場 | 上海 | 東山奈央 | 206400
+2019-11-15 | 富田美憂「Present Moment」フリーイベント | お台場パレットプラザ | 東京 | 富田美憂 | 225866
+2019-11-16 | 富田美憂「Present Moment」インストアイベント | とらのあな秋葉原店C | 東京 | 富田美憂 | 225837
+2019-11-17 | 富田美憂「Present Moment」インストアイベント | タワーレコード新宿店 | 東京 | 富田美憂 | 225841
+2019-11-17 | きららファンタジア 2nd Anniversary Fes. | 山野ホール | 東京 | 楠木ともり,和氣あず未,桑原由気,日笠陽子,高田憂希,長縄まりあ | 224187
+2019-12-28 | リスアニ！LIVE SHANGHAI | 星在文化センター 夢想劇場 | 上海 | 鈴木みのり | 232191
+2020-01-11 | 東山奈央「にじかいっ!! vol.2」1回目 | Zepp Tokyo | 東京 | 東山奈央 | 225421
+2020-01-11 | 東山奈央「にじかいっ!! vol.2」2回目 | Zepp Tokyo | 東京 | 東山奈央 | 225422
+2022-09-04 | TVアニメ「パリピ孔明」歌いまくり♪Party Time! 昼の部 | 幕張国際研修センター | 千葉 | 本渡楓 | 307518
+2022-09-17 | 「＋ you」first fan meeting 2022 2部 | ベノア銀座店 | 東京 | 富田美憂 | 316266
+2022-09-24 | 和氣あず未 アコースティックライブ2022 夜公演 | 品川プリンスホテル Club eX | 東京 | 和氣あず未 | 309319
+2022-10-02 | みのりんご収穫祭2022 昼公演 | ヒューリックホール東京 | 東京 | 鈴木みのり | 317139
+2022-10-02 | みのりんご収穫祭2022 夜公演 | ヒューリックホール東京 | 東京 | 鈴木みのり | 318883
+2022-10-15 | 私に天使が舞い降りた！舞台挨拶 | EJアニメシアター新宿 | 東京 | 指出毬亜,長江里加 | 321944
+2022-10-29 | かぐや様は告らせたい 奉心祭 1日目 (全4公演) | 秋葉原UDX | 東京 | 古賀葵,小原好美,富田美憂,花守ゆみり,鈴木崚汰 | 309677
+2022-10-30 | かぐや様は告らせたい LIVE is WAR DAY2 | 秋葉原UDX | 東京 | 古賀葵,小原好美,富田美憂,日高里菜,鈴木崚汰 | 313696
+2022-11-03 | 東山奈央 5th ANNIVERSARY TOUR 神奈川公演 | パシフィコ横浜 国立大ホール | 神奈川 | 東山奈央 | 315686
+2022-11-06 | ウマ娘 4th EVENT EXTRA STAGE DAY2 | ベルーナドーム | 埼玉 | 和氣あず未,石見舞菜香,前田佳織里,長谷川育美,山根綺,花井美春,立花日菜,中村カンナ | 301815
+2022-11-13 | 富田美憂「Fizzy Night」お渡し会 | 池袋PACKSビル | 東京 | 富田美憂 | 323572
+2022-12-10 | さやとみはるのさんかくカンケイ | せいせきアウラホール | 東京 | 会沢紗弥,花井美春 | 322094
+2022-12-22 | Kusunoki Tomori Birthday Live 2022『RINGLEAM』 | 昭和女子大学 人見記念講堂 | 東京 | 楠木ともり | 316760
+2022-12-24 | TVアニメ「スパイ教室」先行上映会 | EJアニメシアター新宿 | 東京 | 東山奈央,伊藤美来 | 328102
+2022-12-25 | シュガーアップル・フェアリーテイル クリスマスイベント | 川崎ラ チッタデッラ | 神奈川 | 鈴木みのり,諸星すみれ | 326981
+2022-12-25 | かぐや様は告らせたい 公開記念舞台挨拶 | 新宿バルト9 | 東京 | 古賀葵,小原好美,富田美憂,鈴木崚汰 | 327637
+2022-12-28 | 麻倉ももの日常系ラジオ 公開収録 2回目 | 中野サンプラザホール | 東京 | 麻倉もも | 323046
+2022-12-29 | 雨宮天のてくてく天ちゃん 公開収録 2回目 | 中野サンプラザホール | 東京 | 雨宮天 | 323044
+2023-01-14 | 「カッコウの許嫁」CUCKOO FES 夜の部 | 幕張国際研修センター | 千葉 | 鬼頭明里,東山奈央,小原好美 | 304466
+2023-01-22 | 『プリマドール』スペシャルイベント 夜の部 | 三郷市文化会館 | 埼玉 | 和氣あず未,楠木ともり,富田美憂,鬼頭明里 | 312620
+2023-02-04 | TrySail Arena Live 2023 1日目 | 京王アリーナTOKYO | 東京 | 麻倉もも,雨宮天,夏川椎菜 | 326041
+2023-02-05 | 富田美憂 2nd LIVE ～Fizzy Night～ | LINE CUBE SHIBUYA | 東京 | 富田美憂 | 319623
+2023-02-11 | 和氣あず未 2nd LIVE -STAY BEAUTIFUL- 夜公演 | めぐろパーシモンホール | 東京 | 和氣あず未 | 320362
+2023-02-12 | 東山奈央「にじかいっ!! vol.3」2部 | 豊洲PIT | 東京 | 東山奈央 | 327021
+2023-02-12 | 東山奈央「にじかいっ!! vol.3」アフターイベント2部 | 豊洲PIT | 東京 | 東山奈央 | 327159
+2023-02-23 | 鈴木みのりと笑顔満タンで！公開録音①部 | 科学技術館サイエンスホール | 東京 | 鈴木みのり,瀬戸麻沙美 | 332938
+2023-02-23 | 鈴木みのりと笑顔満タンで！公開録音②部 | 科学技術館サイエンスホール | 東京 | 鈴木みのり,花井美春 | 332939
+2023-03-10 | 鈴木みのり 3rd LIVE TOUR 東京公演 | Zepp DiverCity (TOKYO) | 東京 | 鈴木みのり | 321137
+2023-03-18 | 鈴木みのり 3rd LIVE TOUR 大阪公演 | 心斎橋BIGCAT | 大阪 | 鈴木みのり | 321138
+2023-03-19 | 鈴木みのり 3rd LIVE TOUR 名古屋公演 | 名古屋DIAMOND HALL | 愛知 | 鈴木みのり | 321139
+2023-03-25 | AnimeJapan 2023 DAY1 (かぐや様/カノジョも彼女/魔王学院他) | 東京ビッグサイト | 東京 | 古賀葵,小原好美,富田美憂,和氣あず未,東山奈央,楠木ともり,高橋李依 | 333657
+2023-03-26 | AnimeJapan 2023 DAY2 (ワールドダイスター/天使様/ささ恋他) | 東京ビッグサイト | 東京 | 石見舞菜香,長谷川育美,鬼頭明里,前田佳織里,東山奈央,富田美憂,市ノ瀬加那,小原好美 | 333658
+2023-04-02 | 『らくだい魔女』公開記念舞台挨拶 | 新宿バルト9 | 東京 | 石見舞菜香,日笠陽子 | 337517
+2023-04-08 | わきことせりことけいこ | 科学技術館サイエンスホール | 東京 | 芹澤優,和氣あず未 | 336754
+2023-04-15 | 和氣あず未 5thシングル発売記念イベント | アニメイト池袋本店 | 東京 | 和氣あず未 | 334353
+2023-04-30 | 和氣あず未 あじゅじゅガラポン大抽選会② | AKIHABARAゲーマーズ本店 | 東京 | 和氣あず未 | 334351
+2023-05-20 | ワルキューレ FINAL LIVE TOUR 東京 Day1 LV | 国内外各所(LV) | LV/配信 | JUNNA,鈴木みのり,安野希世乃,東山奈央,西田望見 | 342259
+2023-05-21 | ワルキューレ FINAL LIVE TOUR 東京 Day2 | 有明アリーナ | 東京 | JUNNA,鈴木みのり,安野希世乃,東山奈央,西田望見 | 316185
+2023-05-27 | ワルキューレ FINAL LIVE TOUR 大阪 Day1 | Asueアリーナ大阪 | 大阪 | JUNNA,鈴木みのり,安野希世乃,東山奈央,西田望見 | 316187
+2023-05-28 | ワルキューレ FINAL LIVE TOUR 大阪 Day2 | Asueアリーナ大阪 | 大阪 | JUNNA,鈴木みのり,安野希世乃,東山奈央,西田望見 | 316186
+2023-06-03 | ワルキューレ FINAL LIVE TOUR 幕張 Day1 | 幕張メッセ 国際展示場ホール | 千葉 | JUNNA,鈴木みのり,安野希世乃,東山奈央,西田望見 | 339095
+2023-06-04 | ワルキューレ FINAL LIVE TOUR 幕張 Day2 | 幕張メッセ 国際展示場ホール | 千葉 | JUNNA,鈴木みのり,安野希世乃,東山奈央,西田望見 | 339096
+2023-06-11 | 小原好美のココロおきなく 単独イベント 夜の部 | 科学技術館サイエンスホール | 東京 | 小原好美 | 340864
+2023-06-17 | 前田佳織里トークショー 慶應義塾大学 | 横浜市神奈川公会堂 | 神奈川 | 前田佳織里 | 339623
+2023-06-18 | 温泉むすめ トークイベント in 永田町 1部 | 星陵会館 | 東京 | 桑原由気,富田美憂,本渡楓 | 341477
+2023-07-07 | 東山奈央『door』リリイベ 七夕イベント | 仙台駅前EBeanS 10F屋上 | 宮城 | 東山奈央 | 344942
+2023-08-06 | 『水星の魔女』フェス～アスティカシア全校集会～昼 | 幕張メッセ 国際展示場ホール | 千葉 | 市ノ瀬加那,Lynn | 330772
+2023-08-06 | 『水星の魔女』フェス～アスティカシア全校集会～夜 | 幕張メッセ 国際展示場ホール | 千葉 | 市ノ瀬加那,Lynn | 330773
+2023-08-12 | 東山奈央『door』リリイベ 東京エリア | ダイバーシティ東京プラザ | 東京 | 東山奈央 | 344944
+2023-09-30 | シャングリラ・フロンティア 先行上映会 | ユナイテッド・シネマ お台場 | 東京 | 和氣あず未,日高里菜 | 353739
+2023-10-07 | GUNDAM NEXT FUTURE 水星の魔女 ラジオ委員会 | 新宿住友ビル三角広場 | 東京 | 市ノ瀬加那,Lynn | 354596
+2023-10-08 | お隣の天使様にイベントでも駄目人間にされていた件 | ベルサール新宿グランド | 東京 | 石見舞菜香 | 344761
+2023-10-09 | 上坂すみれと小原好美トークショー in 学習院 | 学習院大学 百周年記念会館 | 東京 | 上坂すみれ,小原好美 | 352125
+2023-11-05 | 小原好美トークショー 中央大学 | 中央大学 多摩キャンパス | 東京 | 小原好美 | 355120
+2023-11-11 | 第6回京都アニメーションファン感謝イベント DAY1 | ロームシアター京都 | 京都 | | 342445
+2023-11-12 | 第6回京都アニメーションファン感謝イベント DAY2 | ロームシアター京都 | 京都 | | 342446
+2023-11-19 | 朗読劇「鬼の花嫁」昼の部 | はまぎんホール ヴィアマーレ | 神奈川 | 石見舞菜香 | 349891
+2023-11-19 | 富田美憂・前田佳織里“調査のご依頼”Ⅱ カーの部 | 科学技術館サイエンスホール | 東京 | 富田美憂,前田佳織里,本渡楓 | 352736
+2023-11-26 | 『【推しの子】』苺プロダクション☆ファン感謝祭 夜 | 幕張メッセ 国際展示場ホール | 千葉 | 高橋李依,石見舞菜香 | 343060
+2023-12-02 | 高田憂希・千本木彩花のしゃかりきちゃん 第2部 | RaiBoC Hall 小ホール | 埼玉 | 高田憂希 | 357285
+2023-12-09 | 朗読劇 おとなの国語 14:00 | 下北沢「劇」小劇場 | 東京 | 本渡楓 | 360579
+2023-12-09 | 朗読劇 おとなの国語 18:00 | 下北沢「劇」小劇場 | 東京 | 本渡楓 | 360580
+2023-12-16 | 青木陽菜 BLUE TRIP #6 秋葉原 | TCGshop193秋葉原店 | 東京 | 青木陽菜 | 355393
+2023-12-17 | ジャンプフェスタ2024『【推しの子】』 | 幕張メッセ 国際展示場ホール | 千葉 | 高橋李依,石見舞菜香 | 358342
+2023-12-17 | こはらのへや2023冬 2部 | 丸ビルホール | 東京 | 小原好美 | 355243
+2023-12-22 | TOMORI KUSUNOKI BIRTHDAY LIVE 2023 | パシフィコ横浜 国立大ホール | 神奈川 | 楠木ともり | 353368
+2023-12-23 | ワールドダイスターRADIO☆わらじ 番組イベント | 東京証券会館ホール | 東京 | 石見舞菜香,長谷川育美 | 359468
+2023-12-28 | ウマ娘×ウィナーズレディコラボ in 中山競馬場 | 中山競馬場 | 千葉 | 鈴木みのり | 364198
+2024-01-07 | TVアニメ『メタリックルージュ』先行上映会 | 新宿ピカデリー | 東京 | 宮本侑芽 | 363006
+2024-01-14 | SEASIDE NEW YEAR PARTY 2024 Day2 夜の部 | 科学技術館サイエンスホール | 東京 | 桑原由気,本渡楓 | 355360
+2024-02-11 | 市ノ瀬加那のかなナビ！1周年記念イベント 昼の部 | 雷5656会館ときわホール | 東京 | 市ノ瀬加那,富田美憂,Lynn | 367335
+2024-02-12 | 東山奈央 7th Anniversary Party “Live☆Pallet”2部 | The Garden Hall(恵比寿) | 東京 | 東山奈央 | 351259
+2024-02-18 | 声優縁かうんとトークイベント 昼の部 | 野方区民ホール | 東京 | 鈴木みのり,花井美春,石見舞菜香 | 362934
+2024-02-18 | 声優縁かうんとトークイベント 夜の部 | 野方区民ホール | 東京 | 鈴木みのり,花井美春,石見舞菜香 | 362935
+2024-03-02 | 石見舞菜香のらじおてくてく ていくぽん！2部 | 科学技術館サイエンスホール | 東京 | 石見舞菜香,鈴木みのり | 364812
+2024-03-03 | メタリックルージュ 第八・九幕 舞台挨拶上映会 | 池袋HUMAXシネマズ | 東京 | 宮本侑芽 | 370885
+2024-03-03 | 夜のクラゲは泳げない 先行上映&キャストトーク | 丸の内ピカデリー | 東京 | 伊藤美来,高橋李依,富田美憂 | 367674
+2024-03-23 | AnimeJapan 2024 DAY1 (パリピ孔明/マクロス/無職転生/夜桜他) | 東京ビッグサイト | 東京 | 本渡楓,富田美憂,鈴木みのり,小原好美,市ノ瀬加那 | 367118
+2024-03-24 | AnimeJapan 2024 DAY2 (夜クラ/100カノ/甘神さんち/戦隊大失格他) | 東京ビッグサイト | 東京 | 宮本侑芽,本渡楓,富田美憂,高橋李依,和氣あず未,前田佳織里,高田憂希 | 367090
+2024-03-30 | Lynnいっぱい開設1周年メモリアルイベント 昼の部 | ところざわサクラタウン | 埼玉 | Lynn,宮本侑芽 | 370821
+2024-03-30 | Lynnいっぱい開設1周年メモリアルイベント 夜の部 | ところざわサクラタウン | 埼玉 | Lynn,楠木ともり | 370822
+2024-03-31 | 稲垣好 はおうの城 Firstイベント 2部 | 三鷹市芸術文化センター | 東京 | 稲垣好,市ノ瀬加那 | 365265
+2024-04-06 | 鈴木絵理・のぐちゆりの貴族になりたい。(第2部) | アニメイト池袋本店 アニメイトシアター | 東京 | 和氣あず未 | 373370
+2024-04-07 | ひきこまり吸血姫の悶々 コマリン親衛隊総会 夜 | 有楽町朝日ホール | 東京 | 楠木ともり,石見舞菜香,日笠陽子 | 363227
+2024-04-27 | パリパリパーリィ☆7th Night Parry | 科学技術館サイエンスホール | 東京 | 桑原由気,本渡楓 | 363186
+2024-04-28 | 富田美憂「Paradoxes」リリイベ 東京1回目 | AKIHABARAゲーマーズ本店 | 東京 | 富田美憂 | 374344
+2024-04-28 | 富田美憂「Paradoxes」リリイベ 東京2回目 | AKIHABARAゲーマーズ本店 | 東京 | 富田美憂 | 374345
+2024-05-04 | 小原好美のココロおきなく 第2回単独イベント 2部 | 科学技術館サイエンスホール | 東京 | 小原好美,古賀葵 | 372906
+2024-06-08 | 『100人の彼女』スペシャルイベント | 科学技術館サイエンスホール | 東京 | 本渡楓,富田美憂,上坂すみれ | 372438
+2024-06-09 | 富田美憂「Paradoxes」リリイベ 大阪 | アニメイト大阪日本橋 5F | 大阪 | 富田美憂 | 374361
+2024-06-09 | ちゃやまち推しフェス2024『夜桜さんちの大作戦』 | 大阪工業大学 常翔ホール | 大阪 | 本渡楓 | 377665
+2024-06-09 | 音泉祭り2024『水星の魔女 ラジオ委員会』 | MBS毎日放送 ちゃやまちプラザ | 大阪 | 市ノ瀬加那,Lynn | 377716
+2024-06-15 | 日笠・日高のお日様ぐみ！vol.8 昼の部 | 科学技術館サイエンスホール | 東京 | 日笠陽子,日高里菜,和氣あず未 | 379325
+2024-06-15 | 日笠・日高のお日様ぐみ！vol.8 夜の部 | 科学技術館サイエンスホール | 東京 | 日笠陽子,日高里菜,和氣あず未 | 379327
+2024-06-16 | 魔王軍最強の魔術師は人間だった 先行上映会 | 新宿ピカデリー | 東京 | 石見舞菜香 | 380177
+2024-06-29 | こはらのへや2024夏 昼の部 | 神田明神ホール | 東京 | 小原好美 | 373519
+2024-06-29 | こはらのへや2024夏 夜の部 | 神田明神ホール | 東京 | 小原好美 | 373520
+2024-06-30 | 専修大学 黒門祭「本渡楓と篠原侑と行く！」 | 専修大学 神田キャンパス | 東京 | 本渡楓 | 379966
+2024-07-07 | Seaside Tanabata Fes 2024 昼の部 | SHIDAXカルチャーホール | 東京 | 本渡楓 | 380264
+2024-07-07 | Seaside Tanabata Fes 2024 夜の部 | SHIDAXカルチャーホール | 東京 | 本渡楓 | 380265
+2024-08-10 | TOMORI KUSUNOKI SUMMER LIVE 2024 大阪 | 大阪城音楽堂 | 大阪 | 楠木ともり | 369611
+2024-09-21 | 京まふ2024『甘神さんちの縁結び』 | みやこめっせ | 京都 | 本渡楓,上坂すみれ | 386431
+2024-09-21 | 京まふ2024 映画『ふれる。』トークステージ | ロームシアター京都 | 京都 | 石見舞菜香 | 386412
+2024-09-21 | 京まふ2024 京都アニものづくりアワード2024 | みやこめっせ | 京都 | 山根綺 | 386433
+2024-09-22 | ワールドダイスター×芸楽祭 スペシャルトーク | 上野水上音楽堂 | 東京 | 石見舞菜香 | 385760
+2024-10-05 | みのりダイアリー 鈴木みのりBDイベント 1部 | 星陵会館 | 東京 | 鈴木みのり | 390717
+2024-10-05 | みのりダイアリー 鈴木みのりBDイベント 2部 | 星陵会館 | 東京 | 鈴木みのり | 390719
+2024-10-06 | 夜のクラゲは泳げない JELEE MEET UP! 2024 | カルッツかわさき | 神奈川 | 伊藤美来,高橋李依,富田美憂 | 379150
+2024-10-20 | フクヤマニメ7 富田美憂＆和泉風花トークショー | 福山駅前シネマモード | 広島 | 富田美憂 | 392913
+2024-10-26 | 第2回おかやま桃アニメ祭 本渡楓トークショー | 岡山メルパ | 岡山 | 本渡楓 | 391845
+2024-10-31 | 夜のクラゲは泳げない ハロウィントークショー | Club Mixa | 東京 | 伊藤美来,高橋李依,富田美憂 | 395711
+2024-11-02 | 第140回明大祭 石見舞菜香と市ノ瀬加那 | 明治大学 和泉キャンパス | 東京 | 石見舞菜香,市ノ瀬加那 | 391490
+2024-11-03 | マクロス魂 ミーティング2024.11.3 夜 | 新都市ホール(横浜) | 神奈川 | 鈴木みのり,JUNNA,安野希世乃 | 391515
+2024-11-10 | 富田美憂 3rd LIVE 〜Violet Bullet〜 | 豊洲PIT | 東京 | 富田美憂 | 384090
+2024-11-24 | 夜クラ×アクアワールド大洗 OCEAN BLUE LIVE | アクアワールド茨城県大洗水族館 | 茨城 | 伊藤美来,高橋李依 | 395707
+2024-11-30 | KPF2024『3人娘が KAETTEKITA Vol.3』他 (全4ステージ) | 北九州メッセ | 福岡 | 高田憂希,前田佳織里 | 391483
+2024-12-15 | オーバーラップ文庫10周年 ナイトドリームフェス | TFTホール1000 | 東京 | 桑原由気,鈴木みのり,長谷川育美,日笠陽子 | 397475
+2024-12-21 | 鈴木みのり 2024 上海粉丝见面会 昼の部 | 智慧湾文化艺术中心 | 上海 | 鈴木みのり | 401020
+2024-12-21 | 鈴木みのり 2024 上海粉丝见面会 夜の部 | 智慧湾文化艺术中心 | 上海 | 鈴木みのり | 401021
+2025-01-11 | SEASIDE NEW YEAR PARTY 2025 Day1 昼の部 | 科学技術館サイエンスホール | 東京 | 桑原由気,本渡楓,稲垣好 | 400332
+2025-02-15 | 石見舞菜香のらじおてくてく ていくにゃん！1部 | ニッショーホール | 東京 | 石見舞菜香 | 392055
+2025-02-16 | 鈴木みのり 実りのある話４ イベント | R'sアートコート | 東京 | 鈴木みのり | 405966
+2025-02-16 | 声優 縁かうんと vol.２ トークイベント | R'sアートコート | 東京 | 鈴木みのり,花井美春 | 400869
+2025-02-23 | 甘神さんちの縁結び 公開録音 昼公演 | 科学技術館サイエンスホール | 東京 | 上坂すみれ,本渡楓 | 397187
+2025-02-23 | 甘神さんちの縁結び 公開録音 夜公演 | 科学技術館サイエンスホール | 東京 | 上坂すみれ,本渡楓 | 397188
+2025-02-24 | 高橋李依「Talk 餡 call」夜公演 | カルッツかわさき | 神奈川 | 高橋李依 | 397465
+2025-03-22 | AnimeJapan 2025 DAY1 (Summer Pockets/神椿/アクエリオン他) | 東京ビッグサイト | 東京 | 市ノ瀬加那,小原好美,花守ゆみり,和氣あず未,富田美憂,本渡楓,鈴木みのり | 392979
+2025-03-23 | AnimeJapan 2025 DAY2 (紫雲寺家/YAIBA/瑠璃の宝石他) | 東京ビッグサイト | 東京 | 高橋李依,市ノ瀬加那,本渡楓,石見舞菜香,宮本侑芽,富田美憂,小原好美,桑原由気 | 392980
+2025-03-29 | ゾンビランドR杯 本渡楓トークショー 1回目 | ボートレースからつ | 佐賀 | 本渡楓 | 421574
+2025-03-29 | ゾンビランドR杯 本渡楓トークショー 2回目 | ボートレースからつ | 佐賀 | 本渡楓 | 421575
+2025-05-04 | みのりダイアリー 1周年記念 昼の部 | 大手町サンケイプラザ | 東京 | 鈴木みのり | 423408
+2025-05-04 | みのりダイアリー 1周年記念 夜の部 | 大手町サンケイプラザ | 東京 | 鈴木みのり | 423409
+2025-06-07 | パリパリパーリィ☆8th Final Afternoon | 科学技術館サイエンスホール | 東京 | 桑原由気,本渡楓 | 418953
+2025-06-07 | パリパリパーリィ☆8th Final Night | 科学技術館サイエンスホール | 東京 | 桑原由気,本渡楓 | 418954
+2025-06-08 | 『見える子ちゃん』公開記念舞台挨拶 | 109シネマズ二子玉川 | 東京 | 原菜乃華 | 432124
+2025-06-21 | 音泉祭り2025『調査のご依頼、お待ちしてます！』 | MBS毎日放送 ちゃやまちプラザ | 大阪 | 富田美憂,前田佳織里 | 424244
+2025-06-21 | ちゃやまち推しフェス2025『Summer Pockets SP』 | 大阪工業大学 常翔ホール | 大阪 | 小原好美 | 430485
+2025-06-21 | ちゃやまち推しフェス2025『ダンダダン』 | 大阪工業大学 常翔ホール | 大阪 | 前田佳織里,富田美憂 | 430232
+2025-07-12 | 声優談話 in 新潟「小原好美・花守ゆみり」昼 | 朱鷺メッセ | 新潟 | 小原好美,花守ゆみり | 425166
+2025-07-12 | 声優談話 in 新潟「小原好美・花守ゆみり」夜 | 朱鷺メッセ | 新潟 | 小原好美,花守ゆみり | 425945
+2025-08-02 | 「＋ you」3rd fan meeting 1部 | 秋葉原P.A.R.M.S | 東京 | 富田美憂 | 427042
+2025-08-02 | 青木陽菜 BLUE TRIP #16 @ステラタウン大宮 | ステラタウン大宮 | 埼玉 | 青木陽菜 | 434248
+2025-08-02 | 「＋ you」3rd fan meeting 2部 | 秋葉原P.A.R.M.S | 東京 | 富田美憂 | 427043
+2025-08-03 | 高田憂希「帰ってきたっちゃねー」vol.20 第2部 | あるあるCity 7Fホール | 福岡 | 高田憂希,桑原由気 | 428814
+2025-08-31 | 小原好美 写真集お渡し会 6部 | エンカウンターギャラリー | 東京 | 小原好美 | 438131
+2025-10-03 | 第十二回『酒ミット』 | LOFT9 Shibuya | 東京 | 桑原由気 | 443130
+2025-10-04 | みのりダイアリー 鈴木みのりBD2025 ①部 | 大手町プレイス ホール＆カンファレンス | 東京 | 鈴木みのり | 442351
+2025-10-04 | みのりダイアリー 鈴木みのりBD2025 ②部 | 大手町プレイス ホール＆カンファレンス | 東京 | 鈴木みのり | 438944
+2025-10-05 | 朗読劇「ランチのアッコちゃん」16:00 | 中野テアトルBONBON | 東京 | | 440286
+2025-10-18 | 佐賀さいこうフェス2025 ゾンビランドサガ | 佐賀県立博物館 屋外広場 | 佐賀 | 本渡楓 | 448975
+2025-10-19 | ゾンビランドサガ SAGAアリーナ スペシャルマッチ | SAGAアリーナ | 佐賀 | 本渡楓 | 447567
+2025-10-24 | 劇場版『ゾンビランドサガ』初日舞台挨拶 佐賀 | イオンシネマ佐賀大和 | 佐賀 | 本渡楓 | 447038
+2025-11-08 | 山口大学工学部 第74回 常盤祭 アニソンライブ | 山口大学工学部 | 山口 | | 436017
+2025-11-15 | ブロッサ イルミネーション点灯式 | アーバンネット名古屋ビル・ブロッサ | 愛知 | 鈴木みのり | 452040
+2025-11-16 | DERAGAYA! 上田麗奈 × 宮本侑芽 第1部 | ナディアパーク3F デザインホール | 愛知 | 上田麗奈,宮本侑芽 | 445686
+2025-11-16 | DERAGAYA! 上田麗奈 × 宮本侑芽 第2部 | ナディアパーク3F デザインホール | 愛知 | 上田麗奈,宮本侑芽 | 445687
+2025-11-29 | 閃光のハサウェイ スペシャルステージ / 舞台挨拶 / 点灯式 (全3回) | ららぽーと福岡 | 福岡 | 上田麗奈 | 451273
+2025-12-14 | 『勇者のクズ』先行上映会 | 丸の内ピカデリー2 | 東京 | 花守ゆみり | 454516
+2025-12-14 | 東山奈央のラジオ＠リビング 第3回イベント 第2部 | 科学技術館サイエンスホール | 東京 | 東山奈央 | 449278
+2026-01-17 | 侑芽島ふぁんみーてぃんぐ2026 第1部 | シアター代官山 | 東京 | 宮本侑芽 | 452641
+2026-01-17 | 侑芽島ふぁんみーてぃんぐ2026 第2部 | シアター代官山 | 東京 | 宮本侑芽 | 451382
+2026-01-25 | 上田麗奈のひみつばこ vol.3 第1部 | 有楽町よみうりホール | 東京 | 上田麗奈,小原好美 | 448838
+2026-02-11 | 飯田ヒカルのValentineRoom 昼公演 | 横浜赤レンガ倉庫1号館 | 神奈川 | 飯田ヒカル,川村玲奈,湊みや | 457321
+2026-03-07 | 「飯田光」首次香港粉絲見面會 14:00 | P'Artiste | 香港 | 飯田ヒカル | 462142
+2026-03-07 | 「飯田光」首次香港粉絲見面會 18:00 | P'Artiste | 香港 | 飯田ヒカル | 462143
+2026-03-22 | 『声グラゼミナール』1限目（昼の部） | 東京証券会館ホール | 東京 | 七瀬つむぎ,湊みや | 462513
+2026-03-22 | 『声グラゼミナール』2限目（夜の部） | 東京証券会館ホール | 東京 | 七瀬つむぎ,湊みや | 462514
+2026-03-28 | AnimeJapan 2026 DAY1 (前橋ウィッチーズ/YAIBA/無職転生他) | 東京ビッグサイト | 東京 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南,石見舞菜香,花守ゆみり,東山奈央,小原好美 | 454365
+2026-03-29 | AnimeJapan 2026 DAY2 (奪還のロゼ/上伊那ぼたん/メイドインアビス他) | 東京ビッグサイト | 東京 | 上田麗奈,和氣あず未,富田美憂,宮本侑芽,本渡楓,石見舞菜香 | 454366
+2026-04-03 | 『前橋ウィッチーズ』3rdアルバム リリイベ 汐留 | 汐留シオサイト地下歩道 | 東京 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 464268
+2026-04-04 | 原菜乃華カレンダー FC限定トークイベント | 東京都内某所 | 東京 | 原菜乃華 | 466785
+2026-04-05 | 桑原由気のタンチカ！アンダーグラウンド＃1 第1部 | LOFT9 Shibuya | 東京 | 桑原由気 | 469955
+2026-04-05 | 桑原由気のタンチカ！アンダーグラウンド＃1 第2部 | LOFT9 Shibuya | 東京 | 桑原由気 | 469956
+2026-04-10 | 「Tarot or Petals」ARCANA × ウィッチーズ | 川崎CLUB CITTA' | 神奈川 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 464219
+2026-04-11 | 長月あおいのいたごち1stイベント 昼の部 | 関交協ハーモニックホール | 東京 | 長月あおい,飯田ヒカル | 464976
+2026-04-12 | ややとみの イベなり2026〜春の陣〜 昼の部 | 星陵会館 | 東京 | 山根綺,富田美憂 | 462322
+2026-04-17 | 『前橋ウィッチーズ』3rdアルバム リリイベ 新宿 | タワーレコード新宿店 | 東京 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 464275
+2026-04-18 | ゆりれいしょん レク3〜おはにゃみ〜 昼の部 | 浜離宮朝日ホール 小ホール | 東京 | 薄井友里,川村玲奈,飯田ヒカル,浅見香月,花岩香奈 | 457277
+2026-04-18 | ゆりれいしょん レク3〜おはにゃみ〜 夜の部 | 浜離宮朝日ホール 小ホール | 東京 | 薄井友里,川村玲奈,飯田ヒカル,浅見香月,花岩香奈 | 457278
+2026-04-19 | 富田美憂・前田佳織里 調査のご依頼 グランドフィナーレ 1部 | 全電通労働会館 多目的ホール | 東京 | 富田美憂,前田佳織里 | 459286
+2026-04-25 | ミュージックレイン マダミス倶楽部 2026 昼の部 | 科学技術館サイエンスホール | 東京 | 高橋李依,花守ゆみり | 463324
+2026-05-02 | とちてれ☆アニメフェスタ2026 前橋ウィッチーズ | オリオンスクエア | 栃木 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 470702
+2026-05-04 | 飯田ヒカルの#サシバナ 第1部 | 関交協ハーモニックホール | 東京 | 飯田ヒカル | 470714
+2026-05-04 | 飯田ヒカルの#サシバナ 第2部 | 関交協ハーモニックホール | 東京 | 飯田ヒカル,七瀬つむぎ | 470940
+2026-05-04 | 飯田ヒカルの#サシバナ 第3部 | 関交協ハーモニックホール | 東京 | 飯田ヒカル | 470941
+2026-05-09 | 鈴木みのり「みのりダイアリー」2周年 第1部 | 光が丘IMAホール | 東京 | 鈴木みのり | 469595
+2026-05-09 | 紫月杏朱彩 FANMEETING 2026 SPRING 2部 | アニメイト池袋本店 アニメイトシアター | 東京 | 紫月杏朱彩,飯田ヒカル | 474392
+2026-05-24 | 飯田ヒカル×GEKIROCK CLOTHING 特典会 | GEKIROCK CLOTHING渋谷店 | 東京 | 飯田ヒカル | 465649
+2026-05-30 | 『前橋ウィッチーズ』3rdアルバム リリイベ 梅田 | ヨドバシホール(梅田) | 大阪 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 471368
+2026-05-31 | 『前橋ウィッチーズ』ライブ 大阪 昼の部 | Zepp Osaka Bayside | 大阪 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 457544
+2026-05-31 | 『前橋ウィッチーズ』ライブ 大阪 夜の部 | Zepp Osaka Bayside | 大阪 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 457545
+2026-06-06 | 学園アイドルマスター The 2nd Period DAY1 | 横浜アリーナ | 神奈川 | 長月あおい,小鹿なお,飯田ヒカル,七瀬つむぎ,花岩香奈,伊藤舞音,湊みや,川村玲奈,薄井友里,松田彩音,春咲暖,陽高真白,天音ゆかり | 452234
+2026-06-07 | 学園アイドルマスター The 2nd Period DAY2 | 横浜アリーナ | 神奈川 | 長月あおい,小鹿なお,飯田ヒカル,七瀬つむぎ,花岩香奈,伊藤舞音,湊みや,川村玲奈,薄井友里,松田彩音,春咲暖,陽高真白,天音ゆかり | 452235
+2026-06-13 | 春咲暖ののんたいとる 1周年記念公開録音 1部 | 文化放送メディアプラスホール | 東京 | 春咲暖,花岩香奈 | 470355
+2026-06-14 | 縁結びのゆかり様1stイベント 昼公演 | TOKYO FM HALL | 東京 | 天音ゆかり,薄井友里,七瀬つむぎ | 469356
+2026-06-14 | 自称悪役令嬢な婚約者の観察記録。先行上映会 | TRUNK BY SHOTO GALLERY | 東京 | 富田美憂,宮本侑芽 | 475989
+2026-06-14 | 縁結びのゆかり様1stイベント 夜公演 | TOKYO FM HALL | 東京 | 天音ゆかり,薄井友里,七瀬つむぎ | 469358
+2026-06-20 | 『前橋ウィッチーズ』リリイベ Joshin日本橋 1部 | ジョーシン日本橋店 7F | 大阪 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 476392
+2026-06-20 | 『前橋ウィッチーズ』リリイベ Joshin日本橋 2部 | ジョーシン日本橋店 7F | 大阪 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 476393
+2026-06-21 | ちゃやまち推しフェス2026『夜桜さんちの大作戦』 | 大阪工業大学 常翔ホール | 大阪 | 本渡楓 | 475367
+2026-06-21 | 音泉祭り2026大阪「メイドさんは食べるだけ」 | MBS毎日放送 ちゃやまちプラザ | 大阪 | 市ノ瀬加那 | 471191
+2026-06-21 | 音泉祭り2026大阪「もえ・つむぎ・あやね」 | MBS毎日放送 ちゃやまちプラザ | 大阪 | 七瀬つむぎ,松田彩音 | 471190
+2026-06-21 | ちゃやまち推しフェス2026『前橋ウィッチーズ』 | 大阪工業大学 常翔ホール | 大阪 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 475362
+2026-06-28 | 峯田茉優は香里有佐と仲良くなりたい！昼の部 | 神田明神ホール | 東京 | 湊みや | 463100
+2026-06-28 | こはらのへや2026夏 二部 | TIAT SKY HALL | 東京 | 小原好美 | 475221
+2026-07-05 | ゆりれいしょん レク4〜たにゃばた〜 昼の部 | 全電通労働会館 多目的ホール | 東京 | 薄井友里,川村玲奈 | 475559
+2026-07-05 | ゆりれいしょん レク4〜たにゃばた〜 夜の部 | 全電通労働会館 多目的ホール | 東京 | 薄井友里,川村玲奈 | 475560
+2026-07-11 | 『無職転生Ⅲ』第3・4話 先行上映イベント | TOHOシネマズ日比谷 | 東京 | 小原好美 | 482524
+2026-07-12 | 前橋競輪GⅢ 前橋ウィッチーズ ライブ 1回目/2回目/表彰式 | グリーンドーム前橋 | 群馬 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 482575
+2026-07-18 | 前橋ウィッチーズ リリイベ 渋谷MAG's PARK | MAG's PARK(渋谷109屋上) | 東京 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 482980
+2026-07-18 | 深町寿成と芝崎典子のすご〜っく普通なイベント 夜 | 高田馬場BSホール | 東京 | 飯田ヒカル | 479724
+2026-07-27 | 『アイドルマスター TOURS』公開生配信イベント | 池袋サンシャインシティ 噴水広場 | 東京 | 小鹿なお | 484106
+2026-08-01 | 劇団ひまわり「BEYOND DAWN」13:00 | サンシャイン劇場 | 東京 | 宮本侑芽 | 481477
+2026-08-02 | リーディングシアター『0と1と私／めぐる』昼 | R'sアートコート | 東京 | 湊みや | 474855
+2026-08-08 | 『浴衣のキミと夏祭り2026』昼の部 | 東京証券会館ホール | 東京 | 川村玲奈,湊みや | 481425
+2026-08-09 | 劇場版メイドインアビス リバイバル上映舞台挨拶 | グランドシネマサンシャイン池袋 | 東京 | 富田美憂 | 487378
+2026-08-09 | 『本渡上陸作戦』第1回公開録音イベント | 文化放送メディアプラスホール | 東京 | 本渡楓 | 480806
+2026-08-21 | 学園アイドルマスター LIVE TOUR -標- 福井 DAY2 | フェニックス・プラザ | 福井 | 七瀬つむぎ,花岩香奈,薄井友里,松田彩音 | 465353
+2026-08-23 | 飯田ヒカルバースデーパーティ2026 昼公演 | 北とぴあ つつじホール | 東京 | 飯田ヒカル,伊藤舞音 | 476569
+2026-08-23 | 飯田ヒカルバースデーパーティ2026 夜公演 | 北とぴあ つつじホール | 東京 | 飯田ヒカル,長月あおい | 476570
+2026-08-28 | 前橋ウィッチーズ ミニアルバムリリイベ 新宿 | タワーレコード新宿店 | 東京 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 486485
+2026-08-30 | 声優 縁かうんと Vol.4 イベント 昼の部 | 関交協ハーモニックホール | 東京 | 鈴木みのり,伊藤舞音 | 477708
+2026-08-30 | 小原好美のココロおきなく 第4回 第2部 | 科学技術館サイエンスホール | 東京 | 小原好美 | 480352
+2026-09-05 | 学園アイドルマスター LIVE TOUR -標- 福岡 DAY1 | 福岡サンパレス | 福岡 | 長月あおい,小鹿なお,飯田ヒカル,川村玲奈,天音ゆかり | 465354
+2026-09-06 | 学園アイドルマスター LIVE TOUR -標- 福岡 DAY2 | 福岡サンパレス | 福岡 | 長月あおい,小鹿なお,飯田ヒカル,川村玲奈,天音ゆかり | 465355
+2026-09-13 | 花岩香奈のはないわーるど！BDイベント 第1部 | 科学技術館サイエンスホール | 東京 | 花岩香奈 | 481985
+2026-09-13 | 花岩香奈のはないわーるど！BDイベント 第2部 | 科学技術館サイエンスホール | 東京 | 花岩香奈 | 481986
+2026-09-20 | あおわんイベント | せいせきアウラホール | 東京 | 長月あおい,飯田ヒカル | 478979
+2026-09-20 | 伊藤舞音・花岩香奈・薄井友里のKFB 夜の部 | 中野セントラルパーク カンファレンス | 東京 | 花岩香奈,伊藤舞音,薄井友里 | 487168
+2026-09-20 | ABEMAアニメ祭2026 TVアニメ「黄泉のツガイ」 | 宮下公園(MIYASHITA PARK) | 東京 | 宮本侑芽 | 486443
+2026-09-26 | 『前橋ウィッチーズ』2周年記念ライブ DAY1 | 昌賢学園まえばしホール | 群馬 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 479640
+2026-09-27 | 『前橋ウィッチーズ』2周年記念ライブ DAY2 昼 | 昌賢学園まえばしホール | 群馬 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 479641
+2026-09-27 | 『前橋ウィッチーズ』2周年記念ライブ DAY2 夜 | 昌賢学園まえばしホール | 群馬 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 479642
+2026-10-03 | ことばとば【1部】 | 心斎橋PARCO SPACE14 | 大阪 | | 480640
+2026-10-03 | ことばとば【2部】 | 心斎橋PARCO SPACE14 | 大阪 | | 480641
+2026-10-04 | 「もえ・つむぎ・あやね」第1部 うどんの部 | 科学技術館サイエンスホール | 東京 | 七瀬つむぎ,松田彩音 | 477666
+2026-10-04 | 「もえ・つむぎ・あやね」第2部 どんぶりの部 | 科学技術館サイエンスホール | 東京 | 七瀬つむぎ,松田彩音 | 477667
+2026-10-10 | 花岩香奈 1st写真集発売記念イベント 第3部 | 書泉ブックタワー | 東京 | 花岩香奈 | 483680
+2026-10-11 | 『ぴかのの定理 イベント Vol.1』昼の部 | R'sアートコート | 東京 | 飯田ヒカル | 488792
+2026-10-11 | 『ぴかのの定理 イベント Vol.1』夜の部 | R'sアートコート | 東京 | 飯田ヒカル | 488793
+2026-10-17 | 『アイカツスターズ！』公開記念ファンミ | 池袋サンシャインシティ 噴水広場 | 東京 | 富田美憂 | 492147
+2026-10-17 | キャラミクス トークイベント vol.2 2部 | 高千穂大学 | 東京 | 飯田ヒカル | 487596
+2026-10-18 | ゆりれいしょん レク5〜がくえんちゃい〜 昼の部 | 浜離宮朝日ホール 小ホール | 東京 | 薄井友里,川村玲奈 | 484392
+2026-10-18 | ゆりれいしょん レク5〜がくえんちゃい〜 夜の部 | 浜離宮朝日ホール 小ホール | 東京 | 薄井友里,川村玲奈 | 484393
+2026-10-25 | 『メイドインアビス 目覚める神秘』舞台挨拶 | 新宿バルト9 | 東京 | 富田美憂 | 493398
+2026-10-31 | 大阪公立大学 白鷺祭 小原好美トークショー | 大阪公立大学 中百舌鳥キャンパス | 大阪 | 小原好美 | 484942
+2026-11-01 | 大阪大学 まちかね祭 飯田ヒカル トークショー | 大阪大学 豊中キャンパス | 大阪 | 飯田ヒカル | 492694
+2026-11-07 | 映画『タコピーの原罪』トークイベント | 赤坂サカス Sacas広場 | 東京 | 小原好美 | 497703
+2026-11-07 | 学園アイドルマスター LIVE TOUR -標- ファイナル DAY1 | Kアリーナ横浜 | 神奈川 | 長月あおい,小鹿なお,飯田ヒカル,七瀬つむぎ,花岩香奈,伊藤舞音,湊みや,川村玲奈,薄井友里,松田彩音,春咲暖,陽高真白,天音ゆかり | 465358
+2026-11-14 | 『七瀬つむぎ1st写真集 つむぎ』2ショット写メ会 | 東京都内某所 | 東京 | 七瀬つむぎ | 484867
+2026-11-14 | 「青春ブタ野郎」大学生編ヒロイン舞台挨拶 川崎 | 川崎チネチッタ | 神奈川 | 小原好美,上田麗奈 | 497885
+2026-11-22 | 湊みや 香港粉絲見面會 第一部 | P'Artiste | 香港 | 湊みや | 496991
+2026-11-22 | 湊みや 香港粉絲見面會 第二部 | P'Artiste | 香港 | 湊みや | 496992
+2026-11-23 | 東山奈央「OVER THE RAINBOW」リリイベ 関西 | 阪急西宮ガーデンズ | 兵庫 | 東山奈央 | 490752
+2026-11-29 | 映画『タコピーの原罪』公開記念舞台挨拶 1回目 | 新宿バルト9 | 東京 | 上田麗奈,小原好美 | 499527
+2026-11-29 | 『湊みやの一枚いいですか？』福岡編 昼の部 | 雷5656会館ときわホール | 東京 | 湊みや,川村玲奈 | 485534
+2026-11-29 | 『湊みやの一枚いいですか？』福岡編 夜の部 | 雷5656会館ときわホール | 東京 | 湊みや,川村玲奈 | 485535
+2026-12-06 | 星空朗読会 ゲスト：川村玲奈 (13時の回) | あすたむらんど徳島 | 徳島 | 川村玲奈 | 499289
+2026-12-06 | 星空朗読会 ゲスト：川村玲奈 (15時40分の回) | あすたむらんど徳島 | 徳島 | 川村玲奈 | 499290
+2026-12-13 | SECOND LINE みんなに会いに行くよ! in 静岡 昼 | MIRAIEリアン 七間町 | 静岡 | 川村玲奈,浅見香月 | 489222
+2026-12-13 | SECOND LINE みんなに会いに行くよ! in 静岡 夜 | MIRAIEリアン 七間町 | 静岡 | 川村玲奈,浅見香月 | 489223
+2026-12-19 | 『声グラクリスマス2026』昼の部 | 科学技術館サイエンスホール | 東京 | 薄井友里,花岩香奈 | 497686
+2026-12-19 | 『声グラクリスマス2026』夜の部 | 科学技術館サイエンスホール | 東京 | 飯田ヒカル | 497688
+2026-12-20 | アリオ八尾でもオフレコでお願いします！昼の部 | アリオ八尾 1F光町スクエア | 大阪 | 伊藤舞音,花岩香奈 | 494768
+2026-12-20 | アリオ八尾でもオフレコでお願いします！夜の部 | アリオ八尾 1F光町スクエア | 大阪 | 伊藤舞音,花岩香奈 | 494769
+2026-12-25 | 前橋ウィッチーズ ミニアルバムリリイベ 池袋 | ヨドバシカメラマルチメディア池袋 | 東京 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 501741
+2026-12-27 | SECOND LINE みんなに会いに行くよ! in 静岡 昼 | MIRAIEリアン 七間町 | 静岡 | 湊みや,天音ゆかり | 487197
+2026-12-27 | SECOND LINE みんなに会いに行くよ! in 静岡 夜 | MIRAIEリアン 七間町 | 静岡 | 湊みや,天音ゆかり | 487198
+2027-01-10 | 飯田ヒカルのヒカROOM サイン会 1部 福岡 | 福岡県内某所 | 福岡 | 飯田ヒカル | 491184
+2027-01-10 | 飯田ヒカルのヒカROOM サイン会 2部 福岡 | 福岡県内某所 | 福岡 | 飯田ヒカル | 491186
+2027-01-10 | 飯田ヒカルのヒカROOM チェキ会 4部 福岡 | 福岡県内某所 | 福岡 | 飯田ヒカル | 491190
+2027-01-15 | 劇場版『前橋ウィッチーズ』ライブ DAY1 | Shibuya LOVEZ | 東京 | 春日さくら,咲川ひなの,本村玲奈,三波春香,百瀬帆南 | 490672
+2027-01-16 | 湊みや Fanmeeting in TOKYO 昼公演 | 北とぴあ つつじホール | 東京 | 湊みや | 498442
+2027-01-16 | 湊みや Fanmeeting in TOKYO 夜公演 | 北とぴあ つつじホール | 東京 | 湊みや | 498444
+2027-01-17 | アンビエントシアター『君と続きを書く』 | HOME/WORK VILLAGE | 東京 | 花岩香奈 | 501177
+2027-01-24 | ゆりれいしょん レク6 昼の部 | 浜離宮朝日ホール 小ホール | 東京 | 薄井友里,川村玲奈,伊藤舞音,松田彩音,天音ゆかり | 496993
+2027-01-24 | ゆりれいしょん レク6 夜の部 | 浜離宮朝日ホール 小ホール | 東京 | 薄井友里,川村玲奈,伊藤舞音,松田彩音,天音ゆかり | 496994
+2027-01-30 | 朗読劇『明治法廷異聞』マチネ | 武蔵野芸能劇場 小劇場 | 東京 | 川村玲奈 | 499362
+2027-01-30 | 原菜乃華フォトブック 発売記念イベント | SHIBUYA TSUTAYA 8F | 東京 | 原菜乃華 | 500032
+2027-01-31 | 朗読劇『明治法廷異聞』マチネ | 武蔵野芸能劇場 小劇場 | 東京 | 川村玲奈 | 499364
+2027-01-31 | 朗読劇『明治法廷異聞』ソワレ | 武蔵野芸能劇場 小劇場 | 東京 | 川村玲奈 | 499365
+2027-02-13 | 薄井友里と川村玲奈がYATTEKURU 第1部 | あるあるCity 7Fホール | 福岡 | 薄井友里,川村玲奈 | 504703
+2027-02-13 | 薄井友里と川村玲奈がYATTEKURU 第2部 | あるあるCity 7Fホール | 福岡 | 薄井友里,川村玲奈 | 504704
+2027-02-21 | こはらのへや in 川越 1st | 川越プリンスホテル | 埼玉 | 小原好美 | 500823
+2027-02-21 | 紫月杏朱彩 FANMEETING 2027 第1部 | アニメイト池袋本店 アニメイトシアター | 東京 | 紫月杏朱彩,花岩香奈 | 501766
+2027-02-21 | 紫月杏朱彩 FANMEETING 2027 第2部 | アニメイト池袋本店 アニメイトシアター | 東京 | 紫月杏朱彩,花岩香奈 | 501767
+2027-02-21 | こはらのへや in 川越 2nd | 川越プリンスホテル | 埼玉 | 小原好美 | 500824
+2027-03-07 | TAI GAME²!! 昼 | 有明セントラルタワー | 東京 | 天音ゆかり,小鹿なお,希水しお,七瀬つむぎ | 503689
+2027-03-07 | TAI GAME²!! 夜 | 有明セントラルタワー | 東京 | 天音ゆかり,小鹿なお,希水しお,七瀬つむぎ | 503690
+2027-03-07 | らいおんちゃん！FANMEETING 第2部 | アニメイト池袋本店 アニメイトシアター | 東京 | 薄井友里,伊藤舞音,飯田ヒカル | 504593
+2027-03-11 | 東山奈央 10th Anniv. Final Live | 日本武道館 | 東京 | 東山奈央 | 462791
+2027-03-14 | 学マス『氷渡香名江 1st Single』リリイベ大阪 1回目 | アニメイト大阪日本橋 5F | 大阪 | 安倍彩野夏,川村玲奈 | 500473
+2027-03-14 | 学マス『氷渡香名江 1st Single』リリイベ大阪 2回目 | アニメイト大阪日本橋 5F | 大阪 | 安倍彩野夏,川村玲奈 | 500474
+2027-03-21 | OKAZU BANQUET 1食目 | 歌舞伎町劇場 | 東京 | 伊藤舞音,浅見香月,川村玲奈 | 502291
+2027-03-21 | OKAZU BANQUET 2食目 | 歌舞伎町劇場 | 東京 | 伊藤舞音,浅見香月,川村玲奈 | 502293
+2027-04-10 | ことばとば 1部 | 神戸ポートオアシス | 兵庫 | 伊藤舞音,七瀬つむぎ | 499200
+2027-04-10 | ことばとば 2部 | 神戸ポートオアシス | 兵庫 | 伊藤舞音,七瀬つむぎ | 499201
+2027-04-11 | みんなに会いに行くよ! in 静岡 昼 | 清水テルサ | 静岡 | 伊藤舞音,川村玲奈 | 495376
+2027-04-11 | みんなに会いに行くよ! in 静岡 夜 | 清水テルサ | 静岡 | 伊藤舞音,川村玲奈 | 495377
+2027-05-16 | JELEE 2nd LIVE | カルッツかわさき | 神奈川 | 伊藤美来,高橋李依,富田美憂,島袋美由利 | 500604
+2027-05-16 | みんなに会いに行くよ! in 静岡 昼 | MIRAIEリアン 七間町 | 静岡 | 飯田ヒカル,小鹿なお | 496841
+2027-05-16 | みんなに会いに行くよ! in 静岡 夜 | MIRAIEリアン 七間町 | 静岡 | 飯田ヒカル,小鹿なお | 496842
+2027-06-12 | 学園アイドルマスター The 3rd Period BeComing; DAY1 | Kアリーナ横浜 | 神奈川 | 長月あおい,小鹿なお,飯田ヒカル,天音ゆかり,七瀬つむぎ,花岩香奈,浅見香月,伊藤舞音,湊みや,川村玲奈,陽高真白,春咲暖,松田彩音,薄井友里 | 499643
+2027-06-13 | 学園アイドルマスター The 3rd Period BeComing; DAY2 | Kアリーナ横浜 | 神奈川 | 長月あおい,小鹿なお,飯田ヒカル,天音ゆかり,七瀬つむぎ,花岩香奈,浅見香月,伊藤舞音,湊みや,川村玲奈,陽高真白,春咲暖,松田彩音,薄井友里 | 499644
+2027-07-11 | みんなに会いに行くよ! in 静岡 昼 | グランシップ | 静岡 | 川村玲奈,松田彩音 | 502516
+2027-07-11 | みんなに会いに行くよ! in 静岡 夜 | グランシップ | 静岡 | 川村玲奈,松田彩音 | 502517
+`;
+
+    function parseFallbackEvents() {
+      return RAW_FALLBACK.trim().split('\n').map(line => {
+        const [date, title, venue, prefecture, castStr, id] = line.split('|').map(s => s.trim());
+        const cast = castStr ? castStr.split(',').map(s => s.trim()).filter(Boolean) : [];
+        return {
+          id: id || '',
+          date,
+          title,
+          venue,
+          prefecture: prefecture || 'その他',
+          cast,
+          url: id ? `https://www.eventernote.com/events/${id}` : ''
+        };
+      });
+    }
+
+    // =========================================================================
+    // 3. 状态管理与数据源双轨加载
+    // =========================================================================
+    const state = {
+      events: [],
+      sourceMode: 'fallback', // 'live' | 'local' | 'fallback'
+      statusFilter: 'attended', // 'attended' | 'all' | 'upcoming'
+      selectedYear: 'ALL',
+      activeTab: 'dashboard',
+      seiyuuRankMode: 'all', // 'all' | 'oshi'
+      seiyuuOshiOnly: false,
+      venueRegionFilter: 'ALL',
+      oshiList: [],
+      seiyuuPhotos: {},
+      venuePhotos: {},
+      trendChart: null,
+    };
+
+    async function initApp() {
+      // 读取本地配置（推し名单与自定义图片）
+      try {
+        const savedOshi = localStorage.getItem(STORAGE_KEYS.OSHI);
+        state.oshiList = savedOshi ? JSON.parse(savedOshi) : [...DEFAULT_OSHI];
+        state.seiyuuPhotos = JSON.parse(localStorage.getItem(STORAGE_KEYS.SEIYUU_PHOTOS) || '{}');
+        state.venuePhotos = JSON.parse(localStorage.getItem(STORAGE_KEYS.VENUE_PHOTOS) || '{}');
+      } catch (e) {
+        state.oshiList = [...DEFAULT_OSHI];
+      }
+
+      // 优先尝试读取同目录 ./data.json
+      let loadedLive = false;
+      try {
+        const resp = await fetch('./data.json?t=' + Date.now());
+        if (resp.ok) {
+          const json = await resp.json();
+          const arr = Array.isArray(json) ? json : (Array.isArray(json.events) ? json.events : null);
+          if (arr && arr.length > 0) {
+            state.events = normalizeEvents(arr);
+            state.sourceMode = 'live';
+            loadedLive = true;
+          }
+        }
+      } catch (e) {
+        // 预览环境或本地无 data.json 时静默降级
+      }
+
+      if (!loadedLive) {
+        try {
+          const localEv = localStorage.getItem(STORAGE_KEYS.EVENTS);
+          if (localEv) {
+            state.events = normalizeEvents(JSON.parse(localEv));
+            state.sourceMode = 'local';
+          } else {
+            state.events = parseFallbackEvents();
+            state.sourceMode = 'fallback';
+          }
+        } catch (e) {
+          state.events = parseFallbackEvents();
+          state.sourceMode = 'fallback';
+        }
+      }
+
+      updateSourceBadge();
+      switchTab('dashboard');
+      renderAll();
+    }
+
+    function normalizeEvents(arr) {
+      return arr.map(ev => ({
+        id: String(ev.id || ''),
+        date: String(ev.date || ''),
+        title: String(ev.title || ''),
+        venue: String(ev.venue || '会場未定'),
+        prefecture: String(ev.prefecture || ev.region || 'その他'),
+        cast: Array.isArray(ev.cast) ? ev.cast : (Array.isArray(ev.seiyuu) ? ev.seiyuu : []),
+        url: ev.url || (ev.id ? `https://www.eventernote.com/events/${ev.id}` : ''),
+      })).filter(ev => ev.date && ev.title);
+    }
+
+    function updateSourceBadge() {
+      const el = document.getElementById('data-source-badge');
+      if (state.sourceMode === 'live') {
+        el.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/25';
+        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live: data.json';
+      } else if (state.sourceMode === 'local') {
+        el.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25';
+        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span> 本地导入数据';
+      } else {
+        el.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/25';
+        el.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> 内置完整数据 (2016–2027)';
+      }
+    }
+
+    // =========================================================================
+    // 4. 工具函数
+    // =========================================================================
+    const GRADIENTS = [
+      'from-indigo-500 via-purple-500 to-pink-500',
+      'from-cyan-500 via-blue-500 to-indigo-500',
+      'from-fuchsia-500 via-pink-500 to-rose-500',
+      'from-emerald-500 via-teal-500 to-cyan-500',
+      'from-amber-500 via-orange-500 to-rose-500',
+      'from-violet-500 via-indigo-500 to-sky-500',
+    ];
+
+    function hashStr(s) {
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return h;
+    }
+    function getGrad(name) { return GRADIENTS[hashStr(name) % GRADIENTS.length]; }
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function isUpcoming(ev) { return ev.date > CUTOFF_DATE; }
+
+    function getStatusEvents() {
+      if (state.statusFilter === 'attended') return state.events.filter(e => !isUpcoming(e));
+      if (state.statusFilter === 'upcoming') return state.events.filter(e => isUpcoming(e));
+      return state.events;
+    }
+
+    function getFilteredEvents() {
+      const base = getStatusEvents();
+      const list = state.selectedYear === 'ALL' ? base : base.filter(e => e.date.startsWith(state.selectedYear));
+      return [...list].sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function renderAvatar(name, sizeClass = 'w-12 h-12 text-base') {
+      const url = state.seiyuuPhotos[name];
+      const grad = getGrad(name);
+      const init = esc(name.slice(0, 1));
+      if (url) {
+        return `
+          <div class="${sizeClass} rounded-2xl overflow-hidden shrink-0 relative bg-gradient-to-br ${grad} flex items-center justify-center text-white font-bold ring-1 ring-white/20">
+            <img src="${esc(url)}" alt="${esc(name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden w-full h-full items-center justify-center">${init}</span>
+          </div>`;
+      }
+      return `
+        <div class="${sizeClass} rounded-2xl shrink-0 relative bg-gradient-to-br ${grad} flex items-center justify-center text-white font-bold ring-1 ring-white/20 overflow-hidden">
+          <span class="relative z-10">${init}</span>
+          <div class="absolute -bottom-2.5 -right-2.5 w-7 h-7 rounded-full bg-white/20"></div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // 5. 筛选器与导航切换
+    // =========================================================================
+    function renderStatusSwitcher() {
+      const attendedCount = state.events.filter(e => !isUpcoming(e)).length;
+      const upcomingCount = state.events.filter(e => isUpcoming(e)).length;
+      const opts = [
+        { id: 'attended', label: `已参战 (≤2026/12/23) · ${attendedCount}` },
+        { id: 'all', label: `全部 (含予定) · ${state.events.length}` },
+        { id: 'upcoming', label: `参加予定 · ${upcomingCount}` },
+      ];
+      document.getElementById('statusSwitcher').innerHTML = opts.map(o => {
+        const active = state.statusFilter === o.id;
+        return `<button onclick="setStatusFilter('${o.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition whitespace-nowrap ${
+          active ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+        }">${o.label}</button>`;
+      }).join('');
+    }
+
+    function setStatusFilter(s) {
+      state.statusFilter = s;
+      const availYears = new Set(getStatusEvents().map(e => e.date.slice(0, 4)));
+      if (state.selectedYear !== 'ALL' && !availYears.has(state.selectedYear)) state.selectedYear = 'ALL';
+      renderAll();
+    }
+
+    function renderYearSwitcher() {
+      const years = Array.from(new Set(getStatusEvents().map(e => e.date.slice(0, 4)))).sort((a, b) => b.localeCompare(a));
+      const items = [{ id: 'ALL', label: 'ALL' }, ...years.map(y => ({ id: y, label: y }))];
+      document.getElementById('yearSwitcher').innerHTML = items.map(it => {
+        const active = state.selectedYear === it.id;
+        return `<button onclick="selectYear('${it.id}')" class="px-2.5 py-1 rounded-xl text-xs font-semibold transition whitespace-nowrap ${
+          active ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-400 hover:text-white'
+        }">${it.label}</button>`;
+      }).join('');
+    }
+
+    function selectYear(y) {
+      state.selectedYear = y;
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['dashboard', 'seiyuu', 'venues', 'timeline'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = `tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition whitespace-nowrap ${
+          active ? 'bg-white/15 text-white border border-white/15' : 'text-slate-400 hover:text-white hover:bg-white/5'
+        }`;
+      });
+      renderCurrentTab();
+    }
+
+    function renderAll() {
+      renderStatusSwitcher();
+      renderYearSwitcher();
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      if (state.activeTab === 'dashboard') renderDashboard();
+      if (state.activeTab === 'seiyuu') renderSeiyuuGrid();
+      if (state.activeTab === 'venues') renderVenuesGrid();
+      if (state.activeTab === 'timeline') renderTimeline();
+    }
+
+    // =========================================================================
+    // 6. 数据总览渲染（含 Chart.js 柱状图、地区进度条、推し排行、事务所分布）
+    // =========================================================================
+    function renderDashboard() {
+      const events = getFilteredEvents();
+      const seiyuuMap = new Map();
+      const venueMap = new Map();
+      const venueRegionMap = new Map();
+      const regionMap = new Map();
+
+      events.forEach(ev => {
+        ev.cast.forEach(s => seiyuuMap.set(s, (seiyuuMap.get(s) || 0) + 1));
+        venueMap.set(ev.venue, (venueMap.get(ev.venue) || 0) + 1);
+        venueRegionMap.set(ev.venue, ev.prefecture);
+        regionMap.set(ev.prefecture, (regionMap.get(ev.prefecture) || 0) + 1);
+      });
+
+      document.getElementById('kpi-events').textContent = events.length;
+      const statusLabel = state.statusFilter === 'attended' ? '已参战' : state.statusFilter === 'upcoming' ? '参加予定' : '含予定总计';
+      document.getElementById('kpi-events-sub').textContent = `${state.selectedYear === 'ALL' ? '2016–2027 汇总' : state.selectedYear + '年'} · ${statusLabel}`;
+      document.getElementById('kpi-seiyuu').textContent = seiyuuMap.size;
+      document.getElementById('kpi-venues').textContent = venueMap.size;
+      document.getElementById('kpi-regions').textContent = regionMap.size;
+
+      renderTrendChart(events);
+      renderRegionBars(regionMap, events.length);
+      renderSeiyuuRank(seiyuuMap);
+      renderVenueRank(venueMap, venueRegionMap);
+      renderAgencyDistribution(seiyuuMap);
+    }
+
+    function renderTrendChart(events) {
+      try {
+        if (typeof Chart === 'undefined') return;
+        const ctx = document.getElementById('trendChart');
+        if (!ctx) return;
+
+        let labels = [];
+        let data = [];
+        if (state.selectedYear === 'ALL') {
+          document.getElementById('activity-chart-title').textContent = '历年参战趋势 (2016–2027)';
+          document.getElementById('activity-chart-sub').textContent = '点击年份柱体可快速筛选该年数据';
+          const yCounts = {};
+          events.forEach(e => { const y = e.date.slice(0, 4); yCounts[y] = (yCounts[y] || 0) + 1; });
+          labels = Object.keys(yCounts).sort();
+          data = labels.map(y => yCounts[y]);
+        } else {
+          document.getElementById('activity-chart-title').textContent = `${state.selectedYear} 年月度参战趋势`;
+          document.getElementById('activity-chart-sub').textContent = '1月 – 12月 活跃分布';
+          labels = Array.from({ length: 12 }, (_, i) => `${i + 1}月`);
+          data = Array.from({ length: 12 }, (_, i) => {
+            const m = String(i + 1).padStart(2, '0');
+            return events.filter(e => e.date.slice(5, 7) === m).length;
+          });
+        }
+
+        if (state.trendChart) state.trendChart.destroy();
+        state.trendChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [{
+              label: '场次',
+              data,
+              backgroundColor: 'rgba(129, 140, 248, 0.78)',
+              hoverBackgroundColor: 'rgba(236, 72, 153, 0.9)',
+              borderRadius: 8,
+              maxBarThickness: 42,
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            onClick: (_, elements) => {
+              if (state.selectedYear === 'ALL' && elements.length > 0) {
+                const yr = labels[elements[0].index];
+                if (yr) selectYear(yr);
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0F172A',
+                titleColor: '#F8FAFC',
+                bodyColor: '#C7D2FE',
+                borderColor: 'rgba(255,255,255,0.12)',
+                borderWidth: 1,
+                padding: 10,
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 11 } } },
+              y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94A3B8', precision: 0, font: { size: 11 } } }
+            }
+          }
+        });
+      } catch (e) {
+        // 图表渲染容错
+      }
+    }
+
+    function renderRegionBars(regionMap, total) {
+      const regions = Array.from(regionMap.entries()).sort((a, b) => b[1] - a[1]);
+      document.getElementById('region-total-tag').textContent = `${regions.length} 地区`;
+      const maxVal = regions[0]?.[1] || 1;
+      document.getElementById('region-bars').innerHTML = regions.map(([r, c]) => {
+        const pct = Math.max(Math.round((c / maxVal) * 100), 6);
+        const share = total ? Math.round((c / total) * 100) : 0;
+        return `
+          <div onclick="jumpToRegion('${esc(r)}')" class="group cursor-pointer p-1.5 -mx-1.5 rounded-xl hover:bg-white/5 transition">
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="font-semibold text-slate-200 group-hover:text-cyan-300">📍 ${esc(r)}</span>
+              <span class="text-slate-400"><strong class="text-cyan-300">${c}</strong> 场 <span class="text-[10px]">(${share}%)</span></span>
+            </div>
+            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div class="bar-fill h-full rounded-full cyan-gradient" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('') || '<p class="text-xs text-slate-500 text-center py-6">暂无地区数据</p>';
+    }
+
+    function setSeiyuuRankMode(mode) {
+      state.seiyuuRankMode = mode;
+      renderDashboard();
+    }
+
+    function renderSeiyuuRank(seiyuuMap) {
+      const allBtn = document.getElementById('rank-mode-all');
+      const oshiBtn = document.getElementById('rank-mode-oshi');
+      allBtn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.seiyuuRankMode === 'all' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'}`;
+      oshiBtn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.seiyuuRankMode === 'oshi' ? 'pink-gradient text-white' : 'text-slate-400 hover:text-white'}`;
+
+      let list = Array.from(seiyuuMap.entries());
+      if (state.seiyuuRankMode === 'oshi') {
+        const oshiSet = new Set(state.oshiList);
+        list = state.oshiList.map(name => [name, seiyuuMap.get(name) || 0]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        if (!oshiSet.size) {
+          document.getElementById('rank-seiyuu').innerHTML = '<p class="text-sm text-slate-400 text-center py-8">尚未选择推し，请点击右上角「编辑推し名单」</p>';
+          return;
+        }
+      } else {
+        list = list.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 15);
+      }
+
+      const maxS = Math.max(list[0]?.[1] || 1, 1);
+      const barClass = state.seiyuuRankMode === 'oshi' ? 'pink-gradient' : 'accent-gradient';
+      document.getElementById('rank-seiyuu').innerHTML = list.map(([name, count], idx) => {
+        const pct = count === 0 ? 0 : Math.max(Math.round((count / maxS) * 100), 6);
+        const meta = SEIYUU_META[name];
+        const rankBadge = idx === 0 ? 'bg-amber-400 text-slate-950' : idx === 1 ? 'bg-slate-300 text-slate-950' : idx === 2 ? 'bg-amber-700 text-white' : 'bg-white/10 text-slate-400';
+        return `
+          <div onclick="openSeiyuuModal('${esc(name)}')" class="group cursor-pointer p-2 -mx-2 rounded-2xl hover:bg-white/5 transition">
+            <div class="flex items-center justify-between text-sm mb-1.5 gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-lg ${rankBadge} text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                <span class="font-semibold text-slate-100 group-hover:text-indigo-300 truncate">${esc(name)}</span>
+                ${meta ? `<span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] text-slate-400 truncate max-w-[140px]">${esc(meta.agency)}</span>` : ''}
+              </div>
+              <span class="text-xs font-bold ${state.seiyuuRankMode === 'oshi' ? 'text-pink-300 bg-pink-500/15' : 'text-indigo-300 bg-indigo-500/15'} px-2 py-0.5 rounded-lg shrink-0">${count} 场</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div class="bar-fill h-full rounded-full ${barClass}" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('') || '<p class="text-sm text-slate-500 py-6 text-center">暂无数据</p>';
+    }
+
+    function renderVenueRank(venueMap, venueRegionMap) {
+      const topV = Array.from(venueMap.entries()).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 15);
+      const maxV = topV[0]?.[1] || 1;
+      document.getElementById('rank-venues').innerHTML = topV.map(([name, count], idx) => {
+        const pct = Math.round((count / maxV) * 100);
+        const reg = venueRegionMap.get(name) || '';
+        const rankBadge = idx === 0 ? 'bg-amber-400 text-slate-950' : idx === 1 ? 'bg-slate-300 text-slate-950' : idx === 2 ? 'bg-amber-700 text-white' : 'bg-white/10 text-slate-400';
+        return `
+          <div onclick="openVenueModal('${esc(name)}')" class="group cursor-pointer p-2 -mx-2 rounded-2xl hover:bg-white/5 transition">
+            <div class="flex items-center justify-between text-sm mb-1.5 gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-6 h-6 rounded-lg ${rankBadge} text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                <span class="font-semibold text-slate-100 group-hover:text-cyan-300 truncate">${esc(name)}</span>
+                <span class="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-white/5 text-[10px] text-slate-400 shrink-0">${esc(reg)}</span>
+              </div>
+              <span class="text-xs font-bold text-cyan-300 bg-cyan-500/15 px-2 py-0.5 rounded-lg shrink-0">${count} 次</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+              <div class="bar-fill h-full rounded-full cyan-gradient" style="width:${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('') || '<p class="text-sm text-slate-500 py-6 text-center">暂无数据</p>';
+    }
+
+    function renderAgencyDistribution(seiyuuMap) {
+      const agMap = new Map();
+      seiyuuMap.forEach((count, name) => {
+        const meta = SEIYUU_META[name];
+        if (!meta) return;
+        const ag = meta.agency;
+        if (!agMap.has(ag)) agMap.set(ag, { agency: ag, visits: 0, members: new Set(), url: AGENCY_URLS[ag] || '' });
+        const item = agMap.get(ag);
+        item.visits += count;
+        item.members.add(name);
+      });
+
+      const list = Array.from(agMap.values()).sort((a, b) => b.visits - a.visits);
+      document.getElementById('agency-grid').innerHTML = list.map(item => `
+        <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-indigo-400/35 transition flex flex-col justify-between gap-2">
+          <div class="flex items-start justify-between gap-2">
+            ${item.url
+              ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="text-xs font-bold text-indigo-300 hover:text-indigo-200 underline decoration-indigo-400/40 underline-offset-2">${esc(item.agency)} ↗</a>`
+              : `<span class="text-xs font-bold text-slate-200">${esc(item.agency)}</span>`
+            }
+            <span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[11px] font-bold shrink-0">${item.visits} 人次</span>
+          </div>
+          <div class="text-[11px] text-slate-400 truncate">${Array.from(item.members).join(' / ')}</div>
+        </div>
+      `).join('') || '<p class="col-span-full text-xs text-slate-500 text-center py-4">暂无事务所统计</p>';
+    }
+
+    function jumpToRegion(r) {
+      state.venueRegionFilter = r;
+      switchTab('venues');
+    }
+
+    // =========================================================================
+    // 7. 声优图鉴
+    // =========================================================================
+    function toggleSeiyuuOshiOnly() {
+      state.seiyuuOshiOnly = !state.seiyuuOshiOnly;
+      const btn = document.getElementById('seiyuu-oshi-only-btn');
+      btn.className = state.seiyuuOshiOnly
+        ? 'px-3 py-2.5 rounded-xl pink-gradient text-xs font-bold text-white transition'
+        : 'px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-slate-300 hover:text-white transition';
+      renderSeiyuuGrid();
+    }
+
+    function toggleOshi(name, e) {
+      if (e) e.stopPropagation();
+      const idx = state.oshiList.indexOf(name);
+      if (idx >= 0) state.oshiList.splice(idx, 1);
+      else state.oshiList.push(name);
+      try { localStorage.setItem(STORAGE_KEYS.OSHI, JSON.stringify(state.oshiList)); } catch (err) {}
+      renderCurrentTab();
+      showToast(idx >= 0 ? `已将 ${name} 移出推し名单` : `已将 ${name} 加入💖推し名单`);
+    }
+
+    function renderSeiyuuGrid() {
+      const events = getFilteredEvents();
+      const q = (document.getElementById('seiyuu-search')?.value || '').trim().toLowerCase();
+      const sort = document.getElementById('seiyuu-sort')?.value || 'count';
+
+      const map = new Map();
+      events.forEach(ev => {
+        ev.cast.forEach(s => {
+          if (!map.has(s)) map.set(s, { name: s, count: 0, latestDate: ev.date });
+          const it = map.get(s);
+          it.count++;
+          if (ev.date > it.latestDate) it.latestDate = ev.date;
+        });
+      });
+
+      let list = Array.from(map.values());
+      if (state.seiyuuOshiOnly) list = list.filter(it => state.oshiList.includes(it.name));
+      if (q) {
+        list = list.filter(it => {
+          const m = SEIYUU_META[it.name] || {};
+          return it.name.toLowerCase().includes(q) || (m.agency || '').toLowerCase().includes(q);
+        });
+      }
+      if (sort === 'count') list.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+      else list.sort((a, b) => a.name.localeCompare(b.name, 'ja'));
+
+      document.getElementById('seiyuu-grid').innerHTML = list.map(it => {
+        const m = SEIYUU_META[it.name];
+        const isOshi = state.oshiList.includes(it.name);
+        return `
+          <div onclick="openSeiyuuModal('${esc(it.name)}')" class="bento-card bento-card-hover rounded-2xl p-4 shadow-bento transition cursor-pointer flex items-start gap-3.5 relative">
+            ${renderAvatar(it.name, 'w-14 h-14 text-lg')}
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-white truncate">${esc(it.name)}</h3>
+                <button onclick="toggleOshi('${esc(it.name)}', event)" title="加入/移出推し" class="text-sm hover:scale-110 transition">${isOshi ? '💖' : '🤍'}</button>
+              </div>
+              <p class="text-xs text-indigo-200/80 truncate mt-0.5">${m ? esc(m.agency) : '事务所待补充'}</p>
+              <div class="flex items-center justify-between mt-2 text-[11px] text-slate-400">
+                <span>最近: ${it.latestDate}</span>
+                <span class="px-2 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold">${it.count} 场</span>
+              </div>
+            </div>
+          </div>`;
+      }).join('') || '<div class="col-span-full text-center py-12 text-slate-500 text-sm">没有找到匹配的声优</div>';
+    }
+
+    // =========================================================================
+    // 8. 场馆图鉴
+    // =========================================================================
+    function renderVenuesGrid() {
+      const events = getFilteredEvents();
+      const q = (document.getElementById('venue-search')?.value || '').trim().toLowerCase();
+
+      const map = new Map();
+      const regions = new Set();
+      events.forEach(ev => {
+        regions.add(ev.prefecture);
+        if (!map.has(ev.venue)) map.set(ev.venue, { name: ev.venue, region: ev.prefecture, count: 0, latestDate: ev.date });
+        const v = map.get(ev.venue);
+        v.count++;
+        if (ev.date > v.latestDate) v.latestDate = ev.date;
+      });
+
+      const rList = ['ALL', ...Array.from(regions)];
+      if (!rList.includes(state.venueRegionFilter)) state.venueRegionFilter = 'ALL';
+      document.getElementById('venue-region-pills').innerHTML = rList.map(r => {
+        const active = state.venueRegionFilter === r;
+        return `<button onclick="setVenueRegion('${esc(r)}')" class="px-3 py-1 rounded-xl text-xs font-semibold transition ${
+          active ? 'bg-cyan-500 text-slate-950 font-bold' : 'bg-white/5 text-slate-400 hover:text-white'
+        }">${r === 'ALL' ? '全部地区' : esc(r)}</button>`;
+      }).join('');
+
+      let list = Array.from(map.values());
+      if (state.venueRegionFilter !== 'ALL') list = list.filter(v => v.region === state.venueRegionFilter);
+      if (q) list = list.filter(v => v.name.toLowerCase().includes(q) || v.region.toLowerCase().includes(q));
+      list.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+      document.getElementById('venues-grid').innerHTML = list.map(v => {
+        const img = state.venuePhotos[v.name];
+        const grad = getGrad(v.name);
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.name + ' ' + v.region)}`;
+        return `
+          <div onclick="openVenueModal('${esc(v.name)}')" class="bento-card bento-card-hover rounded-2xl overflow-hidden shadow-bento transition cursor-pointer flex flex-col">
+            <div class="h-28 relative bg-gradient-to-br ${grad} overflow-hidden flex items-end p-3.5">
+              ${img ? `<img src="${esc(img)}" alt="${esc(v.name)}" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />` : ''}
+              <div class="absolute inset-0 bg-gradient-to-t from-[#070911]/90 via-[#070911]/30 to-transparent"></div>
+              <div class="relative z-10 w-full flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-black/50 backdrop-blur-md text-white text-[11px] font-semibold border border-white/15">📍 ${esc(v.region)}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-cyan-500/90 text-slate-950 text-xs font-extrabold">打卡 ${v.count} 次</span>
+              </div>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <h3 class="font-bold text-white text-sm leading-snug">${esc(v.name)}</h3>
+              <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                <span>最近: ${v.latestDate}</span>
+                <a href="${mapUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="text-cyan-400 hover:text-cyan-300 font-semibold">Google Maps ↗</a>
+              </div>
+            </div>
+          </div>`;
+      }).join('') || '<div class="col-span-full text-center py-12 text-slate-500 text-sm">没有找到匹配的场馆</div>';
+    }
+
+    function setVenueRegion(r) { state.venueRegionFilter = r; renderVenuesGrid(); }
+
+    // =========================================================================
+    // 9. 参战时间轴
+    // =========================================================================
+    function renderTimeline() {
+      let events = getFilteredEvents();
+      const q = (document.getElementById('timeline-search')?.value || '').trim().toLowerCase();
+      if (q) {
+        events = events.filter(ev =>
+          ev.title.toLowerCase().includes(q) ||
+          ev.venue.toLowerCase().includes(q) ||
+          ev.prefecture.toLowerCase().includes(q) ||
+          ev.cast.some(s => s.toLowerCase().includes(q))
+        );
+      }
+
+      document.getElementById('timeline-count').textContent = `共 ${events.length} 场活动`;
+      const groups = new Map();
+      events.forEach(ev => {
+        const ym = ev.date.slice(0, 7);
+        if (!groups.has(ym)) groups.set(ym, []);
+        groups.get(ym).push(ev);
+      });
+
+      document.getElementById('timeline-list').innerHTML = Array.from(groups.entries()).map(([ym, items]) => {
+        const [y, m] = ym.split('-');
+        return `
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="px-3.5 py-1 rounded-xl accent-gradient text-white text-xs font-bold">${y}年 ${Number(m)}月</span>
+              <span class="text-xs text-slate-400 font-medium">${items.length} 场</span>
+              <div class="h-px bg-white/10 flex-1"></div>
+            </div>
+            <div class="space-y-3">
+              ${items.map(ev => {
+                const up = isUpcoming(ev);
+                return `
+                  <div class="bento-card bento-card-hover rounded-2xl p-4 sm:p-5 transition">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-bold text-slate-200 bg-white/10 px-2.5 py-1 rounded-lg">${ev.date}</span>
+                        <span class="text-[11px] font-bold px-2.5 py-1 rounded-lg ${
+                          up ? 'bg-amber-500/15 text-amber-300 border border-amber-400/30' : 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/25'
+                        }">${up ? '✨ 予定' : '✓ 已参战'}</span>
+                      </div>
+                      ${ev.url ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 shrink-0">Eventernote ↗</a>` : ''}
+                    </div>
+                    <h3 class="text-base font-bold text-white mt-2.5 leading-snug">${esc(ev.title)}</h3>
+                    <div class="mt-2 text-xs text-slate-400">
+                      <button onclick="openVenueModal('${esc(ev.venue)}')" class="hover:text-cyan-300 transition text-left">
+                        🏟️ ${esc(ev.venue)} <span class="text-slate-500">(${esc(ev.prefecture)})</span>
+                      </button>
+                    </div>
+                    ${ev.cast.length ? `
+                      <div class="mt-3 flex flex-wrap gap-1.5">
+                        ${ev.cast.map(s => `<button onclick="openSeiyuuModal('${esc(s)}')" class="px-2.5 py-1 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/30 text-indigo-200 text-xs font-semibold border border-indigo-400/20 transition">${esc(s)}</button>`).join('')}
+                      </div>` : ''}
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('') || '<div class="text-center py-12 text-slate-500 text-sm">没有找到匹配的活动记录</div>';
+    }
+
+    // =========================================================================
+    // 10. 弹窗：声优详情 / 场馆详情 / 编辑推し / 导入同步
+    // =========================================================================
+    function openSeiyuuModal(name) {
+      const allEv = getStatusEvents().filter(e => e.cast.includes(name)).sort((a, b) => b.date.localeCompare(a.date));
+      const m = SEIYUU_META[name];
+      const isOshi = state.oshiList.includes(name);
+
+      document.getElementById('detail-modal-content').innerHTML = `
+        <div class="p-6 border-b border-white/10 bg-gradient-to-br from-indigo-950/60 via-[#111626] to-pink-950/30">
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-4">
+              ${renderAvatar(name, 'w-20 h-20 text-2xl')}
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-xl font-extrabold text-white">${esc(name)}</h3>
+                  <button onclick="toggleOshi('${esc(name)}'); openSeiyuuModal('${esc(name)}')" class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isOshi ? 'pink-gradient text-white' : 'bg-white/10 text-slate-300'}">${isOshi ? '💖 已设为推し' : '🤍 设为推し'}</button>
+                </div>
+                <div class="mt-1.5 flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-semibold text-indigo-300">${m ? esc(m.agency) : '所属事务所待补充'}</span>
+                  ${m && m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener" class="text-[11px] text-cyan-400 hover:text-cyan-300 underline">公式页 ↗</a>` : ''}
+                </div>
+                <div class="mt-2">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">共 ${allEv.length} 场</span>
+                </div>
+              </div>
+            </div>
+            <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300 shrink-0">✕</button>
+          </div>
+          <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input id="custom-seiyuu-url" type="url" value="${esc(state.seiyuuPhotos[name] || '')}" placeholder="粘贴自定义头像链接 (https://...)" class="flex-1 px-3 py-1.5 rounded-xl bg-black/30 border border-white/15 text-xs text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50" />
+            <div class="flex items-center gap-2">
+              <button onclick="savePhotoUrl('seiyuu','${esc(name)}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">保存链接</button>
+              <label class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">
+                本地上传
+                <input type="file" accept="image/*" class="hidden" onchange="uploadLocalPhoto('seiyuu','${esc(name)}', this.files[0])" />
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">共同参战记录 (${allEv.length})</h4>
+          ${allEv.map(ev => `
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-indigo-300">${ev.date} <span class="text-slate-400">· ${esc(ev.venue)}</span></div>
+                <div class="text-sm font-bold text-white mt-0.5">${esc(ev.title)}</div>
+              </div>
+              ${ev.url ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 shrink-0">Eventernote ↗</a>` : ''}
+            </div>
+          `).join('')}
+        </div>`;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+
+    function openVenueModal(venueName) {
+      const allEv = getStatusEvents().filter(e => e.venue === venueName).sort((a, b) => b.date.localeCompare(a.date));
+      const region = allEv[0]?.prefecture || '';
+      const img = state.venuePhotos[venueName];
+      const grad = getGrad(venueName);
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueName + ' ' + region)}`;
+
+      document.getElementById('detail-modal-content').innerHTML = `
+        <div class="h-40 relative bg-gradient-to-br ${grad} overflow-hidden flex items-end p-6">
+          ${img ? `<img src="${esc(img)}" alt="${esc(venueName)}" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'" />` : ''}
+          <div class="absolute inset-0 bg-gradient-to-t from-[#070911] via-[#070911]/40 to-transparent"></div>
+          <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center">✕</button>
+          <div class="relative z-10 text-white">
+            <span class="px-2.5 py-0.5 rounded-lg bg-white/15 backdrop-blur-md text-xs font-bold border border-white/20">📍 ${esc(region)} · 打卡 ${allEv.length} 次</span>
+            <h3 class="text-xl font-extrabold mt-1.5 leading-snug">${esc(venueName)}</h3>
+          </div>
+        </div>
+        <div class="p-5 border-b border-white/10 space-y-3 bg-white/[0.02]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-slate-400">查看场馆位置与交通路线</span>
+            <a href="${mapUrl}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-cyan-500 text-slate-950 text-xs font-bold hover:bg-cyan-400 shrink-0">Google Maps ↗</a>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input id="custom-venue-url" type="url" value="${esc(img || '')}" placeholder="粘贴场馆封面图片链接 (https://...)" class="flex-1 px-3 py-1.5 rounded-xl bg-black/30 border border-white/15 text-xs text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50" />
+            <div class="flex items-center gap-2">
+              <button onclick="savePhotoUrl('venue','${esc(venueName)}')" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">保存链接</button>
+              <label class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold cursor-pointer">
+                本地上传
+                <input type="file" accept="image/*" class="hidden" onchange="uploadLocalPhoto('venue','${esc(venueName)}', this.files[0])" />
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="p-6 space-y-2.5">
+          <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">在此场馆参战的活动 (${allEv.length})</h4>
+          ${allEv.map(ev => `
+            <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-cyan-300">${ev.date}</span>
+                ${ev.url ? `<a href="${esc(ev.url)}" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300">Eventernote ↗</a>` : ''}
+              </div>
+              <div class="text-sm font-bold text-white mt-0.5">${esc(ev.title)}</div>
+              ${ev.cast.length ? `<div class="flex flex-wrap gap-1 mt-2">${ev.cast.map(s => `<span class="px-2 py-0.5 rounded-md bg-white/10 text-[11px] text-slate-300">${esc(s)}</span>`).join('')}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>`;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+    }
+
+    function savePhotoUrl(type, name) {
+      const inputId = type === 'seiyuu' ? 'custom-seiyuu-url' : 'custom-venue-url';
+      const url = document.getElementById(inputId).value.trim();
+      const target = type === 'seiyuu' ? state.seiyuuPhotos : state.venuePhotos;
+      if (url) target[name] = url; else delete target[name];
+      try {
+        localStorage.setItem(type === 'seiyuu' ? STORAGE_KEYS.SEIYUU_PHOTOS : STORAGE_KEYS.VENUE_PHOTOS, JSON.stringify(target));
+      } catch (e) {}
+      if (type === 'seiyuu') openSeiyuuModal(name); else openVenueModal(name);
+      renderCurrentTab();
+      showToast(url ? `已更新 ${name} 的图片` : `已恢复默认样式`);
+    }
+
+    function uploadLocalPhoto(type, name, file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const target = type === 'seiyuu' ? state.seiyuuPhotos : state.venuePhotos;
+        target[name] = String(reader.result || '');
+        try {
+          localStorage.setItem(type === 'seiyuu' ? STORAGE_KEYS.SEIYUU_PHOTOS : STORAGE_KEYS.VENUE_PHOTOS, JSON.stringify(target));
+        } catch (e) { showToast('图片过大，建议使用外部图片链接'); }
+        if (type === 'seiyuu') openSeiyuuModal(name); else openVenueModal(name);
+        renderCurrentTab();
+        showToast(`已上传 ${name} 的本地图片`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    // 编辑推し弹窗
+    function openOshiModal() {
+      document.getElementById('oshi-search').value = '';
+      renderOshiModalList();
+      const m = document.getElementById('oshi-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeOshiModal() {
+      const m = document.getElementById('oshi-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      renderCurrentTab();
+    }
+
+    function renderOshiModalList() {
+      const q = (document.getElementById('oshi-search')?.value || '').trim().toLowerCase();
+      const counts = new Map();
+      state.events.forEach(ev => ev.cast.forEach(s => counts.set(s, (counts.get(s) || 0) + 1)));
+      let names = Array.from(counts.keys()).sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0));
+      if (q) names = names.filter(n => n.toLowerCase().includes(q));
+
+      document.getElementById('oshi-selected-count').textContent = `已选 ${state.oshiList.length} 人`;
+      document.getElementById('oshi-modal-list').innerHTML = names.map(n => {
+        const sel = state.oshiList.includes(n);
+        return `
+          <button onclick="toggleOshiInModal('${esc(n)}')" class="px-3 py-2 rounded-xl text-left text-xs font-semibold border transition flex items-center justify-between gap-1 ${
+            sel ? 'bg-pink-500/20 border-pink-400/50 text-pink-200' : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
+          }">
+            <span class="truncate">${esc(n)}</span>
+            <span>${sel ? '💖' : ''}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function toggleOshiInModal(name) {
+      const idx = state.oshiList.indexOf(name);
+      if (idx >= 0) state.oshiList.splice(idx, 1); else state.oshiList.push(name);
+      try { localStorage.setItem(STORAGE_KEYS.OSHI, JSON.stringify(state.oshiList)); } catch (e) {}
+      renderOshiModalList();
+    }
+
+    // 导入 / 同步弹窗
+    function openManageModal() {
+      const m = document.getElementById('manage-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function closeManageModal() {
+      const m = document.getElementById('manage-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+      document.getElementById('reset-area').innerHTML = `<button onclick="showResetConfirm()" class="w-full py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-semibold transition">🔄 恢复内置完整数据</button>`;
+    }
+
+    function handleSyncFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || '');
+        if (file.name.toLowerCase().endsWith('.json')) {
+          try {
+            const json = JSON.parse(text);
+            const arr = Array.isArray(json) ? json : (Array.isArray(json.events) ? json.events : null);
+            if (!arr) throw new Error('Invalid JSON');
+            state.events = normalizeEvents(arr);
+            state.sourceMode = 'local';
+            try { localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(state.events)); } catch (e) {}
+            if (json.seiyuuPhotos) state.seiyuuPhotos = json.seiyuuPhotos;
+            if (json.venuePhotos) state.venuePhotos = json.venuePhotos;
+            updateSourceBadge(); closeManageModal(); renderAll();
+            showToast(`成功导入 ${state.events.length} 场活动！`);
+          } catch (e) { showToast('JSON 文件格式无法识别'); }
+        } else {
+          try {
+            const unfolded = text.replace(/\r\n[ \t]/g, '');
+            const blocks = unfolded.split('BEGIN:VEVENT').slice(1);
+            let added = 0;
+            blocks.forEach(b => {
+              const getF = k => { const m = b.match(new RegExp(`^${k}[^:]*:(.*)$`, 'm')); return m ? m[1].replace(/\\n/g, '\n').replace(/\\,/g, ',').trim() : ''; };
+              const title = getF('SUMMARY');
+              const dt = getF('DTSTART');
+              const loc = getF('LOCATION');
+              const desc = getF('DESCRIPTION');
+              const dm = dt.match(/(\d{4})(\d{2})(\d{2})/);
+              if (!title || !dm) return;
+              const date = `${dm[1]}-${dm[2]}-${dm[3]}`;
+              const idM = desc.match(/eventernote\.com\/events\/(\d+)/);
+              const id = idM ? idM[1] : '';
+              if (state.events.some(e => (id && e.id === id) || (e.date === date && e.title === title))) return;
+              const regM = loc.match(/(北海道|東京都|大阪府|京都府|香港|上海|.{2,3}県)/);
+              const prefecture = regM ? regM[1].replace(/[都府県]$/, '') : 'その他';
+              state.events.push({ id, date, title, venue: loc || '会場未定', prefecture, cast: [], url: id ? `https://www.eventernote.com/events/${id}` : '' });
+              added++;
+            });
+            state.sourceMode = 'local';
+            try { localStorage.setItem(STORAGE_KEYS.EVENTS, JSON.stringify(state.events)); } catch (e) {}
+            updateSourceBadge(); closeManageModal(); renderAll();
+            showToast(added > 0 ? `成功合并 ${added} 场新活动！` : '未发现新活动（已自动去重）');
+          } catch (e) { showToast('.ics 文件解析失败'); }
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportJsonBackup() {
+      const payload = { updatedAt: new Date().toISOString(), user: 'Naoneru', events: state.events, seiyuuPhotos: state.seiyuuPhotos, venuePhotos: state.venuePhotos };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `naoneru-data-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('已导出 JSON 备份');
+    }
+
+    function showResetConfirm() {
+      document.getElementById('reset-area').innerHTML = `
+        <div class="flex items-center gap-1.5">
+          <button onclick="confirmReset()" class="flex-1 py-2 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-500">确认重置</button>
+          <button onclick="closeManageModal()" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-300 bg-white/10">取消</button>
+        </div>`;
+    }
+
+    function confirmReset() {
+      try { localStorage.removeItem(STORAGE_KEYS.EVENTS); } catch (e) {}
+      state.events = parseFallbackEvents();
+      state.sourceMode = 'fallback';
+      updateSourceBadge(); closeManageModal(); renderAll();
+      showToast('已恢复内置 2016–2027 完整数据');
+    }
+
+    // 拖拽支持
+    const dz = document.getElementById('file-dropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-indigo-400', 'bg-indigo-500/20'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('border-indigo-400', 'bg-indigo-500/20'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault(); dz.classList.remove('border-indigo-400', 'bg-indigo-500/20');
+      if (e.dataTransfer.files[0]) handleSyncFile(e.dataTransfer.files[0]);
+    });
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
