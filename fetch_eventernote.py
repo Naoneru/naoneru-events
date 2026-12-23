@@ -309,7 +309,7 @@ def fetch_events():
         need_update = (not cached) or (
             not cached.get("wiki_v4") and (not cached.get("agency") or not cached.get("avatar"))
         )
-        if need_update and queried < 60:
+        if need_update:
             info = fetch_wiki_actor_info(name)
             if cached:
                 if not info["agency"] and cached.get("agency"):
@@ -321,6 +321,18 @@ def fetch_events():
             actors_cache[name] = info
             queried += 1
             time.sleep(0.2)
+
+    # 自动扫描 avatars/ 目录：只要你手动上传了 声优名.jpg/.png/.webp，自动关联到网页
+    if os.path.exists(AVATAR_DIR):
+        for name in actor_counter:
+            safe_name = re.sub(r'[\\/:*?"<>|]', "_", name.replace(" ", ""))
+            for ext in (".jpg", ".jpeg", ".png", ".webp"):
+                local_file = f"{AVATAR_DIR}/{safe_name}{ext}"
+                if os.path.exists(local_file) and os.path.getsize(local_file) > 1000:
+                    if name not in actors_cache:
+                        actors_cache[name] = {"agency": "", "official_url": "", "wiki_url": "", "avatar": ""}
+                    actors_cache[name]["avatar"] = local_file
+                    break
 
     with open(ACTORS_CACHE_FILE, "w", encoding="utf-8") as f:
         json.dump(actors_cache, f, ensure_ascii=False, indent=2)
