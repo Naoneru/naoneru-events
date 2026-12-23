@@ -62,20 +62,24 @@ def guess_prefecture(venue: str) -> str:
     return "その他"
 
 def fetch_event_detail_cast(ev_id: str) -> list:
-    """只从活动详情页正文区抓取声优，彻底隔离页头/页脚/侧边栏"""
+    """精准抓取独立活动页声优，外科手术式剔除页脚推荐栏"""
     url = f"https://www.eventernote.com/events/{ev_id}"
     try:
         r = requests.get(url, headers=HEADERS, timeout=15)
         if r.status_code != 200:
             return []
         soup = BeautifulSoup(r.text, "html5lib")
-        # 彻底移除所有页头、页脚、导航、侧边栏容器
-        for tag in soup.select('header, footer, nav, aside, [class*="header"], [class*="footer"], [id*="header"], [id*="footer"]'):
+        for tag in soup.select("header, footer, nav, aside, .gb_header, .gb_footer, #header, #footer"):
             tag.decompose()
-        # 优先锁定 Eventernote 详情页主内容区（Bootstrap span8 或演员列表块）
-        container = soup.select_one("div.gb_actors_list") or soup.select_one("div.span8") or soup
+        # 精准定位并移除页脚里的「人気ランキング / 水樹奈々のイベント / 田村ゆかり」所在列表，不误伤正文
+        for a in soup.find_all("a"):
+            txt = a.get_text(strip=True)
+            if txt in ("人気の声優/アーティストランキング", "水樹奈々のイベント", "声優/アーティストを探す"):
+                parent_ul = a.find_parent("ul")
+                if parent_ul:
+                    parent_ul.decompose()
         cast = []
-        for a in container.select('a[href*="/actors/"]'):
+        for a in soup.select('a[href*="/actors/"]'):
             href = a.get("href", "")
             if not re.search(r"/actors/[^/]+/\d+", href):
                 continue
