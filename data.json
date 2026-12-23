@@ -1,8 +1,429 @@
 {
-  "updatedAt": "2026-12-23 06:09",
+  "updatedAt": "2026-12-23 06:19",
   "user": "Naoneru",
   "total": 449,
-  "actors": {},
+  "actors": {
+    "富田美憂": {
+      "agency": "アミューズクリエイティブスタジオ",
+      "official_url": "https://columbia.jp/tomitamiyu/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%AF%8C%E7%94%B0%E7%BE%8E%E6%86%82",
+      "avatar": "avatars/富田美憂.jpg",
+      "wiki_v2": true
+    },
+    "本渡楓": {
+      "agency": "アイムエンタープライズ",
+      "official_url": "https://www.imenterprise.jp/profile.php?id=78",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%9C%AC%E6%B8%A1%E6%A5%93",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "川村玲奈": {
+      "agency": "アイムエンタープライズ",
+      "official_url": "https://www.imenterprise.jp/profile.php?id=168",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B7%9D%E6%9D%91%E7%8E%B2%E5%A5%88",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "鈴木みのり": {
+      "agency": "",
+      "official_url": "",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%88%B4%E6%9C%A8%E3%81%BF%E3%81%AE%E3%82%8A",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "飯田ヒカル": {
+      "agency": "ラクーンドッグ",
+      "official_url": "https://www.raccoon-dog.co.jp/talent/r18-iida.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%A3%AF%E7%94%B0%E3%83%92%E3%82%AB%E3%83%AB",
+      "avatar": "avatars/飯田ヒカル.jpg",
+      "wiki_v2": true
+    },
+    "小原好美": {
+      "agency": "大沢事務所",
+      "official_url": "https://osawa-inc.co.jp/women/koharakonomi/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E5%8E%9F%E5%A5%BD%E7%BE%8E",
+      "avatar": "avatars/小原好美.jpg",
+      "wiki_v2": true
+    },
+    "東山奈央": {
+      "agency": "インテンション",
+      "official_url": "https://toyamanao.com/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%9D%B1%E5%B1%B1%E5%A5%88%E5%A4%AE",
+      "avatar": "avatars/東山奈央.jpg",
+      "wiki_v2": true
+    },
+    "石見舞菜香": {
+      "agency": "ラクーンドッグ",
+      "official_url": "https://www.raccoon-dog.co.jp/talent/r10-iwami.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E7%9F%B3%E8%A6%8B%E8%88%9E%E8%8F%9C%E9%A6%99",
+      "avatar": "avatars/石見舞菜香.jpg",
+      "wiki_v2": true
+    },
+    "薄井友里": {
+      "agency": "アイムエンタープライズ",
+      "official_url": "https://www.imenterprise.jp/profile.php?id=102",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E8%96%84%E4%BA%95%E5%8F%8B%E9%87%8C",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "前橋ウィッチーズ": {
+      "agency": "",
+      "official_url": "",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%89%8D%E6%A9%8B%E3%82%A6%E3%82%A3%E3%83%83%E3%83%81%E3%83%BC%E3%82%BA",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "咲川ひなの": {
+      "agency": "ステイラック",
+      "official_url": "https://stay-luck.com/talent/sakikawa-hinano/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%92%B2%E5%B7%9D%E3%81%B2%E3%81%AA%E3%81%AE",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "本村玲奈": {
+      "agency": "アクロスエンタテインメント",
+      "official_url": "https://across-ent.com/voice_actor/detail.html?id=174",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%9C%AC%E6%9D%91%E7%8E%B2%E5%A5%88",
+      "avatar": "avatars/本村玲奈.jpg",
+      "wiki_v2": true
+    },
+    "春日さくら": {
+      "agency": "青二プロダクション",
+      "official_url": "https://www.aoni.co.jp/search/kasuga-sakura.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%98%A5%E6%97%A5%E3%81%95%E3%81%8F%E3%82%89",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "三波春香": {
+      "agency": "81プロデュース",
+      "official_url": "https://www.81produce.co.jp/actor_search/index.php/item?id=415",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B8%89%E6%B3%A2%E6%98%A5%E9%A6%99",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "百瀬帆南": {
+      "agency": "東京俳優生活協同組合",
+      "official_url": "https://haikyo.co.jp/profile/profile.php?ActorID=13077",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E7%99%BE%E7%80%AC%E5%B8%86%E5%8D%97",
+      "avatar": "avatars/百瀬帆南.jpg",
+      "wiki_v2": true
+    },
+    "和氣あず未": {
+      "agency": "東京俳優生活協同組合",
+      "official_url": "https://columbia.jp/wakiazumi/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%92%8C%E6%B0%A3%E3%81%82%E3%81%9A%E6%9C%AA",
+      "avatar": "avatars/和氣あず未.jpg",
+      "wiki_v2": true
+    },
+    "七瀬つむぎ": {
+      "agency": "ホーリーピーク",
+      "official_url": "https://holypeak.com/talent/voice-actor-women/七瀬-つむぎ/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B8%83%E7%80%AC%E3%81%A4%E3%82%80%E3%81%8E",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "花岩香奈": {
+      "agency": "東京俳優生活協同組合",
+      "official_url": "https://haikyo.co.jp/profile/profile.php?ActorID=12991",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8A%B1%E5%B2%A9%E9%A6%99%E5%A5%88",
+      "avatar": "avatars/花岩香奈.jpg",
+      "wiki_v2": true
+    },
+    "伊藤舞音": {
+      "agency": "ケッケコーポレーション",
+      "official_url": "https://www.kekke.co.jp/talent/female/ak/ito.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BC%8A%E8%97%A4%E8%88%9E%E9%9F%B3",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "湊みや": {
+      "agency": "東京俳優生活協同組合",
+      "official_url": "https://haikyo.co.jp/profile/profile.php?ActorID=13064",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%B9%8A%E3%81%BF%E3%82%84",
+      "avatar": "avatars/湊みや.jpg",
+      "wiki_v2": true
+    },
+    "宮本侑芽": {
+      "agency": "劇団ひまわり",
+      "official_url": "",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%AE%AE%E6%9C%AC%E4%BE%91%E8%8A%BD",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "小鹿なお": {
+      "agency": "アイムエンタープライズ",
+      "official_url": "https://www.imenterprise.jp/profile.php?id=149",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E9%B9%BF%E3%81%AA%E3%81%8A",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "桑原由気": {
+      "agency": "マウスプロモーション",
+      "official_url": "https://mausu.net/talent/kuwahara-yuuki.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%A1%91%E5%8E%9F%E7%94%B1%E6%B0%97",
+      "avatar": "avatars/桑原由気.jpg",
+      "wiki_v2": true
+    },
+    "天音ゆかり": {
+      "agency": "リマックス",
+      "official_url": "https://remax-web.jp/talent/amane-y/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%A9%E9%9F%B3%E3%82%86%E3%81%8B%E3%82%8A",
+      "avatar": "avatars/天音ゆかり.jpg",
+      "wiki_v2": true
+    },
+    "松田彩音": {
+      "agency": "フルパワープロダクション",
+      "official_url": "https://fullpower-pro.com/talent/matsuda_ayane",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%9D%BE%E7%94%B0%E5%BD%A9%E9%9F%B3",
+      "avatar": "avatars/松田彩音.jpg",
+      "wiki_v2": true
+    },
+    "市ノ瀬加那": {
+      "agency": "シグマ・セブン",
+      "official_url": "https://sigma7.co.jp/actors/ichinose_kana/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B8%82%E3%83%8E%E7%80%AC%E5%8A%A0%E9%82%A3",
+      "avatar": "avatars/市ノ瀬加那.jpg",
+      "wiki_v2": true
+    },
+    "花守ゆみり": {
+      "agency": "tomorrow jam",
+      "official_url": "https://tomorrowjam.jp/talent/hanamori-yumiri/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8A%B1%E5%AE%88%E3%82%86%E3%81%BF%E3%82%8A",
+      "avatar": "avatars/花守ゆみり.jpg",
+      "wiki_v2": true
+    },
+    "楠木ともり": {
+      "agency": "ソニー・ミュージックアーティスツ",
+      "official_url": "https://www.kusunokitomori.com/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%A5%A0%E6%9C%A8%E3%81%A8%E3%82%82%E3%82%8A",
+      "avatar": "avatars/楠木ともり.jpg",
+      "wiki_v2": true
+    },
+    "伊波杏樹": {
+      "agency": "ソニー・ミュージックアーティスツ",
+      "official_url": "https://anjuinami.com/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BC%8A%E6%B3%A2%E6%9D%8F%E6%A8%B9",
+      "avatar": "avatars/伊波杏樹.jpg",
+      "wiki_v2": true
+    },
+    "斉藤朱夏": {
+      "agency": "YORIDOCORO",
+      "official_url": "https://atashi-shuka.bitfan.id",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%96%89%E8%97%A4%E6%9C%B1%E5%A4%8F",
+      "avatar": "avatars/斉藤朱夏.jpg",
+      "wiki_v2": true
+    },
+    "降幡愛": {
+      "agency": "アクロスエンタテインメント",
+      "official_url": "https://across-ent.com/voice_actor/detail.html?id=178",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%99%8D%E5%B9%A1%E6%84%9B",
+      "avatar": "avatars/降幡愛.jpg",
+      "wiki_v2": true
+    },
+    "高橋李依": {
+      "agency": "81プロデュース",
+      "official_url": "https://taka8rie.com/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%AB%98%E6%A9%8B%E6%9D%8E%E4%BE%9D",
+      "avatar": "avatars/高橋李依.jpg",
+      "wiki_v2": true
+    },
+    "学園アイドルマスター": {
+      "agency": "",
+      "official_url": "",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%AD%A6%E5%9C%92%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "長月あおい": {
+      "agency": "アミュレート",
+      "official_url": "https://amuleto.jp/talents/nagatsukiaoi.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%95%B7%E6%9C%88%E3%81%82%E3%81%8A%E3%81%84",
+      "avatar": "avatars/長月あおい.jpg",
+      "wiki_v2": true
+    },
+    "上田麗奈": {
+      "agency": "81プロデュース",
+      "official_url": "https://www.lantis.jp/reinaueda/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B8%8A%E7%94%B0%E9%BA%97%E5%A5%88",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "前田佳織里": {
+      "agency": "アミューズクリエイティブスタジオ",
+      "official_url": "https://www.amuse.co.jp/artist/A8884/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%89%8D%E7%94%B0%E4%BD%B3%E7%B9%94%E9%87%8C",
+      "avatar": "avatars/前田佳織里.jpg",
+      "wiki_v2": true
+    },
+    "日笠陽子": {
+      "agency": "i.nari",
+      "official_url": "",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%97%A5%E7%AC%A0%E9%99%BD%E5%AD%90",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "鈴木崚汰": {
+      "agency": "DASH ON",
+      "official_url": "https://dash-on.co.jp/talent/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%88%B4%E6%9C%A8%E5%B4%9A%E6%B1%B0",
+      "avatar": "avatars/鈴木崚汰.jpg",
+      "wiki_v2": true
+    },
+    "高田憂希": {
+      "agency": "マウスプロモーション",
+      "official_url": "https://mausu.net/talent/takada-yuuki.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%AB%98%E7%94%B0%E6%86%82%E5%B8%8C",
+      "avatar": "avatars/高田憂希.jpg",
+      "wiki_v2": true
+    },
+    "上坂すみれ": {
+      "agency": "ボイスキット",
+      "official_url": "https://king-cr.jp/artist/uesakasumire/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B8%8A%E5%9D%82%E3%81%99%E3%81%BF%E3%82%8C",
+      "avatar": "avatars/上坂すみれ.jpg",
+      "wiki_v2": true
+    },
+    "伊藤美来": {
+      "agency": "ボイスキット",
+      "official_url": "https://columbia.jp/itomiku/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E4%BC%8A%E8%97%A4%E7%BE%8E%E6%9D%A5",
+      "avatar": "avatars/伊藤美来.jpg",
+      "wiki_v2": true
+    },
+    "Aqours": {
+      "agency": "バンダイナムコミュージックライブ",
+      "official_url": "https://www.lovelive-anime.jp/uranohoshi/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/Aqours",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "逢田梨香子": {
+      "agency": "賢プロダクション",
+      "official_url": "https://www.kenproduction.co.jp/talent/165",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%80%A2%E7%94%B0%E6%A2%A8%E9%A6%99%E5%AD%90",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "小林愛香": {
+      "agency": "ボイスキット",
+      "official_url": "https://voicekit.jp/talent/kobayashiaika/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E6%9E%97%E6%84%9B%E9%A6%99",
+      "avatar": "avatars/小林愛香.jpg",
+      "wiki_v2": true
+    },
+    "高槻かなこ": {
+      "agency": "AxiS Management",
+      "official_url": "https://web.archive.org/web/20230613050917/https://kanako-tktk.com/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%AB%98%E6%A7%BB%E3%81%8B%E3%81%AA%E3%81%93",
+      "avatar": "avatars/高槻かなこ.jpg",
+      "wiki_v2": true
+    },
+    "諏訪ななか": {
+      "agency": "ステイラック",
+      "official_url": "https://columbia.jp/suwananaka/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E8%AB%8F%E8%A8%AA%E3%81%AA%E3%81%AA%E3%81%8B",
+      "avatar": "avatars/諏訪ななか.jpg",
+      "wiki_v2": true
+    },
+    "鈴木愛奈": {
+      "agency": "アトレイズ",
+      "official_url": "https://atrays.jp/actor/talent/suzuki-aina/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%88%B4%E6%9C%A8%E6%84%9B%E5%A5%88",
+      "avatar": "avatars/鈴木愛奈.jpg",
+      "wiki_v2": true
+    },
+    "Lynn": {
+      "agency": "アーツビジョン",
+      "official_url": "https://www.artsvision.co.jp/talent/14244/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/Lynn",
+      "avatar": "avatars/Lynn.jpg",
+      "wiki_v2": true
+    },
+    "浅見香月": {
+      "agency": "ラクーンドッグ",
+      "official_url": "https://www.raccoon-dog.co.jp/talent/r26-asami.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%B5%85%E8%A6%8B%E9%A6%99%E6%9C%88",
+      "avatar": "avatars/浅見香月.jpg",
+      "wiki_v2": true
+    },
+    "天津飯大郎": {
+      "agency": "吉本興業",
+      "official_url": "https://profile.yoshimoto.co.jp/talent/167",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%A4%A9%E6%B4%A5%E9%A3%AF%E5%A4%A7%E9%83%8E",
+      "avatar": "avatars/天津飯大郎.jpg",
+      "wiki_v2": true
+    },
+    "内山夕実": {
+      "agency": "大沢事務所",
+      "official_url": "https://osawa-inc.co.jp/women/uchiyamayumi/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%86%85%E5%B1%B1%E5%A4%95%E5%AE%9F",
+      "avatar": "avatars/内山夕実.jpg",
+      "wiki_v2": true
+    },
+    "Junna": {
+      "agency": "キューブ",
+      "official_url": "https://junnarockyou.com/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/Junna",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "小宮有紗": {
+      "agency": "ボックスコーポレーション",
+      "official_url": "http://www.box-corporation.com/arisa_komiya",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E5%AE%AE%E6%9C%89%E7%B4%97",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "花井美春": {
+      "agency": "アトレイズ",
+      "official_url": "https://atrays.jp/actor/talent/hanai-miharu/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E8%8A%B1%E4%BA%95%E7%BE%8E%E6%98%A5",
+      "avatar": "avatars/花井美春.jpg",
+      "wiki_v2": true
+    },
+    "安野希世乃": {
+      "agency": "エイベックス・ピクチャーズ",
+      "official_url": "https://avex.jp/kiyono-yasuno/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%AE%89%E9%87%8E%E5%B8%8C%E4%B8%96%E4%B9%83",
+      "avatar": "avatars/安野希世乃.jpg",
+      "wiki_v2": true
+    },
+    "鬼頭明里": {
+      "agency": "ラクーンドッグ",
+      "official_url": "https://kitoakari.com/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E9%AC%BC%E9%A0%AD%E6%98%8E%E9%87%8C",
+      "avatar": "avatars/鬼頭明里.jpg",
+      "wiki_v2": true
+    },
+    "古賀葵": {
+      "agency": "81プロデュース",
+      "official_url": "https://www.81produce.co.jp/actor_search/index.php/item?id=199",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%8F%A4%E8%B3%80%E8%91%B5",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "春咲暖": {
+      "agency": "ソニー・ミュージックアーティスツ",
+      "official_url": "https://www.sma.co.jp/s/sma/artist/394",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%98%A5%E5%92%B2%E6%9A%96",
+      "avatar": "avatars/春咲暖.jpg",
+      "wiki_v2": true
+    },
+    "山根綺": {
+      "agency": "青二プロダクション",
+      "official_url": "https://www.aoni.co.jp/search/yamane-aya.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B1%B1%E6%A0%B9%E7%B6%BA",
+      "avatar": "",
+      "wiki_v2": true
+    },
+    "小野賢章": {
+      "agency": "アニモプロデュース",
+      "official_url": "https://animoproduce.co.jp/artists/onokensho/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E9%87%8E%E8%B3%A2%E7%AB%A0",
+      "avatar": "",
+      "wiki_v2": true
+    }
+  },
   "events": [
     {
       "id": "502516",
@@ -11,7 +432,10 @@
       "venue": "静岡県コンベンションアーツセンター「グランシップ」6F 交流ホール",
       "prefecture": "静岡",
       "url": "https://www.eventernote.com/events/502516",
-      "cast": []
+      "cast": [
+        "川村玲奈",
+        "松田彩音"
+      ]
     },
     {
       "id": "502517",
@@ -20,7 +444,10 @@
       "venue": "静岡県コンベンションアーツセンター「グランシップ」6F 交流ホール",
       "prefecture": "静岡",
       "url": "https://www.eventernote.com/events/502517",
-      "cast": []
+      "cast": [
+        "川村玲奈",
+        "松田彩音"
+      ]
     },
     {
       "id": "499644",
@@ -29,7 +456,24 @@
       "venue": "Kアリーナ横浜",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/499644",
-      "cast": []
+      "cast": [
+        "学園アイドルマスター",
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル",
+        "天音ゆかり",
+        "七瀬つむぎ",
+        "花岩香奈",
+        "浅見香月",
+        "伊藤舞音",
+        "湊みや",
+        "川村玲奈",
+        "陽高真白",
+        "春咲暖",
+        "松田彩音",
+        "薄井友里",
+        "安倍彩野夏"
+      ]
     },
     {
       "id": "499643",
@@ -38,7 +482,24 @@
       "venue": "Kアリーナ横浜",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/499643",
-      "cast": []
+      "cast": [
+        "学園アイドルマスター",
+        "長月あおい",
+        "天音ゆかり",
+        "浅見香月",
+        "安倍彩野夏",
+        "飯田ヒカル",
+        "伊藤舞音",
+        "薄井友里",
+        "小鹿なお",
+        "川村玲奈",
+        "七瀬つむぎ",
+        "花岩香奈",
+        "春咲暖",
+        "松田彩音",
+        "湊みや",
+        "陽高真白"
+      ]
     },
     {
       "id": "496842",
@@ -47,7 +508,10 @@
       "venue": "MIRAIEリアン コミュニティホール七間町",
       "prefecture": "静岡",
       "url": "https://www.eventernote.com/events/496842",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "小鹿なお"
+      ]
     },
     {
       "id": "496841",
@@ -56,7 +520,10 @@
       "venue": "MIRAIEリアン コミュニティホール七間町",
       "prefecture": "静岡",
       "url": "https://www.eventernote.com/events/496841",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "小鹿なお"
+      ]
     },
     {
       "id": "500604",
@@ -65,7 +532,9 @@
       "venue": "カルッツかわさき",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/500604",
-      "cast": []
+      "cast": [
+        "JELEE"
+      ]
     },
     {
       "id": "495377",
@@ -74,7 +543,10 @@
       "venue": "静岡市東部勤労者福祉センター(清水テルサ)",
       "prefecture": "静岡",
       "url": "https://www.eventernote.com/events/495377",
-      "cast": []
+      "cast": [
+        "伊藤舞音",
+        "川村玲奈"
+      ]
     },
     {
       "id": "495376",
@@ -83,7 +555,10 @@
       "venue": "静岡市東部勤労者福祉センター(清水テルサ)",
       "prefecture": "静岡",
       "url": "https://www.eventernote.com/events/495376",
-      "cast": []
+      "cast": [
+        "伊藤舞音",
+        "川村玲奈"
+      ]
     },
     {
       "id": "499201",
@@ -92,7 +567,13 @@
       "venue": "神戸ポートオアシス",
       "prefecture": "兵庫",
       "url": "https://www.eventernote.com/events/499201",
-      "cast": []
+      "cast": [
+        "伊藤舞音",
+        "七瀬つむぎ",
+        "オーパスツー",
+        "大ちゃん(オーパスツー)",
+        "しんじょう(オーパスツー)"
+      ]
     },
     {
       "id": "499200",
@@ -101,7 +582,13 @@
       "venue": "神戸ポートオアシス",
       "prefecture": "兵庫",
       "url": "https://www.eventernote.com/events/499200",
-      "cast": []
+      "cast": [
+        "伊藤舞音",
+        "七瀬つむぎ",
+        "オーパスツー",
+        "大ちゃん(オーパスツー)",
+        "しんじょう(オーパスツー)"
+      ]
     },
     {
       "id": "502293",
@@ -110,7 +597,11 @@
       "venue": "歌舞伎町劇場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/502293",
-      "cast": []
+      "cast": [
+        "伊藤舞音",
+        "浅見香月",
+        "川村玲奈"
+      ]
     },
     {
       "id": "502291",
@@ -119,7 +610,11 @@
       "venue": "歌舞伎町劇場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/502291",
-      "cast": []
+      "cast": [
+        "伊藤舞音",
+        "浅見香月",
+        "川村玲奈"
+      ]
     },
     {
       "id": "500473",
@@ -128,7 +623,11 @@
       "venue": "アニメイト大阪日本橋 5Fイベントホール",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/500473",
-      "cast": []
+      "cast": [
+        "学園アイドルマスター",
+        "安倍彩野夏",
+        "川村玲奈"
+      ]
     },
     {
       "id": "500474",
@@ -137,7 +636,11 @@
       "venue": "アニメイト大阪日本橋 5Fイベントホール",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/500474",
-      "cast": []
+      "cast": [
+        "学園アイドルマスター",
+        "安倍彩野夏",
+        "川村玲奈"
+      ]
     },
     {
       "id": "462791",
@@ -146,7 +649,9 @@
       "venue": "日本武道館",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/462791",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "504593",
@@ -155,7 +660,14 @@
       "venue": "アニメイト池袋本店 B2F アニメイトシアター",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/504593",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "早坂弥優",
+        "伊藤舞音",
+        "里美咲華",
+        "飯田ヒカル",
+        "和久野愛佳"
+      ]
     },
     {
       "id": "503690",
@@ -164,7 +676,12 @@
       "venue": "有明セントラルタワー 4Fホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/503690",
-      "cast": []
+      "cast": [
+        "天音ゆかり",
+        "小鹿なお",
+        "希水しお",
+        "七瀬つむぎ"
+      ]
     },
     {
       "id": "503689",
@@ -173,7 +690,12 @@
       "venue": "有明セントラルタワー 4Fホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/503689",
-      "cast": []
+      "cast": [
+        "天音ゆかり",
+        "小鹿なお",
+        "希水しお",
+        "七瀬つむぎ"
+      ]
     },
     {
       "id": "501766",
@@ -182,7 +704,10 @@
       "venue": "アニメイト池袋本店 B2F アニメイトシアター",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/501766",
-      "cast": []
+      "cast": [
+        "紫月杏朱彩",
+        "花岩香奈"
+      ]
     },
     {
       "id": "500824",
@@ -191,7 +716,9 @@
       "venue": "川越プリンスホテル",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/500824",
-      "cast": []
+      "cast": [
+        "小原好美"
+      ]
     },
     {
       "id": "501767",
@@ -200,7 +727,10 @@
       "venue": "アニメイト池袋本店 B2F アニメイトシアター",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/501767",
-      "cast": []
+      "cast": [
+        "紫月杏朱彩",
+        "花岩香奈"
+      ]
     },
     {
       "id": "500823",
@@ -209,7 +739,9 @@
       "venue": "川越プリンスホテル",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/500823",
-      "cast": []
+      "cast": [
+        "小原好美"
+      ]
     },
     {
       "id": "504704",
@@ -218,7 +750,10 @@
       "venue": "あるあるCity 7Fホール",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/504704",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "川村玲奈"
+      ]
     },
     {
       "id": "504703",
@@ -227,7 +762,10 @@
       "venue": "あるあるCity 7Fホール",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/504703",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "川村玲奈"
+      ]
     },
     {
       "id": "499365",
@@ -236,7 +774,15 @@
       "venue": "武蔵野芸能劇場 小劇場",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/499365",
-      "cast": []
+      "cast": [
+        "堀金蒼平",
+        "村井雄治",
+        "山崎直宣",
+        "川村玲奈",
+        "波間まさし",
+        "清水大登",
+        "花まどか"
+      ]
     },
     {
       "id": "499364",
@@ -245,7 +791,15 @@
       "venue": "武蔵野芸能劇場 小劇場",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/499364",
-      "cast": []
+      "cast": [
+        "堀金蒼平",
+        "村井雄治",
+        "山崎直宣",
+        "川村玲奈",
+        "波間まさし",
+        "清水大登",
+        "花まどか"
+      ]
     },
     {
       "id": "499362",
@@ -254,7 +808,15 @@
       "venue": "武蔵野芸能劇場 小劇場",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/499362",
-      "cast": []
+      "cast": [
+        "堀金蒼平",
+        "村井雄治",
+        "山崎直宣",
+        "川村玲奈",
+        "波間まさし",
+        "清水大登",
+        "花まどか"
+      ]
     },
     {
       "id": "500032",
@@ -263,7 +825,9 @@
       "venue": "SHIBUYA TSUTAYA  8Fイベントスペース",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/500032",
-      "cast": []
+      "cast": [
+        "原菜乃華"
+      ]
     },
     {
       "id": "496993",
@@ -272,7 +836,13 @@
       "venue": "浜離宮朝日ホール 小ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/496993",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "川村玲奈",
+        "伊藤舞音",
+        "松田彩音",
+        "天音ゆかり"
+      ]
     },
     {
       "id": "496994",
@@ -281,7 +851,13 @@
       "venue": "浜離宮朝日ホール 小ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/496994",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "川村玲奈",
+        "伊藤舞音",
+        "松田彩音",
+        "天音ゆかり"
+      ]
     },
     {
       "id": "501177",
@@ -290,7 +866,10 @@
       "venue": "HOME/WORK VILLAGE",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/501177",
-      "cast": []
+      "cast": [
+        "花岩香奈",
+        "薄井友里"
+      ]
     },
     {
       "id": "498444",
@@ -299,7 +878,9 @@
       "venue": "北とぴあ3F つつじホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/498444",
-      "cast": []
+      "cast": [
+        "湊みや"
+      ]
     },
     {
       "id": "498442",
@@ -308,7 +889,9 @@
       "venue": "北とぴあ3F つつじホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/498442",
-      "cast": []
+      "cast": [
+        "湊みや"
+      ]
     },
     {
       "id": "490672",
@@ -317,7 +900,14 @@
       "venue": "Shibuya LOVEZ(シブヤ ラブズ)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/490672",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "491184",
@@ -326,7 +916,9 @@
       "venue": "!_福岡県内某所",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/491184",
-      "cast": []
+      "cast": [
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "491186",
@@ -335,7 +927,9 @@
       "venue": "!_福岡県内某所",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/491186",
-      "cast": []
+      "cast": [
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "491190",
@@ -344,7 +938,9 @@
       "venue": "!_福岡県内某所",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/491190",
-      "cast": []
+      "cast": [
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "487197",
@@ -353,7 +949,10 @@
       "venue": "MIRAIEリアン コミュニティホール七間町",
       "prefecture": "静岡",
       "url": "https://www.eventernote.com/events/487197",
-      "cast": []
+      "cast": [
+        "湊みや",
+        "天音ゆかり"
+      ]
     },
     {
       "id": "487198",
@@ -362,7 +961,10 @@
       "venue": "MIRAIEリアン コミュニティホール七間町",
       "prefecture": "静岡",
       "url": "https://www.eventernote.com/events/487198",
-      "cast": []
+      "cast": [
+        "湊みや",
+        "天音ゆかり"
+      ]
     },
     {
       "id": "501741",
@@ -371,7 +973,14 @@
       "venue": "ヨドバシカメラマルチメディア池袋",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/501741",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "494769",
@@ -380,7 +989,11 @@
       "venue": "アリオ八尾 1F光町スクエア",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/494769",
-      "cast": []
+      "cast": [
+        "伊藤舞音",
+        "花岩香奈",
+        "小早川秀樹"
+      ]
     },
     {
       "id": "494768",
@@ -389,7 +1002,11 @@
       "venue": "アリオ八尾 1F光町スクエア",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/494768",
-      "cast": []
+      "cast": [
+        "伊藤舞音",
+        "花岩香奈",
+        "小早川秀樹"
+      ]
     },
     {
       "id": "497688",
@@ -398,7 +1015,11 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/497688",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "鈴原希実",
+        "田中ちえ美"
+      ]
     },
     {
       "id": "497686",
@@ -407,7 +1028,11 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/497686",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "花岩香奈",
+        "渡瀬結月"
+      ]
     },
     {
       "id": "489223",
@@ -416,7 +1041,10 @@
       "venue": "MIRAIEリアン コミュニティホール七間町",
       "prefecture": "静岡",
       "url": "https://www.eventernote.com/events/489223",
-      "cast": []
+      "cast": [
+        "川村玲奈",
+        "浅見香月"
+      ]
     },
     {
       "id": "489222",
@@ -425,7 +1053,10 @@
       "venue": "MIRAIEリアン コミュニティホール七間町",
       "prefecture": "静岡",
       "url": "https://www.eventernote.com/events/489222",
-      "cast": []
+      "cast": [
+        "川村玲奈",
+        "浅見香月"
+      ]
     },
     {
       "id": "499289",
@@ -434,7 +1065,9 @@
       "venue": "あすたむらんど徳島",
       "prefecture": "徳島",
       "url": "https://www.eventernote.com/events/499289",
-      "cast": []
+      "cast": [
+        "川村玲奈"
+      ]
     },
     {
       "id": "499290",
@@ -443,7 +1076,9 @@
       "venue": "あすたむらんど徳島",
       "prefecture": "徳島",
       "url": "https://www.eventernote.com/events/499290",
-      "cast": []
+      "cast": [
+        "川村玲奈"
+      ]
     },
     {
       "id": "499527",
@@ -452,7 +1087,11 @@
       "venue": "新宿バルト9",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/499527",
-      "cast": []
+      "cast": [
+        "上田麗奈",
+        "小原好美",
+        "永瀬アンナ"
+      ]
     },
     {
       "id": "485535",
@@ -461,7 +1100,10 @@
       "venue": "雷5656会館ときわホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/485535",
-      "cast": []
+      "cast": [
+        "湊みや",
+        "川村玲奈"
+      ]
     },
     {
       "id": "485534",
@@ -470,7 +1112,10 @@
       "venue": "雷5656会館ときわホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/485534",
-      "cast": []
+      "cast": [
+        "湊みや",
+        "川村玲奈"
+      ]
     },
     {
       "id": "490752",
@@ -479,7 +1124,9 @@
       "venue": "阪急西宮ガーデンズ 4Fスカイガーデン 木の葉のステージ",
       "prefecture": "兵庫",
       "url": "https://www.eventernote.com/events/490752",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "496992",
@@ -488,7 +1135,9 @@
       "venue": "P'Artiste",
       "prefecture": "香港",
       "url": "https://www.eventernote.com/events/496992",
-      "cast": []
+      "cast": [
+        "湊みや"
+      ]
     },
     {
       "id": "496991",
@@ -497,7 +1146,9 @@
       "venue": "P'Artiste",
       "prefecture": "香港",
       "url": "https://www.eventernote.com/events/496991",
-      "cast": []
+      "cast": [
+        "湊みや"
+      ]
     },
     {
       "id": "497885",
@@ -506,7 +1157,13 @@
       "venue": "川崎チネチッタ(CINECITTA')",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/497885",
-      "cast": []
+      "cast": [
+        "雨宮天",
+        "山根綺",
+        "小原好美",
+        "上田麗奈",
+        "天津飯大郎"
+      ]
     },
     {
       "id": "484867",
@@ -515,7 +1172,9 @@
       "venue": "!_東京都内某所",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/484867",
-      "cast": []
+      "cast": [
+        "七瀬つむぎ"
+      ]
     },
     {
       "id": "465358",
@@ -524,7 +1183,22 @@
       "venue": "Kアリーナ横浜",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/465358",
-      "cast": []
+      "cast": [
+        "学園アイドルマスター",
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル",
+        "七瀬つむぎ",
+        "花岩香奈",
+        "伊藤舞音",
+        "湊みや",
+        "川村玲奈",
+        "薄井友里",
+        "松田彩音",
+        "春咲暖",
+        "陽高真白",
+        "天音ゆかり"
+      ]
     },
     {
       "id": "497703",
@@ -533,7 +1207,10 @@
       "venue": "赤坂サカス Sacas広場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/497703",
-      "cast": []
+      "cast": [
+        "小原好美",
+        "永瀬アンナ"
+      ]
     },
     {
       "id": "492694",
@@ -542,7 +1219,9 @@
       "venue": "大阪大学 豊中キャンパス",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/492694",
-      "cast": []
+      "cast": [
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "484942",
@@ -551,7 +1230,9 @@
       "venue": "大阪公立大学 中百舌鳥キャンパス",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/484942",
-      "cast": []
+      "cast": [
+        "小原好美"
+      ]
     },
     {
       "id": "493398",
@@ -560,7 +1241,13 @@
       "venue": "新宿バルト9",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/493398",
-      "cast": []
+      "cast": [
+        "富田美憂",
+        "伊瀬茉莉也",
+        "井澤詩織",
+        "久野美咲",
+        "原奈津子"
+      ]
     },
     {
       "id": "484393",
@@ -569,7 +1256,12 @@
       "venue": "浜離宮朝日ホール 小ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/484393",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "川村玲奈",
+        "関根瞳",
+        "岡咲美保"
+      ]
     },
     {
       "id": "484392",
@@ -578,7 +1270,12 @@
       "venue": "浜離宮朝日ホール 小ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/484392",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "川村玲奈",
+        "関根瞳",
+        "岡咲美保"
+      ]
     },
     {
       "id": "487596",
@@ -587,7 +1284,14 @@
       "venue": "高千穂大学",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/487596",
-      "cast": []
+      "cast": [
+        "矢吹健太朗",
+        "月音こな",
+        "遠藤璃菜",
+        "ペイトン尚未",
+        "前島亜美",
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "492147",
@@ -596,7 +1300,13 @@
       "venue": "池袋サンシャインシティ アルパB1F 噴水広場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/492147",
-      "cast": []
+      "cast": [
+        "富田美憂",
+        "朝井彩加",
+        "堀越せな",
+        "藤城リエ",
+        "遠藤瑠香"
+      ]
     },
     {
       "id": "488793",
@@ -605,7 +1315,10 @@
       "venue": "R'sアートコート(労音大久保会館)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/488793",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "大渕野々花"
+      ]
     },
     {
       "id": "488792",
@@ -614,7 +1327,10 @@
       "venue": "R'sアートコート(労音大久保会館)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/488792",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "大渕野々花"
+      ]
     },
     {
       "id": "483680",
@@ -623,7 +1339,9 @@
       "venue": "書泉ブックタワー",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/483680",
-      "cast": []
+      "cast": [
+        "花岩香奈"
+      ]
     },
     {
       "id": "477666",
@@ -632,7 +1350,12 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/477666",
-      "cast": []
+      "cast": [
+        "佳原萌枝",
+        "七瀬つむぎ",
+        "松田彩音",
+        "岬なこ"
+      ]
     },
     {
       "id": "477667",
@@ -641,7 +1364,11 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/477667",
-      "cast": []
+      "cast": [
+        "佳原萌枝",
+        "七瀬つむぎ",
+        "松田彩音"
+      ]
     },
     {
       "id": "480640",
@@ -650,7 +1377,10 @@
       "venue": "心斎橋PARCO SPACE14(スペースイチヨン)",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/480640",
-      "cast": []
+      "cast": [
+        "小鹿なお",
+        "川村玲奈"
+      ]
     },
     {
       "id": "480641",
@@ -659,7 +1389,10 @@
       "venue": "心斎橋PARCO SPACE14(スペースイチヨン)",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/480641",
-      "cast": []
+      "cast": [
+        "小鹿なお",
+        "川村玲奈"
+      ]
     },
     {
       "id": "479641",
@@ -668,7 +1401,14 @@
       "venue": "昌賢学園まえばしホール(前橋市民文化会館)",
       "prefecture": "群馬",
       "url": "https://www.eventernote.com/events/479641",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "479642",
@@ -677,7 +1417,14 @@
       "venue": "昌賢学園まえばしホール(前橋市民文化会館)",
       "prefecture": "群馬",
       "url": "https://www.eventernote.com/events/479642",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "479640",
@@ -686,7 +1433,14 @@
       "venue": "昌賢学園まえばしホール(前橋市民文化会館)",
       "prefecture": "群馬",
       "url": "https://www.eventernote.com/events/479640",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "478979",
@@ -695,7 +1449,11 @@
       "venue": "せいせきアウラホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/478979",
-      "cast": []
+      "cast": [
+        "長月あおい",
+        "中村カンナ",
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "486443",
@@ -704,7 +1462,10 @@
       "venue": "宮下公園",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/486443",
-      "cast": []
+      "cast": [
+        "小野賢章",
+        "宮本侑芽"
+      ]
     },
     {
       "id": "487168",
@@ -713,7 +1474,11 @@
       "venue": "中野セントラルパーク カンファレンス",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/487168",
-      "cast": []
+      "cast": [
+        "花岩香奈",
+        "伊藤舞音",
+        "薄井友里"
+      ]
     },
     {
       "id": "481985",
@@ -722,7 +1487,9 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/481985",
-      "cast": []
+      "cast": [
+        "花岩香奈"
+      ]
     },
     {
       "id": "481986",
@@ -731,7 +1498,10 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/481986",
-      "cast": []
+      "cast": [
+        "花岩香奈",
+        "薄井友里"
+      ]
     },
     {
       "id": "465355",
@@ -740,7 +1510,14 @@
       "venue": "福岡サンパレス ホテル&ホール",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/465355",
-      "cast": []
+      "cast": [
+        "学園アイドルマスター",
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル",
+        "川村玲奈",
+        "天音ゆかり"
+      ]
     },
     {
       "id": "465354",
@@ -749,7 +1526,14 @@
       "venue": "福岡サンパレス ホテル&ホール",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/465354",
-      "cast": []
+      "cast": [
+        "学園アイドルマスター",
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル",
+        "川村玲奈",
+        "天音ゆかり"
+      ]
     },
     {
       "id": "480352",
@@ -758,7 +1542,10 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/480352",
-      "cast": []
+      "cast": [
+        "小原好美",
+        "内山夕実"
+      ]
     },
     {
       "id": "477708",
@@ -767,7 +1554,11 @@
       "venue": "関交協ハーモニックホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/477708",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "花井美春",
+        "伊藤舞音"
+      ]
     },
     {
       "id": "486485",
@@ -776,7 +1567,14 @@
       "venue": "タワーレコード新宿店",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/486485",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "476570",
@@ -785,7 +1583,10 @@
       "venue": "北とぴあ3F つつじホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/476570",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "長月あおい"
+      ]
     },
     {
       "id": "476569",
@@ -794,7 +1595,10 @@
       "venue": "北とぴあ3F つつじホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/476569",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "伊藤舞音"
+      ]
     },
     {
       "id": "465353",
@@ -803,7 +1607,13 @@
       "venue": "フェニックス・プラザ",
       "prefecture": "福井",
       "url": "https://www.eventernote.com/events/465353",
-      "cast": []
+      "cast": [
+        "学園アイドルマスター",
+        "七瀬つむぎ",
+        "花岩香奈",
+        "薄井友里",
+        "松田彩音"
+      ]
     },
     {
       "id": "487378",
@@ -812,7 +1622,11 @@
       "venue": "グランドシネマサンシャイン池袋",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/487378",
-      "cast": []
+      "cast": [
+        "富田美憂",
+        "井澤詩織",
+        "森川智之"
+      ]
     },
     {
       "id": "479405",
@@ -821,7 +1635,13 @@
       "venue": "さいたま新都心 けやきひろば",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/479405",
-      "cast": []
+      "cast": [
+        "angela",
+        "atsuko(angela)",
+        "KATSU(angela)",
+        "岡咲美保",
+        "ぽにょ皇子"
+      ]
     },
     {
       "id": "480806",
@@ -830,7 +1650,10 @@
       "venue": "文化放送メディアプラスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/480806",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "天津飯大郎"
+      ]
     },
     {
       "id": "481425",
@@ -839,7 +1662,11 @@
       "venue": "東京証券会館ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/481425",
-      "cast": []
+      "cast": [
+        "川村玲奈",
+        "野中ここな",
+        "湊みや"
+      ]
     },
     {
       "id": "474855",
@@ -848,7 +1675,12 @@
       "venue": "R'sアートコート(労音大久保会館)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/474855",
-      "cast": []
+      "cast": [
+        "河野ひより",
+        "菅叶和",
+        "梅澤めぐ",
+        "湊みや"
+      ]
     },
     {
       "id": "481477",
@@ -857,7 +1689,16 @@
       "venue": "サンシャイン劇場",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/481477",
-      "cast": []
+      "cast": [
+        "新正俊",
+        "宮本侑芽",
+        "小多桜子",
+        "池之上頼嗣",
+        "土倉有貴",
+        "日比野愛柚",
+        "嵐千尋",
+        "丸山大翔"
+      ]
     },
     {
       "id": "484106",
@@ -866,7 +1707,13 @@
       "venue": "池袋サンシャインシティ アルパB1F 噴水広場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/484106",
-      "cast": []
+      "cast": [
+        "中村繪里子",
+        "峯田茉優",
+        "小鹿なお",
+        "千春",
+        "箕浦亮平"
+      ]
     },
     {
       "id": "484594",
@@ -875,7 +1722,11 @@
       "venue": "二十五世観世左近記念観世能楽堂",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/484594",
-      "cast": []
+      "cast": [
+        "花守ゆみり",
+        "黒柳トシマサ",
+        "溝口侃"
+      ]
     },
     {
       "id": "482980",
@@ -884,7 +1735,14 @@
       "venue": "MAG's PARK(MAGNET by SHIBUYA109屋上)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/482980",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "479724",
@@ -893,7 +1751,11 @@
       "venue": "高田馬場BSホール(白夜書房BSホール)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/479724",
-      "cast": []
+      "cast": [
+        "深町寿成",
+        "芝崎典子",
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "482576",
@@ -902,7 +1764,14 @@
       "venue": "日本トーター グリーンドーム前橋(前橋競輪場)",
       "prefecture": "群馬",
       "url": "https://www.eventernote.com/events/482576",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "482575",
@@ -911,7 +1780,14 @@
       "venue": "日本トーター グリーンドーム前橋(前橋競輪場)",
       "prefecture": "群馬",
       "url": "https://www.eventernote.com/events/482575",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "485119",
@@ -920,7 +1796,11 @@
       "venue": "日本トーター グリーンドーム前橋(前橋競輪場)",
       "prefecture": "群馬",
       "url": "https://www.eventernote.com/events/485119",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "咲川ひなの",
+        "本村玲奈"
+      ]
     },
     {
       "id": "482524",
@@ -929,7 +1809,12 @@
       "venue": "TOHOシネマズ日比谷",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/482524",
-      "cast": []
+      "cast": [
+        "内山夕実",
+        "杉田智和",
+        "茅野愛衣",
+        "小原好美"
+      ]
     },
     {
       "id": "475560",
@@ -938,7 +1823,11 @@
       "venue": "全電通労働会館 多目的ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/475560",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "川村玲奈",
+        "小鹿なお"
+      ]
     },
     {
       "id": "475559",
@@ -947,7 +1836,11 @@
       "venue": "全電通労働会館 多目的ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/475559",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "川村玲奈",
+        "小鹿なお"
+      ]
     },
     {
       "id": "475221",
@@ -956,7 +1849,9 @@
       "venue": "TIAT SKY HALL(ティアットスカイホール)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/475221",
-      "cast": []
+      "cast": [
+        "小原好美"
+      ]
     },
     {
       "id": "463100",
@@ -965,7 +1860,11 @@
       "venue": "神田明神ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/463100",
-      "cast": []
+      "cast": [
+        "峯田茉優",
+        "香里有佐",
+        "湊みや"
+      ]
     },
     {
       "id": "471191",
@@ -974,7 +1873,9 @@
       "venue": "MBS毎日放送本社1F ちゃやまちプラザ",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/471191",
-      "cast": []
+      "cast": [
+        "市ノ瀬加那"
+      ]
     },
     {
       "id": "475367",
@@ -983,7 +1884,11 @@
       "venue": "大阪工業大学 梅田キャンパス 常翔ホール",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/475367",
-      "cast": []
+      "cast": [
+        "川島零士",
+        "本渡楓",
+        "小西克幸"
+      ]
     },
     {
       "id": "475362",
@@ -992,7 +1897,14 @@
       "venue": "大阪工業大学 梅田キャンパス 常翔ホール",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/475362",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "471190",
@@ -1001,7 +1913,11 @@
       "venue": "MBS毎日放送本社1F ちゃやまちプラザ",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/471190",
-      "cast": []
+      "cast": [
+        "佳原萌枝",
+        "七瀬つむぎ",
+        "松田彩音"
+      ]
     },
     {
       "id": "476392",
@@ -1010,7 +1926,14 @@
       "venue": "ジョーシン日本橋店 7Fイベントホール",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/476392",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "476393",
@@ -1019,7 +1942,14 @@
       "venue": "ジョーシン日本橋店 7Fイベントホール",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/476393",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "475989",
@@ -1028,7 +1958,12 @@
       "venue": "TRUNK BY SHOTO GALLERY",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/475989",
-      "cast": []
+      "cast": [
+        "小林裕介",
+        "富田美憂",
+        "宮本侑芽",
+        "山元隼一"
+      ]
     },
     {
       "id": "469356",
@@ -1037,7 +1972,11 @@
       "venue": "TOKYO FM HALL",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/469356",
-      "cast": []
+      "cast": [
+        "天音ゆかり",
+        "薄井友里",
+        "七瀬つむぎ"
+      ]
     },
     {
       "id": "469358",
@@ -1046,7 +1985,11 @@
       "venue": "TOKYO FM HALL",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/469358",
-      "cast": []
+      "cast": [
+        "天音ゆかり",
+        "薄井友里",
+        "七瀬つむぎ"
+      ]
     },
     {
       "id": "470355",
@@ -1055,7 +1998,10 @@
       "venue": "文化放送メディアプラスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/470355",
-      "cast": []
+      "cast": [
+        "春咲暖",
+        "花岩香奈"
+      ]
     },
     {
       "id": "452235",
@@ -1064,7 +2010,22 @@
       "venue": "横浜アリーナ",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/452235",
-      "cast": []
+      "cast": [
+        "学園アイドルマスター",
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル",
+        "七瀬つむぎ",
+        "花岩香奈",
+        "伊藤舞音",
+        "湊みや",
+        "川村玲奈",
+        "薄井友里",
+        "松田彩音",
+        "春咲暖",
+        "陽高真白",
+        "天音ゆかり"
+      ]
     },
     {
       "id": "452234",
@@ -1073,7 +2034,22 @@
       "venue": "横浜アリーナ",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/452234",
-      "cast": []
+      "cast": [
+        "学園アイドルマスター",
+        "長月あおい",
+        "小鹿なお",
+        "飯田ヒカル",
+        "七瀬つむぎ",
+        "花岩香奈",
+        "伊藤舞音",
+        "湊みや",
+        "川村玲奈",
+        "薄井友里",
+        "松田彩音",
+        "春咲暖",
+        "陽高真白",
+        "天音ゆかり"
+      ]
     },
     {
       "id": "457544",
@@ -1082,7 +2058,14 @@
       "venue": "Zepp Osaka Bayside",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/457544",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "457545",
@@ -1091,7 +2074,14 @@
       "venue": "Zepp Osaka Bayside",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/457545",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "471368",
@@ -1100,7 +2090,14 @@
       "venue": "ヨドバシホール(ヨドバシカメラマルチメディア梅田B2F)",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/471368",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "465649",
@@ -1109,7 +2106,9 @@
       "venue": "GEKIROCK CLOTHING渋谷店",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/465649",
-      "cast": []
+      "cast": [
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "469595",
@@ -1118,7 +2117,10 @@
       "venue": "光が丘IMAホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/469595",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "緒方佑奈"
+      ]
     },
     {
       "id": "474392",
@@ -1127,7 +2129,11 @@
       "venue": "アニメイト池袋本店 B2F アニメイトシアター",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/474392",
-      "cast": []
+      "cast": [
+        "紫月杏朱彩",
+        "田中那実",
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "470941",
@@ -1136,7 +2142,10 @@
       "venue": "関交協ハーモニックホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/470941",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "村田綾香"
+      ]
     },
     {
       "id": "470940",
@@ -1145,7 +2154,10 @@
       "venue": "関交協ハーモニックホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/470940",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "七瀬つむぎ"
+      ]
     },
     {
       "id": "470714",
@@ -1154,7 +2166,10 @@
       "venue": "関交協ハーモニックホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/470714",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "首藤志奈"
+      ]
     },
     {
       "id": "470702",
@@ -1163,7 +2178,14 @@
       "venue": "オリオンスクエア",
       "prefecture": "栃木",
       "url": "https://www.eventernote.com/events/470702",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "469489",
@@ -1172,7 +2194,12 @@
       "venue": "オリオンスクエア",
       "prefecture": "栃木",
       "url": "https://www.eventernote.com/events/469489",
-      "cast": []
+      "cast": [
+        "緑川光",
+        "古川登志夫",
+        "関俊彦",
+        "阿部敦"
+      ]
     },
     {
       "id": "463324",
@@ -1181,7 +2208,13 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/463324",
-      "cast": []
+      "cast": [
+        "上田瞳",
+        "高橋李依",
+        "花守ゆみり",
+        "安野希世乃",
+        "夏目ここな"
+      ]
     },
     {
       "id": "459286",
@@ -1190,7 +2223,11 @@
       "venue": "全電通労働会館 多目的ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/459286",
-      "cast": []
+      "cast": [
+        "富田美憂",
+        "前田佳織里",
+        "稲垣好"
+      ]
     },
     {
       "id": "457277",
@@ -1199,7 +2236,13 @@
       "venue": "浜離宮朝日ホール 小ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/457277",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "川村玲奈",
+        "飯田ヒカル",
+        "浅見香月",
+        "花岩香奈"
+      ]
     },
     {
       "id": "457278",
@@ -1208,7 +2251,13 @@
       "venue": "浜離宮朝日ホール 小ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/457278",
-      "cast": []
+      "cast": [
+        "薄井友里",
+        "川村玲奈",
+        "飯田ヒカル",
+        "浅見香月",
+        "花岩香奈"
+      ]
     },
     {
       "id": "464275",
@@ -1217,7 +2266,14 @@
       "venue": "タワーレコード新宿店",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/464275",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "462322",
@@ -1226,7 +2282,10 @@
       "venue": "星陵会館",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/462322",
-      "cast": []
+      "cast": [
+        "山根綺",
+        "富田美憂"
+      ]
     },
     {
       "id": "464976",
@@ -1235,7 +2294,10 @@
       "venue": "関交協ハーモニックホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/464976",
-      "cast": []
+      "cast": [
+        "長月あおい",
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "464219",
@@ -1244,7 +2306,21 @@
       "venue": "川崎CLUB CITTA'(クラブチッタ)",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/464219",
-      "cast": []
+      "cast": [
+        "ARCANA PROJECT",
+        "桜野羽咲",
+        "花宮ハナ(トリアエズ・ハナ)",
+        "相田詩音",
+        "天野ひかる",
+        "蔀祐佳",
+        "吉乃櫻",
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "469955",
@@ -1253,7 +2329,9 @@
       "venue": "LOFT9 Shibuya(ロフトナイン渋谷)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/469955",
-      "cast": []
+      "cast": [
+        "桑原由気"
+      ]
     },
     {
       "id": "469956",
@@ -1262,7 +2340,9 @@
       "venue": "LOFT9 Shibuya(ロフトナイン渋谷)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/469956",
-      "cast": []
+      "cast": [
+        "桑原由気"
+      ]
     },
     {
       "id": "466785",
@@ -1271,7 +2351,9 @@
       "venue": "!_東京都内某所",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/466785",
-      "cast": []
+      "cast": [
+        "原菜乃華"
+      ]
     },
     {
       "id": "464268",
@@ -1280,7 +2362,14 @@
       "venue": "汐留シオサイト地下歩道",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/464268",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "465329",
@@ -1289,7 +2378,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/465329",
-      "cast": []
+      "cast": [
+        "石見舞菜香",
+        "長谷川育美"
+      ]
     },
     {
       "id": "465854",
@@ -1298,7 +2390,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/465854",
-      "cast": []
+      "cast": [
+        "天﨑滉平",
+        "古川慎",
+        "上田麗奈",
+        "森遥香"
+      ]
     },
     {
       "id": "465987",
@@ -1307,7 +2404,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/465987",
-      "cast": []
+      "cast": [
+        "和氣あず未",
+        "Machico",
+        "青木瑠璃子",
+        "市岡彩香"
+      ]
     },
     {
       "id": "464251",
@@ -1316,7 +2418,13 @@
       "venue": "お台場・青海特設会場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/464251",
-      "cast": []
+      "cast": [
+        "羽衣6",
+        "飯田ヒカル",
+        "高柳知葉",
+        "汐入あすか",
+        "ジョイまっくすポコ"
+      ]
     },
     {
       "id": "464874",
@@ -1325,7 +2433,14 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/464874",
-      "cast": []
+      "cast": [
+        "鈴代紗弓",
+        "青山吉能",
+        "寿美菜子",
+        "天海由梨奈",
+        "富田美憂",
+        "河瀬茉希"
+      ]
     },
     {
       "id": "469303",
@@ -1334,7 +2449,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/469303",
-      "cast": []
+      "cast": [
+        "豊崎愛生",
+        "日笠陽子",
+        "放課後ティータイム"
+      ]
     },
     {
       "id": "465990",
@@ -1343,7 +2462,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/465990",
-      "cast": []
+      "cast": [
+        "福山潤",
+        "本渡楓"
+      ]
     },
     {
       "id": "454366",
@@ -1361,7 +2483,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/465991",
-      "cast": []
+      "cast": [
+        "宮本侑芽",
+        "天﨑滉平",
+        "青木佑磨"
+      ]
     },
     {
       "id": "463971",
@@ -1370,7 +2496,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/463971",
-      "cast": []
+      "cast": [
+        "富田美憂",
+        "伊瀬茉莉也",
+        "井澤詩織",
+        "久野美咲"
+      ]
     },
     {
       "id": "466539",
@@ -1379,7 +2510,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/466539",
-      "cast": []
+      "cast": [
+        "花守ゆみり",
+        "新祐樹"
+      ]
     },
     {
       "id": "466088",
@@ -1388,7 +2522,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/466088",
-      "cast": []
+      "cast": [
+        "花守ゆみり",
+        "黒柳トシマサ"
+      ]
     },
     {
       "id": "469963",
@@ -1397,7 +2534,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/469963",
-      "cast": []
+      "cast": [
+        "鬼頭明里",
+        "春海百乃",
+        "花守ゆみり",
+        "伊藤遼"
+      ]
     },
     {
       "id": "466929",
@@ -1406,7 +2548,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/466929",
-      "cast": []
+      "cast": [
+        "小原好美",
+        "中島直人"
+      ]
     },
     {
       "id": "465582",
@@ -1415,7 +2560,15 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/465582",
-      "cast": []
+      "cast": [
+        "井上裕介(NON STYLE)",
+        "美山加恋",
+        "藤寺美徳",
+        "平塚紗依",
+        "小川華果",
+        "叶矢りか",
+        "NON STYLE"
+      ]
     },
     {
       "id": "466963",
@@ -1424,7 +2577,14 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/466963",
-      "cast": []
+      "cast": [
+        "前橋ウィッチーズ",
+        "春日さくら",
+        "咲川ひなの",
+        "本村玲奈",
+        "三波春香",
+        "百瀬帆南"
+      ]
     },
     {
       "id": "459981",
@@ -1433,7 +2593,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/459981",
-      "cast": []
+      "cast": [
+        "春瀬なつみ",
+        "大塚剛央",
+        "市ノ瀬加那",
+        "内田雄馬"
+      ]
     },
     {
       "id": "466529",
@@ -1442,7 +2607,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/466529",
-      "cast": []
+      "cast": [
+        "猪股慧士",
+        "東山奈央",
+        "島﨑信長",
+        "石見舞菜香"
+      ]
     },
     {
       "id": "465853",
@@ -1451,7 +2621,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/465853",
-      "cast": []
+      "cast": [
+        "内山夕実",
+        "日笠陽子",
+        "若山詩音",
+        "山口慧"
+      ]
     },
     {
       "id": "466928",
@@ -1460,7 +2635,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/466928",
-      "cast": []
+      "cast": [
+        "蓮井隆弘",
+        "亀田祥倫",
+        "石見舞菜香"
+      ]
     },
     {
       "id": "454365",
@@ -1478,7 +2657,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/466965",
-      "cast": []
+      "cast": [
+        "内山夕実",
+        "小原好美"
+      ]
     },
     {
       "id": "462514",
@@ -1487,7 +2669,13 @@
       "venue": "東京証券会館ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/462514",
-      "cast": []
+      "cast": [
+        "鈴木杏奈",
+        "月城日花",
+        "七瀬つむぎ",
+        "湊みや",
+        "豊田萌絵"
+      ]
     },
     {
       "id": "462513",
@@ -1496,7 +2684,13 @@
       "venue": "東京証券会館ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/462513",
-      "cast": []
+      "cast": [
+        "鈴木杏奈",
+        "月城日花",
+        "七瀬つむぎ",
+        "湊みや",
+        "豊田萌絵"
+      ]
     },
     {
       "id": "462142",
@@ -1505,7 +2699,9 @@
       "venue": "P'Artiste",
       "prefecture": "香港",
       "url": "https://www.eventernote.com/events/462142",
-      "cast": []
+      "cast": [
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "462143",
@@ -1514,7 +2710,9 @@
       "venue": "P'Artiste",
       "prefecture": "香港",
       "url": "https://www.eventernote.com/events/462143",
-      "cast": []
+      "cast": [
+        "飯田ヒカル"
+      ]
     },
     {
       "id": "457321",
@@ -1523,7 +2721,11 @@
       "venue": "横浜赤レンガ倉庫1号館 3Fホール",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/457321",
-      "cast": []
+      "cast": [
+        "飯田ヒカル",
+        "川村玲奈",
+        "湊みや"
+      ]
     },
     {
       "id": "448838",
@@ -1532,7 +2734,10 @@
       "venue": "有楽町よみうりホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/448838",
-      "cast": []
+      "cast": [
+        "上田麗奈",
+        "小原好美"
+      ]
     },
     {
       "id": "452641",
@@ -1541,7 +2746,9 @@
       "venue": "シアター代官山",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/452641",
-      "cast": []
+      "cast": [
+        "宮本侑芽"
+      ]
     },
     {
       "id": "451382",
@@ -1550,7 +2757,9 @@
       "venue": "シアター代官山",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/451382",
-      "cast": []
+      "cast": [
+        "宮本侑芽"
+      ]
     },
     {
       "id": "454516",
@@ -1559,7 +2768,12 @@
       "venue": "丸の内ピカデリー2",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/454516",
-      "cast": []
+      "cast": [
+        "鈴木崚汰",
+        "鬼頭明里",
+        "春海百乃",
+        "花守ゆみり"
+      ]
     },
     {
       "id": "449278",
@@ -1568,7 +2782,9 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/449278",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "451276",
@@ -1577,7 +2793,10 @@
       "venue": "TOHOシネマズららぽーと福岡",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/451276",
-      "cast": []
+      "cast": [
+        "小野賢章",
+        "上田麗奈"
+      ]
     },
     {
       "id": "451272",
@@ -1586,7 +2805,10 @@
       "venue": "ららぽーと福岡",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/451272",
-      "cast": []
+      "cast": [
+        "小野賢章",
+        "上田麗奈"
+      ]
     },
     {
       "id": "451273",
@@ -1595,7 +2817,10 @@
       "venue": "ららぽーと福岡",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/451273",
-      "cast": []
+      "cast": [
+        "小野賢章",
+        "上田麗奈"
+      ]
     },
     {
       "id": "445687",
@@ -1604,7 +2829,10 @@
       "venue": "ナディアパーク3F デザインホール",
       "prefecture": "愛知",
       "url": "https://www.eventernote.com/events/445687",
-      "cast": []
+      "cast": [
+        "上田麗奈",
+        "宮本侑芽"
+      ]
     },
     {
       "id": "445686",
@@ -1613,7 +2841,10 @@
       "venue": "ナディアパーク3F デザインホール",
       "prefecture": "愛知",
       "url": "https://www.eventernote.com/events/445686",
-      "cast": []
+      "cast": [
+        "上田麗奈",
+        "宮本侑芽"
+      ]
     },
     {
       "id": "452040",
@@ -1622,7 +2853,9 @@
       "venue": "アーバンネット名古屋ビル・ブロッサ B1Fサンクンガーデン",
       "prefecture": "愛知",
       "url": "https://www.eventernote.com/events/452040",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "436017",
@@ -1631,7 +2864,10 @@
       "venue": "山口大学工学部",
       "prefecture": "山口",
       "url": "https://www.eventernote.com/events/436017",
-      "cast": []
+      "cast": [
+        "オーイシマサヨシ(大石昌良)",
+        "鈴木このみ"
+      ]
     },
     {
       "id": "447038",
@@ -1640,7 +2876,15 @@
       "venue": "イオンシネマ佐賀大和",
       "prefecture": "佐賀",
       "url": "https://www.eventernote.com/events/447038",
-      "cast": []
+      "cast": [
+        "フランシュシュ",
+        "本渡楓",
+        "田野アサミ",
+        "種田梨沙",
+        "河瀬茉希",
+        "衣川里佳",
+        "田中美海"
+      ]
     },
     {
       "id": "447567",
@@ -1649,7 +2893,14 @@
       "venue": "SAGAアリーナ メインアリーナ",
       "prefecture": "佐賀",
       "url": "https://www.eventernote.com/events/447567",
-      "cast": []
+      "cast": [
+        "フランシュシュ",
+        "本渡楓",
+        "河瀬茉希",
+        "衣川里佳",
+        "SAGA久光スプリングス",
+        "クインシーズ刈谷"
+      ]
     },
     {
       "id": "448975",
@@ -1658,7 +2909,11 @@
       "venue": "佐賀県立博物館 屋外広場",
       "prefecture": "佐賀",
       "url": "https://www.eventernote.com/events/448975",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "衣川里佳",
+        "フランシュシュ"
+      ]
     },
     {
       "id": "440286",
@@ -1667,7 +2922,14 @@
       "venue": "中野テアトルBONBON",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/440286",
-      "cast": []
+      "cast": [
+        "平田裕香",
+        "名塚佳織",
+        "黒木ほの香",
+        "竹尾一真",
+        "家中宏",
+        "宮本侑芽"
+      ]
     },
     {
       "id": "442351",
@@ -1676,7 +2938,9 @@
       "venue": "大手町プレイス ホール＆カンファレンス 2Fホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/442351",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "438944",
@@ -1685,7 +2949,9 @@
       "venue": "大手町プレイス ホール＆カンファレンス 2Fホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/438944",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "443130",
@@ -1694,7 +2960,11 @@
       "venue": "LOFT9 Shibuya(ロフトナイン渋谷)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/443130",
-      "cast": []
+      "cast": [
+        "江﨑葵",
+        "喜屋武ちあき",
+        "桑原由気"
+      ]
     },
     {
       "id": "438131",
@@ -1703,7 +2973,9 @@
       "venue": "エンカウンターギャラリー",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/438131",
-      "cast": []
+      "cast": [
+        "小原好美"
+      ]
     },
     {
       "id": "428814",
@@ -1712,7 +2984,10 @@
       "venue": "あるあるCity 7Fホール",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/428814",
-      "cast": []
+      "cast": [
+        "高田憂希",
+        "桑原由気"
+      ]
     },
     {
       "id": "427043",
@@ -1721,7 +2996,9 @@
       "venue": "秋葉原P.A.R.M.S(パセラリゾーツAKIBAマルチエンターテインメント7F)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/427043",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "427042",
@@ -1730,7 +3007,9 @@
       "venue": "秋葉原P.A.R.M.S(パセラリゾーツAKIBAマルチエンターテインメント7F)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/427042",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "434248",
@@ -1739,7 +3018,9 @@
       "venue": "ステラタウン大宮 1F屋外メローペ広場",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/434248",
-      "cast": []
+      "cast": [
+        "青木陽菜"
+      ]
     },
     {
       "id": "425945",
@@ -1748,7 +3029,10 @@
       "venue": "朱鷺メッセ 新潟コンベンションセンター",
       "prefecture": "新潟",
       "url": "https://www.eventernote.com/events/425945",
-      "cast": []
+      "cast": [
+        "小原好美",
+        "花守ゆみり"
+      ]
     },
     {
       "id": "425166",
@@ -1757,7 +3041,10 @@
       "venue": "朱鷺メッセ 新潟コンベンションセンター",
       "prefecture": "新潟",
       "url": "https://www.eventernote.com/events/425166",
-      "cast": []
+      "cast": [
+        "小原好美",
+        "花守ゆみり"
+      ]
     },
     {
       "id": "424244",
@@ -1766,7 +3053,10 @@
       "venue": "MBS毎日放送本社1F ちゃやまちプラザ",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/424244",
-      "cast": []
+      "cast": [
+        "富田美憂",
+        "前田佳織里"
+      ]
     },
     {
       "id": "430485",
@@ -1775,7 +3065,11 @@
       "venue": "大阪工業大学 梅田キャンパス 常翔ホール",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/430485",
-      "cast": []
+      "cast": [
+        "小原好美",
+        "高森奈津美",
+        "岩井映美里"
+      ]
     },
     {
       "id": "430232",
@@ -1784,7 +3078,12 @@
       "venue": "大阪工業大学 梅田キャンパス 常翔ホール",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/430232",
-      "cast": []
+      "cast": [
+        "若山詩音",
+        "田中真弓",
+        "前田佳織里",
+        "富田美憂"
+      ]
     },
     {
       "id": "432124",
@@ -1793,7 +3092,13 @@
       "venue": "109シネマズ二子玉川",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/432124",
-      "cast": []
+      "cast": [
+        "原菜乃華",
+        "久間田琳加",
+        "なえなの",
+        "山下幸輝",
+        "中村義洋"
+      ]
     },
     {
       "id": "418954",
@@ -1802,7 +3107,10 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/418954",
-      "cast": []
+      "cast": [
+        "桑原由気",
+        "本渡楓"
+      ]
     },
     {
       "id": "418953",
@@ -1811,7 +3119,10 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/418953",
-      "cast": []
+      "cast": [
+        "桑原由気",
+        "本渡楓"
+      ]
     },
     {
       "id": "423409",
@@ -1820,7 +3131,10 @@
       "venue": "大手町サンケイプラザ 4F ホール・ラウンジ",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/423409",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "コーニッシュ"
+      ]
     },
     {
       "id": "423408",
@@ -1829,7 +3143,10 @@
       "venue": "大手町サンケイプラザ 4F ホール・ラウンジ",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/423408",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "コーニッシュ"
+      ]
     },
     {
       "id": "421574",
@@ -1838,7 +3155,9 @@
       "venue": "ボートレースからつ",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/421574",
-      "cast": []
+      "cast": [
+        "本渡楓"
+      ]
     },
     {
       "id": "421575",
@@ -1847,7 +3166,9 @@
       "venue": "ボートレースからつ",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/421575",
-      "cast": []
+      "cast": [
+        "本渡楓"
+      ]
     },
     {
       "id": "392980",
@@ -1865,7 +3186,15 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/413081",
-      "cast": []
+      "cast": [
+        "梅原裕一郎",
+        "安済知佳",
+        "高野麻里佳",
+        "高橋李依",
+        "菱川花菜",
+        "市ノ瀬加那",
+        "小林千晃"
+      ]
     },
     {
       "id": "420038",
@@ -1874,7 +3203,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/420038",
-      "cast": []
+      "cast": [
+        "稲垣好",
+        "富田美憂",
+        "瀬戸麻沙美",
+        "加藤渉",
+        "石毛翔弥"
+      ]
     },
     {
       "id": "421412",
@@ -1883,7 +3218,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/421412",
-      "cast": []
+      "cast": [
+        "内山夕実",
+        "小原好美",
+        "森遥香"
+      ]
     },
     {
       "id": "421596",
@@ -1892,7 +3231,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/421596",
-      "cast": []
+      "cast": [
+        "杉山里穂",
+        "羽澄なな",
+        "石見舞菜香"
+      ]
     },
     {
       "id": "422713",
@@ -1901,7 +3244,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/422713",
-      "cast": []
+      "cast": [
+        "石見舞菜香",
+        "細谷佳正"
+      ]
     },
     {
       "id": "421317",
@@ -1910,7 +3256,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/421317",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "天﨑滉平",
+        "徳井青空",
+        "興津和幸",
+        "佐藤拓也"
+      ]
     },
     {
       "id": "413089",
@@ -1919,7 +3271,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/413089",
-      "cast": []
+      "cast": [
+        "長縄まりあ",
+        "田村睦心",
+        "桑原由気",
+        "小松未可子",
+        "豊崎愛生"
+      ]
     },
     {
       "id": "419711",
@@ -1928,7 +3286,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/419711",
-      "cast": []
+      "cast": [
+        "広瀬裕也",
+        "宮本侑芽",
+        "日野まり",
+        "立花日菜",
+        "細田健太"
+      ]
     },
     {
       "id": "420190",
@@ -1937,7 +3301,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/420190",
-      "cast": []
+      "cast": [
+        "根本京里",
+        "瀬戸麻沙美",
+        "宮本侑芽",
+        "林咲紀",
+        "山田美鈴"
+      ]
     },
     {
       "id": "413080",
@@ -1946,7 +3316,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/413080",
-      "cast": []
+      "cast": [
+        "千葉翔也",
+        "小原好美",
+        "高森奈津美",
+        "稗田寧々",
+        "岩井映美里"
+      ]
     },
     {
       "id": "392979",
@@ -1964,7 +3340,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/421407",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "田中美海",
+        "杉山里穂",
+        "小倉唯",
+        "森遥香"
+      ]
     },
     {
       "id": "419705",
@@ -1973,7 +3355,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/419705",
-      "cast": []
+      "cast": [
+        "菱川花菜",
+        "市ノ瀬加那",
+        "天麻ゆうき",
+        "伊藤彩沙",
+        "華成結"
+      ]
     },
     {
       "id": "413096",
@@ -1982,7 +3370,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/413096",
-      "cast": []
+      "cast": [
+        "佐倉綾音",
+        "富田美憂",
+        "阿座上洋平",
+        "藤堂真衣",
+        "伊藤静"
+      ]
     },
     {
       "id": "421323",
@@ -1991,7 +3385,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/421323",
-      "cast": []
+      "cast": [
+        "花守ゆみり",
+        "七海ひろき",
+        "AKINO from bless4",
+        "福山芳樹",
+        "和氣あず未"
+      ]
     },
     {
       "id": "421340",
@@ -2000,7 +3400,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/421340",
-      "cast": []
+      "cast": [
+        "糸曽賢志",
+        "花守ゆみり",
+        "小市眞琴",
+        "和氣あず未"
+      ]
     },
     {
       "id": "420608",
@@ -2009,7 +3414,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/420608",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "寺崎裕香",
+        "八代拓",
+        "堀江瞬"
+      ]
     },
     {
       "id": "420548",
@@ -2018,7 +3428,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/420548",
-      "cast": []
+      "cast": [
+        "千葉翔也",
+        "小原好美"
+      ]
     },
     {
       "id": "413074",
@@ -2027,7 +3440,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/413074",
-      "cast": []
+      "cast": [
+        "市川蒼",
+        "小西克幸",
+        "松岡禎丞",
+        "花守ゆみり"
+      ]
     },
     {
       "id": "397465",
@@ -2036,7 +3454,9 @@
       "venue": "カルッツかわさき",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/397465",
-      "cast": []
+      "cast": [
+        "高橋李依"
+      ]
     },
     {
       "id": "397187",
@@ -2045,7 +3465,11 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/397187",
-      "cast": []
+      "cast": [
+        "上坂すみれ",
+        "本渡楓",
+        "若山詩音"
+      ]
     },
     {
       "id": "397188",
@@ -2054,7 +3478,11 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/397188",
-      "cast": []
+      "cast": [
+        "上坂すみれ",
+        "本渡楓",
+        "若山詩音"
+      ]
     },
     {
       "id": "400869",
@@ -2063,7 +3491,14 @@
       "venue": "R'sアートコート(労音大久保会館)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/400869",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "花井美春",
+        "長江里加",
+        "松井恵理子",
+        "津田美波",
+        "松岡美里"
+      ]
     },
     {
       "id": "405966",
@@ -2072,7 +3507,11 @@
       "venue": "R'sアートコート(労音大久保会館)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/405966",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "長江里加",
+        "津田美波"
+      ]
     },
     {
       "id": "392055",
@@ -2081,7 +3520,11 @@
       "venue": "ニッショーホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/392055",
-      "cast": []
+      "cast": [
+        "石見舞菜香",
+        "茅野愛衣",
+        "羊宮妃那"
+      ]
     },
     {
       "id": "400332",
@@ -2090,7 +3533,13 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/400332",
-      "cast": []
+      "cast": [
+        "立花日菜",
+        "稲垣好",
+        "桑原由気",
+        "本渡楓",
+        "熊沢世莉奈"
+      ]
     },
     {
       "id": "401021",
@@ -2099,7 +3548,9 @@
       "venue": "智慧湾文化艺术中心",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/401021",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "401020",
@@ -2108,7 +3559,9 @@
       "venue": "智慧湾文化艺术中心",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/401020",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "397475",
@@ -2117,7 +3570,43 @@
       "venue": "TFTホール1000",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/397475",
-      "cast": []
+      "cast": [
+        "天津飯大郎",
+        "内田雄馬",
+        "梅田修一朗",
+        "釘宮理恵",
+        "桑原由気",
+        "島﨑信長",
+        "白石晴香",
+        "鈴木みのり",
+        "鈴木崚汰",
+        "芹澤優",
+        "髙橋ミナミ",
+        "千葉翔也",
+        "津久井彩文",
+        "土岐隼一",
+        "長谷川育美",
+        "稗田寧々",
+        "日笠陽子",
+        "日野聡",
+        "深町寿成",
+        "前野智昭",
+        "山下大輝",
+        "KOTOKO",
+        "JUVENILE",
+        "DIALOGUE＋",
+        "内山悠里菜",
+        "守屋亨香",
+        "緒方佑奈",
+        "鷹村彩花",
+        "宮原颯希",
+        "飯塚麻結",
+        "村上まなつ",
+        "MindaRyn",
+        "やなぎなぎ",
+        "Void_Chords",
+        "高橋諒"
+      ]
     },
     {
       "id": "388022",
@@ -2135,7 +3624,13 @@
       "venue": "北九州メッセ(西日本総合展示場新館)",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/391483",
-      "cast": []
+      "cast": [
+        "金子有希",
+        "高田憂希",
+        "前田佳織里",
+        "メガモッツ",
+        "星希成奏"
+      ]
     },
     {
       "id": "391484",
@@ -2144,7 +3639,10 @@
       "venue": "北九州メッセ(西日本総合展示場新館)",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/391484",
-      "cast": []
+      "cast": [
+        "小倉唯",
+        "愛智望美"
+      ]
     },
     {
       "id": "396277",
@@ -2153,7 +3651,12 @@
       "venue": "北九州メッセ(西日本総合展示場新館)",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/396277",
-      "cast": []
+      "cast": [
+        "前田佳織里",
+        "矢野妃菜喜",
+        "鈴代紗弓",
+        "稗田寧々"
+      ]
     },
     {
       "id": "402116",
@@ -2162,7 +3665,13 @@
       "venue": "北九州メッセ(西日本総合展示場新館)",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/402116",
-      "cast": []
+      "cast": [
+        "坂巻学",
+        "市来光弘",
+        "高田憂希",
+        "白砂沙帆",
+        "愛原ありさ"
+      ]
     },
     {
       "id": "395707",
@@ -2171,7 +3680,11 @@
       "venue": "アクアワールド茨城県大洗水族館",
       "prefecture": "茨城",
       "url": "https://www.eventernote.com/events/395707",
-      "cast": []
+      "cast": [
+        "伊藤美来",
+        "高橋李依",
+        "大島理紗子"
+      ]
     },
     {
       "id": "384090",
@@ -2180,7 +3693,9 @@
       "venue": "豊洲PIT",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/384090",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "391515",
@@ -2189,7 +3704,11 @@
       "venue": "新都市ホール",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/391515",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "Junna",
+        "安野希世乃"
+      ]
     },
     {
       "id": "391490",
@@ -2198,7 +3717,10 @@
       "venue": "明治大学 和泉キャンパス",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/391490",
-      "cast": []
+      "cast": [
+        "石見舞菜香",
+        "市ノ瀬加那"
+      ]
     },
     {
       "id": "395711",
@@ -2207,7 +3729,12 @@
       "venue": "Club Mixa(閉館)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/395711",
-      "cast": []
+      "cast": [
+        "伊藤美来",
+        "高橋李依",
+        "富田美憂",
+        "儀武ゆう子"
+      ]
     },
     {
       "id": "391845",
@@ -2216,7 +3743,10 @@
       "venue": "岡山メルパ",
       "prefecture": "岡山",
       "url": "https://www.eventernote.com/events/391845",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "伊吹悠(声優)"
+      ]
     },
     {
       "id": "392913",
@@ -2225,7 +3755,11 @@
       "venue": "福山駅前シネマモード(閉館)",
       "prefecture": "広島",
       "url": "https://www.eventernote.com/events/392913",
-      "cast": []
+      "cast": [
+        "富田美憂",
+        "和泉風花",
+        "天津飯大郎"
+      ]
     },
     {
       "id": "379150",
@@ -2234,7 +3768,16 @@
       "venue": "カルッツかわさき",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/379150",
-      "cast": []
+      "cast": [
+        "伊藤美来",
+        "高橋李依",
+        "富田美憂",
+        "島袋美由利",
+        "儀武ゆう子",
+        "上坂すみれ",
+        "カノエラナ",
+        "ツルシマアンナ"
+      ]
     },
     {
       "id": "390717",
@@ -2243,7 +3786,9 @@
       "venue": "星陵会館",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/390717",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "390719",
@@ -2252,7 +3797,10 @@
       "venue": "星陵会館",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/390719",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "田辺留依"
+      ]
     },
     {
       "id": "385760",
@@ -2261,7 +3809,11 @@
       "venue": "上野恩賜公園野外ステージ(上野水上音楽堂)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/385760",
-      "cast": []
+      "cast": [
+        "石見舞菜香",
+        "天城サリー",
+        "大空直美"
+      ]
     },
     {
       "id": "386431",
@@ -2270,7 +3822,11 @@
       "venue": "みやこめっせ(京都市勧業館)",
       "prefecture": "京都",
       "url": "https://www.eventernote.com/events/386431",
-      "cast": []
+      "cast": [
+        "鈴木崚汰",
+        "上坂すみれ",
+        "本渡楓"
+      ]
     },
     {
       "id": "386412",
@@ -2279,7 +3835,12 @@
       "venue": "ロームシアター京都 サウスホール",
       "prefecture": "京都",
       "url": "https://www.eventernote.com/events/386412",
-      "cast": []
+      "cast": [
+        "長井龍雪",
+        "前田拳太郎",
+        "白石晴香",
+        "石見舞菜香"
+      ]
     },
     {
       "id": "386433",
@@ -2288,7 +3849,9 @@
       "venue": "みやこめっせ(京都市勧業館)",
       "prefecture": "京都",
       "url": "https://www.eventernote.com/events/386433",
-      "cast": []
+      "cast": [
+        "山根綺"
+      ]
     },
     {
       "id": "369611",
@@ -2297,7 +3860,9 @@
       "venue": "大阪城音楽堂",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/369611",
-      "cast": []
+      "cast": [
+        "楠木ともり"
+      ]
     },
     {
       "id": "380265",
@@ -2306,7 +3871,11 @@
       "venue": "SHIDAXカルチャーホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/380265",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "久住琳",
+        "菱川花菜"
+      ]
     },
     {
       "id": "380264",
@@ -2315,7 +3884,11 @@
       "venue": "SHIDAXカルチャーホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/380264",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "久住琳",
+        "菱川花菜"
+      ]
     },
     {
       "id": "379966",
@@ -2324,7 +3897,10 @@
       "venue": "専修大学 神田キャンパス",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/379966",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "篠原侑"
+      ]
     },
     {
       "id": "373519",
@@ -2333,7 +3909,9 @@
       "venue": "神田明神ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/373519",
-      "cast": []
+      "cast": [
+        "小原好美"
+      ]
     },
     {
       "id": "373520",
@@ -2342,7 +3920,9 @@
       "venue": "神田明神ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/373520",
-      "cast": []
+      "cast": [
+        "小原好美"
+      ]
     },
     {
       "id": "380177",
@@ -2351,7 +3931,13 @@
       "venue": "新宿ピカデリー",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/380177",
-      "cast": []
+      "cast": [
+        "福山潤",
+        "立花日菜",
+        "伊藤静",
+        "石見舞菜香",
+        "利根健太朗"
+      ]
     },
     {
       "id": "379325",
@@ -2360,7 +3946,12 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/379325",
-      "cast": []
+      "cast": [
+        "日笠陽子",
+        "日高里菜",
+        "加隈亜衣",
+        "和氣あず未"
+      ]
     },
     {
       "id": "379327",
@@ -2369,7 +3960,12 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/379327",
-      "cast": []
+      "cast": [
+        "日笠陽子",
+        "日高里菜",
+        "加隈亜衣",
+        "和氣あず未"
+      ]
     },
     {
       "id": "377665",
@@ -2378,7 +3974,11 @@
       "venue": "大阪工業大学 梅田キャンパス 常翔ホール",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/377665",
-      "cast": []
+      "cast": [
+        "川島零士",
+        "本渡楓",
+        "小西克幸"
+      ]
     },
     {
       "id": "377716",
@@ -2387,7 +3987,10 @@
       "venue": "MBS毎日放送本社1F ちゃやまちプラザ",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/377716",
-      "cast": []
+      "cast": [
+        "市ノ瀬加那",
+        "Lynn"
+      ]
     },
     {
       "id": "374361",
@@ -2396,7 +3999,9 @@
       "venue": "アニメイト大阪日本橋 5Fイベントホール",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/374361",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "372438",
@@ -2405,7 +4010,15 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/372438",
-      "cast": []
+      "cast": [
+        "加藤渉",
+        "本渡楓",
+        "富田美憂",
+        "長縄まりあ",
+        "瀬戸麻沙美",
+        "朝井彩加",
+        "上坂すみれ"
+      ]
     },
     {
       "id": "375655",
@@ -2414,7 +4027,14 @@
       "venue": "赤坂RED/THEATER",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/375655",
-      "cast": []
+      "cast": [
+        "山根綺",
+        "礒部花凜",
+        "本渡楓",
+        "ぁみ(ありがとう)",
+        "天津飯大郎",
+        "望月ヒカリ"
+      ]
     },
     {
       "id": "375656",
@@ -2423,7 +4043,11 @@
       "venue": "赤坂RED/THEATER",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/375656",
-      "cast": []
+      "cast": [
+        "山根綺",
+        "本渡楓",
+        "天津飯大郎"
+      ]
     },
     {
       "id": "372906",
@@ -2432,7 +4056,10 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/372906",
-      "cast": []
+      "cast": [
+        "小原好美",
+        "古賀葵"
+      ]
     },
     {
       "id": "374344",
@@ -2441,7 +4068,9 @@
       "venue": "AKIHABARAゲーマーズ本店",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/374344",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "374345",
@@ -2450,7 +4079,9 @@
       "venue": "AKIHABARAゲーマーズ本店",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/374345",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "363186",
@@ -2459,7 +4090,10 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/363186",
-      "cast": []
+      "cast": [
+        "桑原由気",
+        "本渡楓"
+      ]
     },
     {
       "id": "363227",
@@ -2468,7 +4102,14 @@
       "venue": "有楽町朝日ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/363227",
-      "cast": []
+      "cast": [
+        "楠木ともり",
+        "鈴代紗弓",
+        "石見舞菜香",
+        "ファイルーズあい",
+        "島袋美由利",
+        "日笠陽子"
+      ]
     },
     {
       "id": "373370",
@@ -2477,7 +4118,11 @@
       "venue": "アニメイト池袋本店 B2F アニメイトシアター",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/373370",
-      "cast": []
+      "cast": [
+        "鈴木絵理",
+        "のぐちゆり",
+        "和氣あず未"
+      ]
     },
     {
       "id": "365265",
@@ -2486,7 +4131,11 @@
       "venue": "三鷹市芸術文化センター 星のホール(小ホール)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/365265",
-      "cast": []
+      "cast": [
+        "稲垣好",
+        "市ノ瀬加那",
+        "立花日菜"
+      ]
     },
     {
       "id": "370821",
@@ -2495,7 +4144,10 @@
       "venue": "ところざわサクラタウン ジャパンパビリオン ホールB",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/370821",
-      "cast": []
+      "cast": [
+        "Lynn",
+        "宮本侑芽"
+      ]
     },
     {
       "id": "370822",
@@ -2504,7 +4156,10 @@
       "venue": "ところざわサクラタウン ジャパンパビリオン ホールB",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/370822",
-      "cast": []
+      "cast": [
+        "Lynn",
+        "楠木ともり"
+      ]
     },
     {
       "id": "373454",
@@ -2513,7 +4168,16 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/373454",
-      "cast": []
+      "cast": [
+        "中川梨花",
+        "中島由貴",
+        "武田羅梨沙多胡",
+        "石見舞菜香",
+        "佳原萌枝",
+        "伊藤美来",
+        "PoMPoMs",
+        "ぐんまちゃん"
+      ]
     },
     {
       "id": "367087",
@@ -2522,7 +4186,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/367087",
-      "cast": []
+      "cast": [
+        "伊藤美来",
+        "高橋李依",
+        "富田美憂",
+        "島袋美由利",
+        "儀武ゆう子"
+      ]
     },
     {
       "id": "367090",
@@ -2531,7 +4201,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/367090",
-      "cast": []
+      "cast": [
+        "鈴木崚汰",
+        "上坂すみれ",
+        "本渡楓",
+        "若山詩音"
+      ]
     },
     {
       "id": "367089",
@@ -2540,7 +4215,14 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/367089",
-      "cast": []
+      "cast": [
+        "M・A・O(市道真央)",
+        "長江里加",
+        "和氣あず未",
+        "鬼頭明里",
+        "三上枝織",
+        "佐々木舞音"
+      ]
     },
     {
       "id": "373756",
@@ -2549,7 +4231,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/373756",
-      "cast": []
+      "cast": [
+        "前田佳織里",
+        "土岐隼一",
+        "富田美憂"
+      ]
     },
     {
       "id": "370477",
@@ -2558,7 +4244,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/370477",
-      "cast": []
+      "cast": [
+        "鈴木崚汰",
+        "上坂すみれ",
+        "本渡楓",
+        "若山詩音"
+      ]
     },
     {
       "id": "371795",
@@ -2567,7 +4258,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/371795",
-      "cast": []
+      "cast": [
+        "森遥香",
+        "佐藤元(声優)",
+        "鬼頭明里",
+        "富田美憂"
+      ]
     },
     {
       "id": "371325",
@@ -2576,7 +4272,14 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/371325",
-      "cast": []
+      "cast": [
+        "山下大輝",
+        "本渡楓",
+        "小野賢章",
+        "大塚剛央",
+        "天城サリー",
+        "三崎智子"
+      ]
     },
     {
       "id": "370908",
@@ -2585,7 +4288,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/370908",
-      "cast": []
+      "cast": [
+        "宮本侑芽",
+        "岩崎諒太",
+        "福島潤"
+      ]
     },
     {
       "id": "371251",
@@ -2594,7 +4301,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/371251",
-      "cast": []
+      "cast": [
+        "川島零士",
+        "本渡楓"
+      ]
     },
     {
       "id": "370607",
@@ -2603,7 +4313,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/370607",
-      "cast": []
+      "cast": [
+        "高田憂希",
+        "相澤昌弘(相澤伽月)"
+      ]
     },
     {
       "id": "370545",
@@ -2612,7 +4325,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/370545",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "富田美憂",
+        "上坂すみれ"
+      ]
     },
     {
       "id": "367118",
@@ -2630,7 +4347,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/367009",
-      "cast": []
+      "cast": [
+        "川島零士",
+        "本渡楓",
+        "興津和幸",
+        "悠木碧",
+        "内山夕実"
+      ]
     },
     {
       "id": "373449",
@@ -2639,7 +4362,15 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/373449",
-      "cast": []
+      "cast": [
+        "中川梨花",
+        "中島由貴",
+        "武田羅梨沙多胡",
+        "石見舞菜香",
+        "佳原萌枝",
+        "伊藤美来",
+        "PoMPoMs"
+      ]
     },
     {
       "id": "371825",
@@ -2648,7 +4379,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/371825",
-      "cast": []
+      "cast": [
+        "内山夕実",
+        "会沢紗弥",
+        "高田憂希",
+        "田口尚平"
+      ]
     },
     {
       "id": "371649",
@@ -2657,7 +4393,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/371649",
-      "cast": []
+      "cast": [
+        "白石晴香",
+        "小林親弘",
+        "富田美憂"
+      ]
     },
     {
       "id": "373754",
@@ -2666,7 +4406,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/373754",
-      "cast": []
+      "cast": [
+        "福山芳樹",
+        "中島愛",
+        "鈴木みのり",
+        "畠中雄一",
+        "青木佑磨"
+      ]
     },
     {
       "id": "371796",
@@ -2675,7 +4421,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/371796",
-      "cast": []
+      "cast": [
+        "森遥香",
+        "本渡楓",
+        "千本木彩花",
+        "田中美海"
+      ]
     },
     {
       "id": "373447",
@@ -2684,7 +4435,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/373447",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "置鮎龍太郎"
+      ]
     },
     {
       "id": "373450",
@@ -2693,7 +4447,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/373450",
-      "cast": []
+      "cast": [
+        "小林裕介",
+        "市ノ瀬加那",
+        "菱川花菜"
+      ]
     },
     {
       "id": "373188",
@@ -2702,7 +4460,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/373188",
-      "cast": []
+      "cast": [
+        "笠間淳",
+        "本渡楓"
+      ]
     },
     {
       "id": "367674",
@@ -2711,7 +4472,13 @@
       "venue": "丸の内ピカデリー",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/367674",
-      "cast": []
+      "cast": [
+        "伊藤美来",
+        "富田美憂",
+        "島袋美由利",
+        "高橋李依",
+        "儀武ゆう子"
+      ]
     },
     {
       "id": "370885",
@@ -2720,7 +4487,12 @@
       "venue": "池袋HUMAXシネマズ",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/370885",
-      "cast": []
+      "cast": [
+        "宮本侑芽",
+        "黒沢ともよ",
+        "出渕裕",
+        "南雅彦"
+      ]
     },
     {
       "id": "364812",
@@ -2729,7 +4501,10 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/364812",
-      "cast": []
+      "cast": [
+        "石見舞菜香",
+        "鈴木みのり"
+      ]
     },
     {
       "id": "362934",
@@ -2738,7 +4513,13 @@
       "venue": "野方区民ホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/362934",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "花井美春",
+        "石見舞菜香",
+        "井上ほの花",
+        "田澤茉純"
+      ]
     },
     {
       "id": "362935",
@@ -2747,7 +4528,13 @@
       "venue": "野方区民ホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/362935",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "花井美春",
+        "石見舞菜香",
+        "井上ほの花",
+        "田澤茉純"
+      ]
     },
     {
       "id": "351259",
@@ -2756,7 +4543,9 @@
       "venue": "The Garden Hall(恵比寿ザ・ガーデンホール)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/351259",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "367335",
@@ -2765,7 +4554,12 @@
       "venue": "雷5656会館ときわホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/367335",
-      "cast": []
+      "cast": [
+        "市ノ瀬加那",
+        "生田輝",
+        "富田美憂",
+        "Lynn"
+      ]
     },
     {
       "id": "355360",
@@ -2774,7 +4568,14 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/355360",
-      "cast": []
+      "cast": [
+        "桑原由気",
+        "本渡楓",
+        "緒方佑奈",
+        "原田彩楓",
+        "根本京里",
+        "首藤志奈"
+      ]
     },
     {
       "id": "363006",
@@ -2783,7 +4584,12 @@
       "venue": "新宿ピカデリー",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/363006",
-      "cast": []
+      "cast": [
+        "宮本侑芽",
+        "黒沢ともよ",
+        "吉野裕行",
+        "小室瑛莉子"
+      ]
     },
     {
       "id": "364198",
@@ -2792,7 +4598,11 @@
       "venue": "中山競馬場",
       "prefecture": "千葉",
       "url": "https://www.eventernote.com/events/364198",
-      "cast": []
+      "cast": [
+        "ウマ娘 プリティーダービー(gal’up!)",
+        "鈴木みのり",
+        "咲々木瞳"
+      ]
     },
     {
       "id": "359468",
@@ -2801,7 +4611,10 @@
       "venue": "東京証券会館ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/359468",
-      "cast": []
+      "cast": [
+        "石見舞菜香",
+        "長谷川育美"
+      ]
     },
     {
       "id": "353368",
@@ -2810,7 +4623,9 @@
       "venue": "パシフィコ横浜  国立大ホール",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/353368",
-      "cast": []
+      "cast": [
+        "楠木ともり"
+      ]
     },
     {
       "id": "358342",
@@ -2819,7 +4634,12 @@
       "venue": "幕張メッセ 国際展示場ホール",
       "prefecture": "千葉",
       "url": "https://www.eventernote.com/events/358342",
-      "cast": []
+      "cast": [
+        "高橋李依",
+        "大塚剛央",
+        "潘めぐみ",
+        "石見舞菜香"
+      ]
     },
     {
       "id": "355243",
@@ -2828,7 +4648,9 @@
       "venue": "丸ビル7F 丸ビルホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/355243",
-      "cast": []
+      "cast": [
+        "小原好美"
+      ]
     },
     {
       "id": "355393",
@@ -2837,7 +4659,9 @@
       "venue": "TCGshop193秋葉原店",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/355393",
-      "cast": []
+      "cast": [
+        "青木陽菜"
+      ]
     },
     {
       "id": "360580",
@@ -2846,7 +4670,12 @@
       "venue": "下北沢「劇」小劇場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/360580",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "和泉宗兵",
+        "三宅法仁",
+        "嶋村太一"
+      ]
     },
     {
       "id": "360579",
@@ -2855,7 +4684,12 @@
       "venue": "下北沢「劇」小劇場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/360579",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "和泉宗兵",
+        "三宅法仁",
+        "嶋村太一"
+      ]
     },
     {
       "id": "357285",
@@ -2864,7 +4698,12 @@
       "venue": "RaiBoC Hall(市民会館おおみや) 小ホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/357285",
-      "cast": []
+      "cast": [
+        "高田憂希",
+        "千本木彩花",
+        "鷲崎健",
+        "青木佑磨"
+      ]
     },
     {
       "id": "343060",
@@ -2873,7 +4712,19 @@
       "venue": "幕張メッセ 国際展示場ホール",
       "prefecture": "千葉",
       "url": "https://www.eventernote.com/events/343060",
-      "cast": []
+      "cast": [
+        "高橋李依",
+        "大塚剛央",
+        "伊駒ゆりえ",
+        "潘めぐみ",
+        "石見舞菜香",
+        "大久保瑠美",
+        "伊東健人",
+        "B小町",
+        "村田太志",
+        "Lynn",
+        "伊賀拓郎"
+      ]
     },
     {
       "id": "352736",
@@ -2882,7 +4733,11 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/352736",
-      "cast": []
+      "cast": [
+        "富田美憂",
+        "前田佳織里",
+        "本渡楓"
+      ]
     },
     {
       "id": "349891",
@@ -2891,7 +4746,14 @@
       "venue": "はまぎんホール ヴィアマーレ",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/349891",
-      "cast": []
+      "cast": [
+        "石見舞菜香",
+        "増田俊樹",
+        "千本木彩花",
+        "小林千晃",
+        "大森日雅",
+        "大河元気"
+      ]
     },
     {
       "id": "342446",
@@ -2900,7 +4762,23 @@
       "venue": "ロームシアター京都 メインホール",
       "prefecture": "京都",
       "url": "https://www.eventernote.com/events/342446",
-      "cast": []
+      "cast": [
+        "相沢舞",
+        "彩菜",
+        "SOS団",
+        "平野綾",
+        "茅原実里",
+        "後藤邑子",
+        "杉田智和",
+        "小野大輔",
+        "加藤達也",
+        "STEREO DIVE FOUNDATION",
+        "TRUE(唐沢美帆)",
+        "eufonius",
+        "riya",
+        "菊地創(eufonius)",
+        "Lia"
+      ]
     },
     {
       "id": "342445",
@@ -2909,7 +4787,31 @@
       "venue": "ロームシアター京都 メインホール",
       "prefecture": "京都",
       "url": "https://www.eventernote.com/events/342445",
-      "cast": []
+      "cast": [
+        "相沢舞",
+        "彩菜",
+        "下川みくに",
+        "丁",
+        "ヒャダイン(前山田健一)",
+        "平野綾",
+        "瀬川千鶴",
+        "カワノアキ",
+        "MiMi(川上真裕美)",
+        "fhána",
+        "佐藤純一(fhána)",
+        "towana(fhána)",
+        "kevin mitsunaga(fhána)",
+        "eufonius",
+        "riya",
+        "菊地創(eufonius)",
+        "横山克",
+        "ラックライフ",
+        "PON(ラックライフ)",
+        "Ikoma(ラックライフ)",
+        "たく(ラックライフ)",
+        "LOVE大石(ラックライフ)",
+        "Lia"
+      ]
     },
     {
       "id": "355120",
@@ -2918,7 +4820,9 @@
       "venue": "中央大学 多摩キャンパス",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/355120",
-      "cast": []
+      "cast": [
+        "小原好美"
+      ]
     },
     {
       "id": "352125",
@@ -2927,7 +4831,10 @@
       "venue": "学習院大学 百周年記念会館",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/352125",
-      "cast": []
+      "cast": [
+        "上坂すみれ",
+        "小原好美"
+      ]
     },
     {
       "id": "344761",
@@ -2936,7 +4843,13 @@
       "venue": "ベルサール新宿グランド イベントホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/344761",
-      "cast": []
+      "cast": [
+        "坂泰斗",
+        "石見舞菜香",
+        "八代拓",
+        "白石晴香",
+        "オーイシマサヨシ(大石昌良)"
+      ]
     },
     {
       "id": "354596",
@@ -2945,7 +4858,10 @@
       "venue": "新宿住友ビル三角広場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/354596",
-      "cast": []
+      "cast": [
+        "市ノ瀬加那",
+        "Lynn"
+      ]
     },
     {
       "id": "353739",
@@ -2954,7 +4870,11 @@
       "venue": "ユナイテッド・シネマ アクアシティお台場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/353739",
-      "cast": []
+      "cast": [
+        "内田雄馬",
+        "和氣あず未",
+        "日高里菜"
+      ]
     },
     {
       "id": "344944",
@@ -2963,7 +4883,9 @@
       "venue": "ダイバーシティ東京プラザ 2Fフェスティバル広場",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/344944",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "330772",
@@ -2972,7 +4894,27 @@
       "venue": "幕張メッセ 国際展示場ホール",
       "prefecture": "千葉",
       "url": "https://www.eventernote.com/events/330772",
-      "cast": []
+      "cast": [
+        "市ノ瀬加那",
+        "Lynn",
+        "阿座上洋平",
+        "古川慎",
+        "富田美憂",
+        "大塚剛央",
+        "井澤詩織",
+        "悠木碧",
+        "大間々昂",
+        "シユイ",
+        "yama",
+        "アイナ・ジ・エンド(ex.BiSH)",
+        "宮本侑芽",
+        "能登麻美子",
+        "清水麻椰",
+        "Clara Sorace",
+        "室屋光一郎",
+        "室屋光一郎カルテット",
+        "洗足学園ニューフィルハーモニック管弦楽団"
+      ]
     },
     {
       "id": "330773",
@@ -2981,7 +4923,27 @@
       "venue": "幕張メッセ 国際展示場ホール",
       "prefecture": "千葉",
       "url": "https://www.eventernote.com/events/330773",
-      "cast": []
+      "cast": [
+        "市ノ瀬加那",
+        "Lynn",
+        "阿座上洋平",
+        "古川慎",
+        "富田美憂",
+        "大塚剛央",
+        "井澤詩織",
+        "悠木碧",
+        "大間々昂",
+        "シユイ",
+        "yama",
+        "アイナ・ジ・エンド(ex.BiSH)",
+        "宮本侑芽",
+        "能登麻美子",
+        "清水麻椰",
+        "Clara Sorace",
+        "室屋光一郎",
+        "室屋光一郎カルテット",
+        "洗足学園ニューフィルハーモニック管弦楽団"
+      ]
     },
     {
       "id": "344942",
@@ -2990,7 +4952,9 @@
       "venue": "仙台駅前EBeanS(イービーンズ)10F 屋上イベントスペース/特設ステージ",
       "prefecture": "宮城",
       "url": "https://www.eventernote.com/events/344942",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "341477",
@@ -2999,7 +4963,15 @@
       "venue": "星陵会館",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/341477",
-      "cast": []
+      "cast": [
+        "温泉むすめ",
+        "桑原由気",
+        "富田美憂",
+        "松井恵理子",
+        "石原夏織",
+        "本渡楓",
+        "天津飯大郎"
+      ]
     },
     {
       "id": "339623",
@@ -3008,7 +4980,9 @@
       "venue": "横浜市神奈川公会堂",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/339623",
-      "cast": []
+      "cast": [
+        "前田佳織里"
+      ]
     },
     {
       "id": "340864",
@@ -3017,7 +4991,9 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/340864",
-      "cast": []
+      "cast": [
+        "小原好美"
+      ]
     },
     {
       "id": "339096",
@@ -3026,7 +5002,22 @@
       "venue": "幕張メッセ 国際展示場ホール",
       "prefecture": "千葉",
       "url": "https://www.eventernote.com/events/339096",
-      "cast": []
+      "cast": [
+        "ワルキューレ",
+        "Junna",
+        "鈴木みのり",
+        "安野希世乃",
+        "東山奈央",
+        "西田望見",
+        "西脇辰弥",
+        "佐野康夫",
+        "BOH",
+        "外園一馬",
+        "篠崎恭一",
+        "黒田晃年",
+        "メロディー・チューバック",
+        "Yami_Q_ray"
+      ]
     },
     {
       "id": "339095",
@@ -3035,7 +5026,22 @@
       "venue": "幕張メッセ 国際展示場ホール",
       "prefecture": "千葉",
       "url": "https://www.eventernote.com/events/339095",
-      "cast": []
+      "cast": [
+        "ワルキューレ",
+        "Junna",
+        "鈴木みのり",
+        "安野希世乃",
+        "東山奈央",
+        "西田望見",
+        "西脇辰弥",
+        "BOH",
+        "外園一馬",
+        "篠崎恭一",
+        "黒田晃年",
+        "海老原諒",
+        "メロディー・チューバック",
+        "Yami_Q_ray"
+      ]
     },
     {
       "id": "316186",
@@ -3044,7 +5050,21 @@
       "venue": "Asueアリーナ大阪(大阪市中央体育館)",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/316186",
-      "cast": []
+      "cast": [
+        "ワルキューレ",
+        "Junna",
+        "鈴木みのり",
+        "安野希世乃",
+        "東山奈央",
+        "西田望見",
+        "西脇辰弥",
+        "佐野康夫",
+        "BOH",
+        "外園一馬",
+        "篠崎恭一",
+        "黒田晃年",
+        "メロディー・チューバック"
+      ]
     },
     {
       "id": "316187",
@@ -3053,7 +5073,21 @@
       "venue": "Asueアリーナ大阪(大阪市中央体育館)",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/316187",
-      "cast": []
+      "cast": [
+        "ワルキューレ",
+        "Junna",
+        "鈴木みのり",
+        "安野希世乃",
+        "東山奈央",
+        "西田望見",
+        "西脇辰弥",
+        "佐野康夫",
+        "BOH",
+        "外園一馬",
+        "篠崎恭一",
+        "黒田晃年",
+        "メロディー・チューバック"
+      ]
     },
     {
       "id": "316185",
@@ -3062,7 +5096,21 @@
       "venue": "有明アリーナ",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/316185",
-      "cast": []
+      "cast": [
+        "ワルキューレ",
+        "Junna",
+        "鈴木みのり",
+        "安野希世乃",
+        "東山奈央",
+        "西田望見",
+        "西脇辰弥",
+        "佐野康夫",
+        "BOH",
+        "外園一馬",
+        "篠崎恭一",
+        "黒田晃年",
+        "メロディー・チューバック"
+      ]
     },
     {
       "id": "342259",
@@ -3080,7 +5128,9 @@
       "venue": "AKIHABARAゲーマーズ本店",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/334351",
-      "cast": []
+      "cast": [
+        "和氣あず未"
+      ]
     },
     {
       "id": "334353",
@@ -3089,7 +5139,9 @@
       "venue": "アニメイト池袋本店",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/334353",
-      "cast": []
+      "cast": [
+        "和氣あず未"
+      ]
     },
     {
       "id": "336754",
@@ -3098,7 +5150,11 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/336754",
-      "cast": []
+      "cast": [
+        "芹澤優",
+        "和氣あず未",
+        "沢口けいこ"
+      ]
     },
     {
       "id": "337517",
@@ -3107,7 +5163,15 @@
       "venue": "新宿バルト9",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/337517",
-      "cast": []
+      "cast": [
+        "井上ほの花",
+        "田村睦心",
+        "石見舞菜香",
+        "小野賢章",
+        "日笠陽子",
+        "浜名孝行",
+        "松井佐祐里"
+      ]
     },
     {
       "id": "333658",
@@ -3125,7 +5189,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/333070",
-      "cast": []
+      "cast": [
+        "石見舞菜香",
+        "長谷川育美",
+        "天城サリー",
+        "森なな子"
+      ]
     },
     {
       "id": "337321",
@@ -3134,7 +5203,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/337321",
-      "cast": []
+      "cast": [
+        "坂泰斗",
+        "石見舞菜香"
+      ]
     },
     {
       "id": "336325",
@@ -3143,7 +5215,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/336325",
-      "cast": []
+      "cast": [
+        "鬼頭明里",
+        "前田佳織里"
+      ]
     },
     {
       "id": "335775",
@@ -3152,7 +5227,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/335775",
-      "cast": []
+      "cast": [
+        "千葉翔也",
+        "富田美憂",
+        "市ノ瀬加那"
+      ]
     },
     {
       "id": "336451",
@@ -3161,7 +5240,15 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/336451",
-      "cast": []
+      "cast": [
+        "嶋野花",
+        "瀬戸麻沙美",
+        "小原好美",
+        "加隈亜衣",
+        "根本優奈",
+        "笹倉かな",
+        "水上スイ"
+      ]
     },
     {
       "id": "338528",
@@ -3170,7 +5257,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/338528",
-      "cast": []
+      "cast": [
+        "内山夕実",
+        "杉田智和",
+        "葉山いくみ"
+      ]
     },
     {
       "id": "336302",
@@ -3179,7 +5270,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/336302",
-      "cast": []
+      "cast": [
+        "日笠陽子",
+        "東山奈央",
+        "朝日奈丸佳",
+        "下野紘"
+      ]
     },
     {
       "id": "336303",
@@ -3188,7 +5284,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/336303",
-      "cast": []
+      "cast": [
+        "小倉唯",
+        "東山奈央",
+        "森遥香"
+      ]
     },
     {
       "id": "335753",
@@ -3197,7 +5297,10 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/335753",
-      "cast": []
+      "cast": [
+        "千葉翔也",
+        "和氣あず未"
+      ]
     },
     {
       "id": "336291",
@@ -3206,7 +5309,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/336291",
-      "cast": []
+      "cast": [
+        "榎木淳弥",
+        "佐倉綾音",
+        "和氣あず未",
+        "竹達彩奈",
+        "高橋李依"
+      ]
     },
     {
       "id": "335755",
@@ -3215,7 +5324,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/335755",
-      "cast": []
+      "cast": [
+        "石川界人",
+        "和氣あず未",
+        "白石涼子",
+        "鷲崎健"
+      ]
     },
     {
       "id": "337744",
@@ -3224,7 +5338,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/337744",
-      "cast": []
+      "cast": [
+        "日笠陽子",
+        "東山奈央",
+        "伊藤かな恵"
+      ]
     },
     {
       "id": "333044",
@@ -3233,7 +5351,13 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/333044",
-      "cast": []
+      "cast": [
+        "古賀葵",
+        "古川慎",
+        "小原好美",
+        "鈴木崚汰",
+        "富田美憂"
+      ]
     },
     {
       "id": "335769",
@@ -3242,7 +5366,11 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/335769",
-      "cast": []
+      "cast": [
+        "梅原裕一郎",
+        "楠木ともり",
+        "夏吉ゆうこ"
+      ]
     },
     {
       "id": "333657",
@@ -3260,7 +5388,9 @@
       "venue": "名古屋DIAMOND HALL",
       "prefecture": "愛知",
       "url": "https://www.eventernote.com/events/321139",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "321138",
@@ -3269,7 +5399,9 @@
       "venue": "心斎橋BIGCAT",
       "prefecture": "大阪",
       "url": "https://www.eventernote.com/events/321138",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "321137",
@@ -3278,7 +5410,9 @@
       "venue": "Zepp DiverCity (TOKYO)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/321137",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "332939",
@@ -3287,7 +5421,10 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/332939",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "花井美春"
+      ]
     },
     {
       "id": "332938",
@@ -3296,7 +5433,10 @@
       "venue": "科学技術館サイエンスホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/332938",
-      "cast": []
+      "cast": [
+        "鈴木みのり",
+        "瀬戸麻沙美"
+      ]
     },
     {
       "id": "327159",
@@ -3305,7 +5445,9 @@
       "venue": "豊洲PIT",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/327159",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "327021",
@@ -3314,7 +5456,9 @@
       "venue": "豊洲PIT",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/327021",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "320362",
@@ -3323,7 +5467,13 @@
       "venue": "めぐろパーシモンホール 大ホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/320362",
-      "cast": []
+      "cast": [
+        "和氣あず未",
+        "黒須克彦",
+        "堀崎翔",
+        "石井悠也",
+        "紺野紗衣"
+      ]
     },
     {
       "id": "319623",
@@ -3332,7 +5482,9 @@
       "venue": "LINE CUBE SHIBUYA (渋谷公会堂)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/319623",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "326041",
@@ -3341,7 +5493,12 @@
       "venue": "京王アリーナTOKYO(武蔵野の森総合スポーツプラザ)メインアリーナ",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/326041",
-      "cast": []
+      "cast": [
+        "TrySail",
+        "麻倉もも",
+        "雨宮天",
+        "夏川椎菜"
+      ]
     },
     {
       "id": "312620",
@@ -3350,7 +5507,13 @@
       "venue": "三郷市文化会館",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/312620",
-      "cast": []
+      "cast": [
+        "和氣あず未",
+        "楠木ともり",
+        "富田美憂",
+        "中島由貴",
+        "鬼頭明里"
+      ]
     },
     {
       "id": "304466",
@@ -3359,7 +5522,12 @@
       "venue": "幕張国際研修センター 4Fシンポジウムホール",
       "prefecture": "千葉",
       "url": "https://www.eventernote.com/events/304466",
-      "cast": []
+      "cast": [
+        "石川界人",
+        "鬼頭明里",
+        "東山奈央",
+        "小原好美"
+      ]
     },
     {
       "id": "323044",
@@ -3368,7 +5536,9 @@
       "venue": "中野サンプラザホール(閉館)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/323044",
-      "cast": []
+      "cast": [
+        "雨宮天"
+      ]
     },
     {
       "id": "323046",
@@ -3377,7 +5547,9 @@
       "venue": "中野サンプラザホール(閉館)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/323046",
-      "cast": []
+      "cast": [
+        "麻倉もも"
+      ]
     },
     {
       "id": "327637",
@@ -3386,7 +5558,12 @@
       "venue": "新宿バルト9",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/327637",
-      "cast": []
+      "cast": [
+        "古賀葵",
+        "小原好美",
+        "鈴木崚汰",
+        "富田美憂"
+      ]
     },
     {
       "id": "326981",
@@ -3395,7 +5572,11 @@
       "venue": "川崎ラ チッタデッラ(LA CITTADELLA) 中央噴水広場",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/326981",
-      "cast": []
+      "cast": [
+        "貫井柚佳",
+        "鈴木みのり",
+        "諸星すみれ"
+      ]
     },
     {
       "id": "328102",
@@ -3404,7 +5585,10 @@
       "venue": "EJアニメシアター新宿(旧 角川シネマ新宿)(閉館)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/328102",
-      "cast": []
+      "cast": [
+        "伊藤美来",
+        "東山奈央"
+      ]
     },
     {
       "id": "316760",
@@ -3413,7 +5597,9 @@
       "venue": "昭和女子大学 人見記念講堂",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/316760",
-      "cast": []
+      "cast": [
+        "楠木ともり"
+      ]
     },
     {
       "id": "322094",
@@ -3422,7 +5608,12 @@
       "venue": "せいせきアウラホール",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/322094",
-      "cast": []
+      "cast": [
+        "会沢紗弥",
+        "花井美春",
+        "林鼓子",
+        "白河みずな"
+      ]
     },
     {
       "id": "323572",
@@ -3431,7 +5622,9 @@
       "venue": "池袋PACKSビル 4Fイベントフロア(旧アニメイトアネックス)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/323572",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "301815",
@@ -3440,7 +5633,41 @@
       "venue": "ベルーナドーム(西武ドーム)",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/301815",
-      "cast": []
+      "cast": [
+        "ウマ娘 プリティーダービー(gal’up!)",
+        "和氣あず未",
+        "Machico",
+        "Lynn",
+        "上田瞳",
+        "前田玲奈",
+        "髙橋ミナミ",
+        "衣川里佳",
+        "田所あずさ",
+        "長谷川育美",
+        "石見舞菜香",
+        "渡部優衣",
+        "大和田仁美",
+        "前田佳織里",
+        "佐伯伊織(NU-KO)",
+        "遠野ひかる",
+        "田澤茉純",
+        "のぐちゆり",
+        "山根綺",
+        "花井美春",
+        "立花日菜",
+        "矢野妃菜喜",
+        "野口瑠璃子",
+        "青山吉能",
+        "大西沙織",
+        "明坂聡美",
+        "徳井青空",
+        "咲々木瞳",
+        "和多田美咲",
+        "中村カンナ",
+        "春川芽生",
+        "松岡美里",
+        "沖野晃司"
+      ]
     },
     {
       "id": "315686",
@@ -3449,7 +5676,9 @@
       "venue": "パシフィコ横浜  国立大ホール",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/315686",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "313696",
@@ -3458,7 +5687,15 @@
       "venue": "秋葉原UDX2F アキバ・スクエア(AKIBA SQUARE)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/313696",
-      "cast": []
+      "cast": [
+        "古賀葵",
+        "古川慎",
+        "小原好美",
+        "鈴木崚汰",
+        "富田美憂",
+        "日高里菜",
+        "鈴木愛理"
+      ]
     },
     {
       "id": "309677",
@@ -3467,7 +5704,12 @@
       "venue": "秋葉原UDX2F アキバ・スクエア(AKIBA SQUARE)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/309677",
-      "cast": []
+      "cast": [
+        "古賀葵",
+        "小原好美",
+        "青山穣",
+        "鈴木崚汰"
+      ]
     },
     {
       "id": "313691",
@@ -3476,7 +5718,12 @@
       "venue": "秋葉原UDX2F アキバ・スクエア(AKIBA SQUARE)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/313691",
-      "cast": []
+      "cast": [
+        "小原好美",
+        "富田美憂",
+        "花守ゆみり",
+        "古賀葵"
+      ]
     },
     {
       "id": "313692",
@@ -3485,7 +5732,12 @@
       "venue": "秋葉原UDX2F アキバ・スクエア(AKIBA SQUARE)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/313692",
-      "cast": []
+      "cast": [
+        "古賀葵",
+        "小原好美",
+        "halca",
+        "富田美憂"
+      ]
     },
     {
       "id": "320996",
@@ -3494,7 +5746,11 @@
       "venue": "秋葉原UDX4F UDXシアター",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/320996",
-      "cast": []
+      "cast": [
+        "富田美憂",
+        "鈴木崚汰",
+        "天津飯大郎"
+      ]
     },
     {
       "id": "321944",
@@ -3503,7 +5759,10 @@
       "venue": "EJアニメシアター新宿(旧 角川シネマ新宿)(閉館)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/321944",
-      "cast": []
+      "cast": [
+        "指出毬亜",
+        "長江里加"
+      ]
     },
     {
       "id": "317139",
@@ -3512,7 +5771,9 @@
       "venue": "ヒューリックホール東京(HULIC HALL TOKYO)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/317139",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "318883",
@@ -3521,7 +5782,9 @@
       "venue": "ヒューリックホール東京(HULIC HALL TOKYO)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/318883",
-      "cast": []
+      "cast": [
+        "鈴木みのり"
+      ]
     },
     {
       "id": "309319",
@@ -3530,7 +5793,9 @@
       "venue": "品川プリンスホテル Club eX",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/309319",
-      "cast": []
+      "cast": [
+        "和氣あず未"
+      ]
     },
     {
       "id": "316266",
@@ -3539,7 +5804,9 @@
       "venue": "ベノア銀座店(パセラリゾーツ銀座店B3F)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/316266",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "307518",
@@ -3548,7 +5815,15 @@
       "venue": "幕張国際研修センター 4Fシンポジウムホール",
       "prefecture": "千葉",
       "url": "https://www.eventernote.com/events/307518",
-      "cast": []
+      "cast": [
+        "本渡楓",
+        "96猫",
+        "置鮎龍太郎",
+        "千葉翔也",
+        "山村響",
+        "Lezel",
+        "福島潤"
+      ]
     },
     {
       "id": "225422",
@@ -3557,7 +5832,9 @@
       "venue": "Zepp Tokyo(閉館)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/225422",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "225421",
@@ -3566,7 +5843,9 @@
       "venue": "Zepp Tokyo(閉館)",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/225421",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "232191",
@@ -3575,7 +5854,18 @@
       "venue": "星在(シンザイ)文化センター 夢想劇場 (旧：バンダイナムコ上海文化センター 夢想劇場／浅水湾文化芸術中心 Q.Hall)",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/232191",
-      "cast": []
+      "cast": [
+        "飯田里穂",
+        "Junna",
+        "早見沙織",
+        "Machico",
+        "Luce Twinkle Wink☆",
+        "深沢紗希",
+        "桧垣果穂",
+        "板山紗織",
+        "宇佐美幸乃",
+        "咲本美桜"
+      ]
     },
     {
       "id": "224187",
@@ -3584,7 +5874,19 @@
       "venue": "山野ホール(貸出中止)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/224187",
-      "cast": []
+      "cast": [
+        "楠木ともり",
+        "高野麻里佳",
+        "和氣あず未",
+        "松井恵理子",
+        "桑原由気",
+        "日笠陽子",
+        "金澤まい",
+        "近藤玲奈",
+        "高田憂希",
+        "長縄まりあ",
+        "西明日香"
+      ]
     },
     {
       "id": "225841",
@@ -3593,7 +5895,9 @@
       "venue": "タワーレコード新宿店",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/225841",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "225837",
@@ -3602,7 +5906,9 @@
       "venue": "とらのあな秋葉原店C イベントスペース(閉店)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/225837",
-      "cast": []
+      "cast": [
+        "富田美憂"
+      ]
     },
     {
       "id": "225866",
@@ -3611,7 +5917,11 @@
       "venue": "お台場パレットタウン内イベントスペース パレットプラザ(ヴィーナスフォート前)(閉館)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/225866",
-      "cast": []
+      "cast": [
+        "富田美憂",
+        "川崎真衣",
+        "杉山宗一郎"
+      ]
     },
     {
       "id": "206400",
@@ -3620,7 +5930,9 @@
       "venue": "星在(シンザイ)文化センター 夢想劇場 (旧：バンダイナムコ上海文化センター 夢想劇場／浅水湾文化芸術中心 Q.Hall)",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/206400",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "188219",
@@ -3629,7 +5941,9 @@
       "venue": "パシフィコ横浜  国立大ホール",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/188219",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "223245",
@@ -3638,7 +5952,10 @@
       "venue": "TOHOシネマズ錦糸町楽天地",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/223245",
-      "cast": []
+      "cast": [
+        "石川由依",
+        "茅原実里"
+      ]
     },
     {
       "id": "213897",
@@ -3647,7 +5964,12 @@
       "venue": "日本教育会館 一ツ橋ホール",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/213897",
-      "cast": []
+      "cast": [
+        "高田憂希",
+        "松田颯水",
+        "桑原由気",
+        "本渡楓"
+      ]
     },
     {
       "id": "188218",
@@ -3656,7 +5978,9 @@
       "venue": "パシフィコ横浜  国立大ホール",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/188218",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "210540",
@@ -3665,7 +5989,9 @@
       "venue": "广州市保利世貿博览馆(広州市保利世貿博覧館)",
       "prefecture": "広州",
       "url": "https://www.eventernote.com/events/210540",
-      "cast": []
+      "cast": [
+        "和氣あず未"
+      ]
     },
     {
       "id": "210349",
@@ -3683,7 +6009,35 @@
       "venue": "梅赛德斯-奔驰文化中心（メルセデス・ベンツアリーナ）",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/205065",
-      "cast": []
+      "cast": [
+        "蒼井翔太",
+        "Aqours",
+        "大橋彩香",
+        "FLOW",
+        "May'n",
+        "Roselia",
+        "伊波杏樹",
+        "逢田梨香子",
+        "斉藤朱夏",
+        "小林愛香",
+        "高槻かなこ",
+        "降幡愛",
+        "諏訪ななか",
+        "鈴木愛奈",
+        "相羽あいな",
+        "工藤晴香",
+        "櫻川めぐ",
+        "中島由貴",
+        "志崎樺音",
+        "南條愛乃",
+        "八木沼悟志",
+        "fripSide",
+        "菊地創(eufonius)",
+        "riya",
+        "eufonius",
+        "Tielle",
+        "Gemie(R!N/坂本理沙)"
+      ]
     },
     {
       "id": "205050",
@@ -3692,7 +6046,9 @@
       "venue": "上海 瓦肆 VAS ear",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/205050",
-      "cast": []
+      "cast": [
+        "西沢幸奏(EXiNA)"
+      ]
     },
     {
       "id": "190821",
@@ -3701,7 +6057,17 @@
       "venue": "国家会展中心（上海）虹馆EH（NECC Shanghai 虹館EH）",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/190821",
-      "cast": []
+      "cast": [
+        "Aqours",
+        "伊波杏樹",
+        "逢田梨香子",
+        "諏訪ななか",
+        "斉藤朱夏",
+        "小林愛香",
+        "高槻かなこ",
+        "鈴木愛奈",
+        "降幡愛"
+      ]
     },
     {
       "id": "189102",
@@ -3710,7 +6076,15 @@
       "venue": "星在(シンザイ)文化センター 夢想劇場 (旧：バンダイナムコ上海文化センター 夢想劇場／浅水湾文化芸術中心 Q.Hall)",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/189102",
-      "cast": []
+      "cast": [
+        "i☆Ris",
+        "山北早紀",
+        "芹澤優",
+        "茜屋日海夏",
+        "若井友希",
+        "久保田未夢",
+        "澁谷梓希"
+      ]
     },
     {
       "id": "197742",
@@ -3719,7 +6093,10 @@
       "venue": "香港會議展覽中心(HKCEC)",
       "prefecture": "香港",
       "url": "https://www.eventernote.com/events/197742",
-      "cast": []
+      "cast": [
+        "梶原岳人",
+        "諏訪部順一"
+      ]
     },
     {
       "id": "192235",
@@ -3728,7 +6105,9 @@
       "venue": "香港會議展覽中心(HKCEC)",
       "prefecture": "香港",
       "url": "https://www.eventernote.com/events/192235",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "188441",
@@ -3755,7 +6134,9 @@
       "venue": "中野サンプラザホール(閉館)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/160845",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "160846",
@@ -3764,7 +6145,9 @@
       "venue": "中野サンプラザホール(閉館)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/160846",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "171729",
@@ -3773,7 +6156,35 @@
       "venue": "カルッツかわさき",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/171729",
-      "cast": []
+      "cast": [
+        "SPRiNGS",
+        "温泉むすめ",
+        "高田憂希",
+        "長江里加",
+        "高橋花林",
+        "本宮佳奈",
+        "篠田みなみ",
+        "日岡なつみ",
+        "佐伯伊織(NU-KO)",
+        "桑原由気",
+        "和多田美咲",
+        "AKATSUKI",
+        "富田美憂",
+        "田澤茉純",
+        "岩橋由佳",
+        "楠木ともり",
+        "大坪由佳",
+        "井澤美香子",
+        "小野早稀",
+        "OH YOU LADY?",
+        "茜屋日海夏",
+        "髙橋麻里",
+        "南早紀",
+        "久保田未夢",
+        "徳井青空",
+        "ゆもみちゃん(ゆるキャラ)",
+        "あきうはなちゃん"
+      ]
     },
     {
       "id": "170033",
@@ -3782,7 +6193,35 @@
       "venue": "カルッツかわさき",
       "prefecture": "神奈川",
       "url": "https://www.eventernote.com/events/170033",
-      "cast": []
+      "cast": [
+        "SPRiNGS",
+        "温泉むすめ",
+        "高田憂希",
+        "長江里加",
+        "高橋花林",
+        "本宮佳奈",
+        "篠田みなみ",
+        "日岡なつみ",
+        "佐伯伊織(NU-KO)",
+        "桑原由気",
+        "和多田美咲",
+        "AKATSUKI",
+        "富田美憂",
+        "田澤茉純",
+        "岩橋由佳",
+        "楠木ともり",
+        "大坪由佳",
+        "井澤美香子",
+        "小野早稀",
+        "OH YOU LADY?",
+        "茜屋日海夏",
+        "髙橋麻里",
+        "南早紀",
+        "久保田未夢",
+        "徳井青空",
+        "ゆもみちゃん(ゆるキャラ)",
+        "あきうはなちゃん"
+      ]
     },
     {
       "id": "165834",
@@ -3791,7 +6230,9 @@
       "venue": "六本木ヒルズアリーナ",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/165834",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "152390",
@@ -3800,7 +6241,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/152390",
-      "cast": []
+      "cast": [
+        "CYaRon!",
+        "伊波杏樹",
+        "斉藤朱夏",
+        "降幡愛"
+      ]
     },
     {
       "id": "152389",
@@ -3809,7 +6255,16 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/152389",
-      "cast": []
+      "cast": [
+        "CYaRon!",
+        "伊波杏樹",
+        "斉藤朱夏",
+        "降幡愛",
+        "虹ヶ咲学園スクールアイドル同好会",
+        "相良茉優",
+        "久保田未夢",
+        "楠木ともり"
+      ]
     },
     {
       "id": "141281",
@@ -3827,7 +6282,12 @@
       "venue": "東京ビッグサイト(東京国際展示場)",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/152391",
-      "cast": []
+      "cast": [
+        "虹ヶ咲学園スクールアイドル同好会",
+        "相良茉優",
+        "久保田未夢",
+        "楠木ともり"
+      ]
     },
     {
       "id": "164458",
@@ -3836,7 +6296,9 @@
       "venue": "TOHOシネマズ上野",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/164458",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "156138",
@@ -3845,7 +6307,43 @@
       "venue": "梅赛德斯-奔驰文化中心（メルセデス・ベンツアリーナ）",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/156138",
-      "cast": []
+      "cast": [
+        "ELISA",
+        "fhána",
+        "JAM Project",
+        "May'n",
+        "Poppin'Party",
+        "愛美",
+        "大塚紗英",
+        "西本りみ",
+        "大橋彩香",
+        "伊藤彩沙",
+        "鈴木このみ",
+        "T.M.Revolution",
+        "西川貴教",
+        "アイドルマスターシンデレラガールズ",
+        "大空直美",
+        "黒沢ともよ",
+        "髙野麻美",
+        "松嵜麗",
+        "ルゥティン",
+        "アイドルマスターミリオンライブ！ミリオンスターズ",
+        "山崎はるか",
+        "田所あずさ",
+        "Machico",
+        "木戸衣吹",
+        "香里有佐",
+        "南早紀",
+        "影山ヒロノブ",
+        "遠藤正明",
+        "きただにひろし",
+        "奥井雅美",
+        "福山芳樹",
+        "佐藤純一(fhána)",
+        "yuxuki waga(fhána)",
+        "kevin mitsunaga(fhána)",
+        "towana(fhána)"
+      ]
     },
     {
       "id": "138295",
@@ -3854,7 +6352,22 @@
       "venue": "ベルーナドーム(西武ドーム)",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/138295",
-      "cast": []
+      "cast": [
+        "Aqours",
+        "逢田梨香子",
+        "伊波杏樹",
+        "諏訪ななか",
+        "小宮有紗",
+        "斉藤朱夏",
+        "小林愛香",
+        "高槻かなこ",
+        "鈴木愛奈",
+        "降幡愛",
+        "Saint Snow",
+        "田野アサミ",
+        "佐藤日向",
+        "Saint Aqours Snow"
+      ]
     },
     {
       "id": "156714",
@@ -3863,7 +6376,9 @@
       "venue": "東京ドームシティ ラクーアガーデンステージ",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/156714",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "138294",
@@ -3872,7 +6387,22 @@
       "venue": "ベルーナドーム(西武ドーム)",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/138294",
-      "cast": []
+      "cast": [
+        "Aqours",
+        "逢田梨香子",
+        "伊波杏樹",
+        "諏訪ななか",
+        "小宮有紗",
+        "斉藤朱夏",
+        "小林愛香",
+        "高槻かなこ",
+        "鈴木愛奈",
+        "降幡愛",
+        "Saint Snow",
+        "田野アサミ",
+        "佐藤日向",
+        "Saint Aqours Snow"
+      ]
     },
     {
       "id": "145047",
@@ -3890,7 +6420,9 @@
       "venue": "日本武道館",
       "prefecture": "東京",
       "url": "https://www.eventernote.com/events/127499",
-      "cast": []
+      "cast": [
+        "東山奈央"
+      ]
     },
     {
       "id": "139596",
@@ -3899,7 +6431,18 @@
       "venue": "上海静安体育中心(上海静安スポーツセンター)",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/139596",
-      "cast": []
+      "cast": [
+        "伊波杏樹",
+        "逢田梨香子",
+        "諏訪ななか",
+        "小宮有紗",
+        "斉藤朱夏",
+        "小林愛香",
+        "高槻かなこ",
+        "鈴木愛奈",
+        "降幡愛",
+        "Aqours"
+      ]
     },
     {
       "id": "139597",
@@ -3908,7 +6451,18 @@
       "venue": "上海静安体育中心(上海静安スポーツセンター)",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/139597",
-      "cast": []
+      "cast": [
+        "伊波杏樹",
+        "逢田梨香子",
+        "諏訪ななか",
+        "小宮有紗",
+        "斉藤朱夏",
+        "小林愛香",
+        "高槻かなこ",
+        "鈴木愛奈",
+        "降幡愛",
+        "Aqours"
+      ]
     },
     {
       "id": "133329",
@@ -3935,7 +6489,93 @@
       "venue": "GMOアリーナさいたま(さいたまスーパーアリーナ)",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/104412",
-      "cast": []
+      "cast": [
+        "アイドルマスターミリオンライブ！ミリオンスターズ",
+        "山崎はるか",
+        "田所あずさ",
+        "Machico",
+        "愛美",
+        "麻倉もも",
+        "雨宮天",
+        "伊藤美来",
+        "上田麗奈",
+        "木戸衣吹",
+        "諏訪彩花",
+        "髙橋ミナミ",
+        "夏川椎菜",
+        "村川梨衣",
+        "渡部優衣",
+        "i☆Ris",
+        "若井友希",
+        "芹澤優",
+        "澁谷梓希",
+        "久保田未夢",
+        "山北早紀",
+        "茜屋日海夏",
+        "蒼井翔太",
+        "angela",
+        "atsuko(angela)",
+        "KATSU(angela)",
+        "キラキラ☆プリキュアアラモード サマーセッション",
+        "駒形友梨",
+        "宮本佳那子",
+        "美山加恋",
+        "福原遥",
+        "村中知",
+        "藤田咲",
+        "森なな子",
+        "水瀬いのり",
+        "KING OF PRISM",
+        "寺島惇太",
+        "斉藤壮馬",
+        "畠中祐",
+        "八代拓",
+        "五十嵐雅",
+        "永塚拓馬",
+        "内田雄馬",
+        "鈴村健一",
+        "スフィア",
+        "寿美菜子",
+        "高垣彩陽",
+        "戸松遥",
+        "豊崎愛生",
+        "東山奈央",
+        "中島愛",
+        "羽多野渉",
+        "fhána",
+        "佐藤純一(fhána)",
+        "yuxuki waga(fhána)",
+        "kevin mitsunaga(fhána)",
+        "towana(fhána)",
+        "fripSide",
+        "南條愛乃",
+        "八木沼悟志",
+        "三森すずこ",
+        "Luce Twinkle Wink☆",
+        "板山紗織",
+        "詩之本めぐみ(錦織めぐみ)",
+        "桧垣果穂",
+        "宇佐美幸乃",
+        "深沢紗希",
+        "DJ KOO",
+        "茅原実里",
+        "氷川きよし",
+        "天誅ガールズ",
+        "ピュアリーモンスター",
+        "船戸ゆり絵",
+        "仮屋美希",
+        "今野優月",
+        "柳木みり",
+        "石飛恵里花",
+        "桐生朱音",
+        "富沢恵莉",
+        "山内\"masshoi\"優",
+        "村上聖",
+        "松尾洋一",
+        "山崎淳",
+        "今井隼",
+        "毛利泰士"
+      ]
     },
     {
       "id": "104410",
@@ -3944,7 +6584,70 @@
       "venue": "GMOアリーナさいたま(さいたまスーパーアリーナ)",
       "prefecture": "埼玉",
       "url": "https://www.eventernote.com/events/104410",
-      "cast": []
+      "cast": [
+        "Aqours",
+        "伊波杏樹",
+        "逢田梨香子",
+        "諏訪ななか",
+        "小宮有紗",
+        "斉藤朱夏",
+        "小林愛香",
+        "高槻かなこ",
+        "鈴木愛奈",
+        "降幡愛",
+        "大橋彩香",
+        "OxT",
+        "オーイシマサヨシ(大石昌良)",
+        "Tom-H@ck",
+        "ClariS",
+        "GRANRODEO",
+        "谷山紀章",
+        "飯塚昌明",
+        "どうぶつビスケッツ",
+        "尾崎由香",
+        "本宮佳奈",
+        "小野早稀",
+        "PPP(Penguins Performance Project)",
+        "佐々木未来",
+        "根本流風",
+        "相羽あいな",
+        "田村響華",
+        "築田行子",
+        "鈴木このみ",
+        "田村ゆかり",
+        "茅原実里",
+        "TRUE(唐沢美帆)",
+        "西沢幸奏(EXiNA)",
+        "早見沙織",
+        "Pyxis",
+        "豊田萌絵",
+        "伊藤美来",
+        "FLOW",
+        "Machico",
+        "栗林みな実",
+        "Roselia",
+        "工藤晴香",
+        "遠藤ゆりか",
+        "櫻川めぐ",
+        "明坂聡美",
+        "近藤玲奈",
+        "小森未彩",
+        "平野綾",
+        "後藤邑子",
+        "SOS団",
+        "Motsu",
+        "瀧田イサム",
+        "今井隼",
+        "松尾洋一",
+        "堀崎翔",
+        "村上聖",
+        "土橋誠(MAKOTO)",
+        "岸田勇気",
+        "山内\"masshoi\"優",
+        "山崎淳",
+        "毛利泰士",
+        "FLOW×GRANRODEO"
+      ]
     },
     {
       "id": "121324",
@@ -3962,7 +6665,21 @@
       "venue": "ワールド記念ホール(神戸ポートアイランドホール)",
       "prefecture": "兵庫",
       "url": "https://www.eventernote.com/events/107760",
-      "cast": []
+      "cast": [
+        "Aqours",
+        "伊波杏樹",
+        "逢田梨香子",
+        "諏訪ななか",
+        "小宮有紗",
+        "斉藤朱夏",
+        "小林愛香",
+        "高槻かなこ",
+        "鈴木愛奈",
+        "降幡愛",
+        "CYaRon!",
+        "AZALEA",
+        "Guilty Kiss"
+      ]
     },
     {
       "id": "121351",
@@ -3980,7 +6697,29 @@
       "venue": "梅赛德斯-奔驰文化中心（メルセデス・ベンツアリーナ）",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/117236",
-      "cast": []
+      "cast": [
+        "Aimer",
+        "Aqours",
+        "May'n",
+        "三森すずこ",
+        "宮野真守",
+        "OLDCODEX",
+        "高橋洋子",
+        "ワルキューレ",
+        "Junna",
+        "鈴木みのり",
+        "鈴木達央",
+        "YORKE. / HAL",
+        "伊波杏樹",
+        "逢田梨香子",
+        "諏訪ななか",
+        "小宮有紗",
+        "斉藤朱夏",
+        "小林愛香",
+        "高槻かなこ",
+        "鈴木愛奈",
+        "降幡愛"
+      ]
     },
     {
       "id": "119870",
@@ -3989,7 +6728,33 @@
       "venue": "上海世博展览馆(上海万博展覧館)",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/119870",
-      "cast": []
+      "cast": [
+        "Wake Up, Girls!",
+        "田中美海",
+        "山下七海",
+        "高木美佑",
+        "吉岡茉祐",
+        "青山吉能",
+        "永野愛理",
+        "奥野香耶",
+        "Aqours",
+        "三森すずこ",
+        "星野にぁ",
+        "胡桃沢まひる",
+        "桜野羽咲",
+        "雨宮伊織",
+        "水城夢子",
+        "伊波杏樹",
+        "逢田梨香子",
+        "諏訪ななか",
+        "小宮有紗",
+        "斉藤朱夏",
+        "小林愛香",
+        "高槻かなこ",
+        "鈴木愛奈",
+        "降幡愛",
+        "妄想キャリブレーション"
+      ]
     },
     {
       "id": "105084",
@@ -4016,7 +6781,9 @@
       "venue": "星在(シンザイ)文化センター 夢想劇場 (旧：バンダイナムコ上海文化センター 夢想劇場／浅水湾文化芸術中心 Q.Hall)",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/95255",
-      "cast": []
+      "cast": [
+        "May'n"
+      ]
     },
     {
       "id": "81245",
@@ -4025,7 +6792,9 @@
       "venue": "星在(シンザイ)文化センター 未来劇場 (旧：バンダイナムコ上海文化センター 未来劇場／浅水湾文化芸術中心 q.house)",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/81245",
-      "cast": []
+      "cast": [
+        "飯田里穂"
+      ]
     },
     {
       "id": "86166",
@@ -4034,7 +6803,9 @@
       "venue": "上海音乐学院贺绿汀音乐厅(賀緑汀音楽庁/He Luting Concert Hall)",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/86166",
-      "cast": []
+      "cast": [
+        "新田恵海"
+      ]
     },
     {
       "id": "77409",
@@ -4043,7 +6814,24 @@
       "venue": "梅赛德斯-奔驰文化中心（メルセデス・ベンツアリーナ）",
       "prefecture": "上海",
       "url": "https://www.eventernote.com/events/77409",
-      "cast": []
+      "cast": [
+        "every♥ing!",
+        "木戸衣吹",
+        "山崎エリイ(Erii)",
+        "angela",
+        "Lia",
+        "May'n",
+        "MICHI",
+        "SCREEN mode",
+        "藍井エイル",
+        "井口裕香",
+        "上坂すみれ",
+        "和島あみ",
+        "新田恵海",
+        "やなぎなぎ",
+        "林勇",
+        "太田雅友"
+      ]
     }
   ]
 }
