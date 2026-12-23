@@ -57,19 +57,26 @@ def guess_prefecture(venue: str) -> str:
     return "その他"
 
 def fetch_event_detail_cast(ev_id: str) -> list:
-    """直接访问单场活动独立页面抓取精准声优列表，100% 杜绝串场"""
+    """直接访问单场活动独立页面抓取精准声优列表，过滤页头页脚链接"""
     url = f"https://www.eventernote.com/events/{ev_id}"
     try:
         r = requests.get(url, headers=HEADERS, timeout=15)
         if r.status_code != 200:
             return []
         soup = BeautifulSoup(r.text, "html5lib")
+        # 剔除页头、页脚、导航栏和侧边栏
+        for tag in soup.select("header, footer, nav, aside, .gb_header, .gb_footer, #header, #footer"):
+            tag.decompose()
         cast = []
-        # 优先在活动详情主区域内提取出演者
-        container = soup.select_one("div.gb_event_detail") or soup.select_one("div.event_detail") or soup
-        for a in container.select('a[href*="/actors/"]'):
+        for a in soup.select('a[href*="/actors/"]'):
+            href = a.get("href", "")
+            # 只保留真实声优个人页链接（/actors/声优名/数字ID）
+            if not re.search(r"/actors/[^/]+/\d+", href):
+                continue
             name = a.get_text(strip=True)
-            if name and name not in cast:
+            if not name or name.endswith("のイベント") or "声優/アーティスト" in name:
+                continue
+            if name not in cast:
                 cast.append(name)
         return cast
     except Exception:
