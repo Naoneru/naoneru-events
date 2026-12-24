@@ -2232,13 +2232,6 @@
     "avatar": "avatars/岬なこ.jpg",
     "wiki_v4": true
   },
-  "森川智之": {
-    "agency": "アクセルワン",
-    "official_url": "https://axl-one.com/talent/morikawa.html",
-    "wiki_url": "https://ja.wikipedia.org/wiki/%E6%A3%AE%E5%B7%9D%E6%99%BA%E4%B9%8B",
-    "avatar": "",
-    "wiki_v4": true
-  },
   "ぽにょ皇子": {
     "agency": "",
     "official_url": "",
@@ -3702,13 +3695,6 @@
     "avatar": "avatars/Lezel.jpg",
     "wiki_v4": true
   },
-  "咲本美桜": {
-    "agency": "",
-    "official_url": "",
-    "wiki_url": "https://ja.wikipedia.org/wiki/%E5%92%B2%E6%9C%AC%E7%BE%8E%E6%A1%9C",
-    "avatar": "",
-    "wiki_v4": true
-  },
   "金澤まい": {
     "agency": "アクセント",
     "official_url": "https://aksent.co.jp/profile/kanazawa_mai/",
@@ -4483,6 +4469,20 @@
     "agency": "賢プロダクション",
     "official_url": "https://www.kenproduction.co.jp/talent/129",
     "wiki_url": "https://ja.wikipedia.org/wiki/%E8%97%A4%E5%A0%82%E7%9C%9F%E8%A1%A3",
+    "avatar": "",
+    "wiki_v4": true
+  },
+  "七海ひろき": {
+    "agency": "ANDSTIR",
+    "official_url": "https://hiroki773.com/",
+    "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B8%83%E6%B5%B7%E3%81%B2%E3%82%8D%E3%81%8D",
+    "avatar": "avatars/七海ひろき.jpg",
+    "wiki_v4": true
+  },
+  "AKINO from bless4": {
+    "agency": "",
+    "official_url": "",
+    "wiki_url": "https://ja.wikipedia.org/wiki/AKINOfrombless4",
     "avatar": "",
     "wiki_v4": true
   }

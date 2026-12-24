@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24 07:32 JST",
+  "updatedAt": "2026-12-25 07:28 JST",
   "user": "Naoneru",
-  "total": 439,
+  "total": 448,
   "actors": {
     "富田美憂": {
       "agency": "アミューズクリエイティブスタジオ",
@@ -2236,13 +2236,6 @@
       "avatar": "avatars/岬なこ.jpg",
       "wiki_v4": true
     },
-    "森川智之": {
-      "agency": "アクセルワン",
-      "official_url": "https://axl-one.com/talent/morikawa.html",
-      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%A3%AE%E5%B7%9D%E6%99%BA%E4%B9%8B",
-      "avatar": "",
-      "wiki_v4": true
-    },
     "ぽにょ皇子": {
       "agency": "",
       "official_url": "",
@@ -3706,13 +3699,6 @@
       "avatar": "avatars/Lezel.jpg",
       "wiki_v4": true
     },
-    "咲本美桜": {
-      "agency": "",
-      "official_url": "",
-      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%92%B2%E6%9C%AC%E7%BE%8E%E6%A1%9C",
-      "avatar": "",
-      "wiki_v4": true
-    },
     "金澤まい": {
       "agency": "アクセント",
       "official_url": "https://aksent.co.jp/profile/kanazawa_mai/",
@@ -4489,6 +4475,20 @@
       "wiki_url": "https://ja.wikipedia.org/wiki/%E8%97%A4%E5%A0%82%E7%9C%9F%E8%A1%A3",
       "avatar": "",
       "wiki_v4": true
+    },
+    "七海ひろき": {
+      "agency": "ANDSTIR",
+      "official_url": "https://hiroki773.com/",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E4%B8%83%E6%B5%B7%E3%81%B2%E3%82%8D%E3%81%8D",
+      "avatar": "avatars/七海ひろき.jpg",
+      "wiki_v4": true
+    },
+    "AKINO from bless4": {
+      "agency": "",
+      "official_url": "",
+      "wiki_url": "https://ja.wikipedia.org/wiki/AKINOfrombless4",
+      "avatar": "",
+      "wiki_v4": true
     }
   },
   "events": [
@@ -4800,6 +4800,49 @@
       ]
     },
     {
+      "id": "500823",
+      "date": "2027-02-21",
+      "title": "『10周年ありがとう ようこそ、私のふるさとへ こはらのへや in 川越』1st",
+      "venue": "川越プリンスホテル",
+      "prefecture": "埼玉",
+      "url": "https://www.eventernote.com/events/500823",
+      "cast": [
+        "小原好美"
+      ]
+    },
+    {
+      "id": "505813",
+      "date": "2027-02-14",
+      "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』夜の部",
+      "venue": "星陵会館",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/505813",
+      "cast": [
+        "関根瞳",
+        "岡咲美保",
+        "湊みや",
+        "薄井友里",
+        "浅見香月",
+        "伊藤舞音"
+      ]
+    },
+    {
+      "id": "505812",
+      "date": "2027-02-14",
+      "title": "ワンカラーテーマトークイベント『ひといろ〜Type Pastel Pink〜』昼の部",
+      "venue": "星陵会館",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/505812",
+      "cast": [
+        "関根瞳",
+        "岡咲美保",
+        "湊みや",
+        "薄井友里",
+        "浅見香月",
+        "伊藤舞音"
+      ]
+    },
+    {
       "id": "504704",
       "date": "2027-02-13",
       "title": "薄井友里と川村玲奈がYATTEKURU【第2部】",
@@ -4972,6 +5015,17 @@
       "venue": "!_福岡県内某所",
       "prefecture": "福岡",
       "url": "https://www.eventernote.com/events/491184",
+      "cast": [
+        "飯田ヒカル"
+      ]
+    },
+    {
+      "id": "491186",
+      "date": "2027-01-10",
+      "title": "飯田ヒカルのヒカROOM Route OKINAWA  PHOTOBOOK 2部 サイン会 福岡",
+      "venue": "!_福岡県内某所",
+      "prefecture": "福岡",
+      "url": "https://www.eventernote.com/events/491186",
       "cast": [
         "飯田ヒカル"
       ]
@@ -5661,19 +5715,6 @@
       ]
     },
     {
-      "id": "487378",
-      "date": "2026-08-09",
-      "title": "劇場版メイドインアビス 深き魂の黎明 リバイバル上映記念舞台挨拶 10:30の回 上映後",
-      "venue": "グランドシネマサンシャイン池袋",
-      "prefecture": "東京",
-      "url": "https://www.eventernote.com/events/487378",
-      "cast": [
-        "富田美憂",
-        "井澤詩織",
-        "森川智之"
-      ]
-    },
-    {
       "id": "479405",
       "date": "2026-08-09",
       "title": "キングスーパーリリイベ夏夏夏祭り 2026 DAY2",
@@ -6321,15 +6362,15 @@
       ]
     },
     {
-      "id": "464976",
-      "date": "2026-04-11",
-      "title": "長月あおいのいたごち1stイベント ナガツキ春のお世話まつり〜転生したら関交協ハーモニックホールにいた件〜昼の部〜お茶会〜",
-      "venue": "関交協ハーモニックホール",
-      "prefecture": "その他",
-      "url": "https://www.eventernote.com/events/464976",
+      "id": "462322",
+      "date": "2026-04-12",
+      "title": "ややとみの イベなり2026〜春の陣〜 昼の部",
+      "venue": "星陵会館",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/462322",
       "cast": [
-        "長月あおい",
-        "飯田ヒカル"
+        "山根綺",
+        "富田美憂"
       ]
     },
     {
@@ -6353,6 +6394,28 @@
         "本村玲奈",
         "三波春香",
         "百瀬帆南"
+      ]
+    },
+    {
+      "id": "469955",
+      "date": "2026-04-05",
+      "title": "桑原由気のタンチカ！アンダーグラウンド＃1〈第1部〉",
+      "venue": "LOFT9 Shibuya(ロフトナイン渋谷)",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/469955",
+      "cast": [
+        "桑原由気"
+      ]
+    },
+    {
+      "id": "469956",
+      "date": "2026-04-05",
+      "title": "桑原由気のタンチカ！アンダーグラウンド＃1〈第2部〉",
+      "venue": "LOFT9 Shibuya(ロフトナイン渋谷)",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/469956",
+      "cast": [
+        "桑原由気"
       ]
     },
     {
@@ -7390,6 +7453,21 @@
       ]
     },
     {
+      "id": "421323",
+      "date": "2025-03-22",
+      "title": "「AnimeJapan 2025」DMM.com/DMM TVブース「TVアニメ『想星のアクエリオン Myth of Emotions』最終回直前ステージ」",
+      "venue": "東京ビッグサイト(東京国際展示場)",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/421323",
+      "cast": [
+        "花守ゆみり",
+        "七海ひろき",
+        "AKINO from bless4",
+        "福山芳樹",
+        "和氣あず未"
+      ]
+    },
+    {
       "id": "421340",
       "date": "2025-03-22",
       "title": "「AnimeJapan 2025」サテライトブース「『想星のアクエリオン Myth of Emotions』サテライトブーススペシャルステージ」",
@@ -7836,6 +7914,17 @@
         "前田拳太郎",
         "白石晴香",
         "石見舞菜香"
+      ]
+    },
+    {
+      "id": "386433",
+      "date": "2024-09-21",
+      "title": "京都国際マンガ・アニメフェア2024『京都アニものづくりアワード2024』",
+      "venue": "みやこめっせ(京都市勧業館)",
+      "prefecture": "京都",
+      "url": "https://www.eventernote.com/events/386433",
+      "cast": [
+        "山根綺"
       ]
     },
     {
@@ -9833,26 +9922,6 @@
       ]
     },
     {
-      "id": "232191",
-      "date": "2019-12-28",
-      "title": "リスアニ！LIVE SHANGHAI",
-      "venue": "星在(シンザイ)文化センター 夢想劇場 (旧：バンダイナムコ上海文化センター 夢想劇場／浅水湾文化芸術中心 Q.Hall)",
-      "prefecture": "上海",
-      "url": "https://www.eventernote.com/events/232191",
-      "cast": [
-        "飯田里穂",
-        "Junna",
-        "早見沙織",
-        "Machico",
-        "Luce Twinkle Wink☆",
-        "深沢紗希",
-        "桧垣果穂",
-        "板山紗織",
-        "宇佐美幸乃",
-        "咲本美桜"
-      ]
-    },
-    {
       "id": "224187",
       "date": "2019-11-17",
       "title": "きららファンタジア 2nd Anniversary Fes.",
@@ -9979,6 +10048,15 @@
       ]
     },
     {
+      "id": "210349",
+      "date": "2019-08-16",
+      "title": "2019麽多动漫嘉年华 初日",
+      "venue": "广州市保利世貿博览馆(広州市保利世貿博覧館)",
+      "prefecture": "広州",
+      "url": "https://www.eventernote.com/events/210349",
+      "cast": []
+    },
+    {
       "id": "205065",
       "date": "2019-07-21",
       "title": "BILIBILI MACRO LINK 2019 STAR PHASE",
@@ -10092,6 +10170,15 @@
       "venue": "!_国内外各所 (ライブビューイング等)",
       "prefecture": "LV/配信",
       "url": "https://www.eventernote.com/events/188441",
+      "cast": []
+    },
+    {
+      "id": "189815",
+      "date": "2019-01-19",
+      "title": "ラブライブ！サンシャイン!! Aqours 4th Love Live! 〜Saling to the Sunshine〜 Day.2 録画上映会 上海",
+      "venue": "星在(シンザイ)文化センター 夢想劇場 (旧：バンダイナムコ上海文化センター 夢想劇場／浅水湾文化芸術中心 Q.Hall)",
+      "prefecture": "上海",
+      "url": "https://www.eventernote.com/events/189815",
       "cast": []
     },
     {
@@ -10438,6 +10525,15 @@
       "venue": "!_海外某所・各所",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/133329",
+      "cast": []
+    },
+    {
+      "id": "133330",
+      "date": "2017-10-06",
+      "title": "ラブライブ！サンシャイン!! Aqours 2nd LoveLive! HAPPY PARTY TRAIN TOUR 埼玉公演1日目(2017/09/29) 海外上映会10/6",
+      "venue": "!_海外某所・各所",
+      "prefecture": "その他",
+      "url": "https://www.eventernote.com/events/133330",
       "cast": []
     },
     {
