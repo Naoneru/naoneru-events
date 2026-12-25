@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-25 07:28 JST",
+  "updatedAt": "2026-12-26 07:27 JST",
   "user": "Naoneru",
-  "total": 448,
+  "total": 439,
   "actors": {
     "富田美憂": {
       "agency": "アミューズクリエイティブスタジオ",
@@ -4489,6 +4489,20 @@
       "wiki_url": "https://ja.wikipedia.org/wiki/AKINOfrombless4",
       "avatar": "",
       "wiki_v4": true
+    },
+    "森川智之": {
+      "agency": "アクセルワン",
+      "official_url": "https://axl-one.com/talent/morikawa.html",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E6%A3%AE%E5%B7%9D%E6%99%BA%E4%B9%8B",
+      "avatar": "",
+      "wiki_v4": true
+    },
+    "咲本美桜": {
+      "agency": "",
+      "official_url": "",
+      "wiki_url": "https://ja.wikipedia.org/wiki/%E5%92%B2%E6%9C%AC%E7%BE%8E%E6%A1%9C",
+      "avatar": "",
+      "wiki_v4": true
     }
   },
   "events": [
@@ -5158,28 +5172,6 @@
       ]
     },
     {
-      "id": "499289",
-      "date": "2026-12-06",
-      "title": "星空朗読会 ゲスト：川村 玲奈 様(13時の回)",
-      "venue": "あすたむらんど徳島",
-      "prefecture": "徳島",
-      "url": "https://www.eventernote.com/events/499289",
-      "cast": [
-        "川村玲奈"
-      ]
-    },
-    {
-      "id": "499290",
-      "date": "2026-12-06",
-      "title": "星空朗読会 ゲスト：川村 玲奈 様(15時40分の回)",
-      "venue": "あすたむらんど徳島",
-      "prefecture": "徳島",
-      "url": "https://www.eventernote.com/events/499290",
-      "cast": [
-        "川村玲奈"
-      ]
-    },
-    {
       "id": "499527",
       "date": "2026-11-29",
       "title": "映画『タコピーの原罪 -ありがとう、また明日-』公開記念舞台挨拶【1回目】",
@@ -5567,19 +5559,6 @@
       ]
     },
     {
-      "id": "487168",
-      "date": "2026-09-20",
-      "title": "まぁじでカプサイ神・伊藤舞音とらぁめんに単騎突撃希望・花岩香奈とたんたんと大盛を頼む薄井友里のKFB 夜の部",
-      "venue": "中野セントラルパーク カンファレンス",
-      "prefecture": "東京",
-      "url": "https://www.eventernote.com/events/487168",
-      "cast": [
-        "花岩香奈",
-        "伊藤舞音",
-        "薄井友里"
-      ]
-    },
-    {
       "id": "481985",
       "date": "2026-09-13",
       "title": "花岩香奈のはないわーるど！ 2日遅れのバースデーイベント！ 第1部",
@@ -5712,6 +5691,19 @@
         "花岩香奈",
         "薄井友里",
         "松田彩音"
+      ]
+    },
+    {
+      "id": "487378",
+      "date": "2026-08-09",
+      "title": "劇場版メイドインアビス 深き魂の黎明 リバイバル上映記念舞台挨拶 10:30の回 上映後",
+      "venue": "グランドシネマサンシャイン池袋",
+      "prefecture": "東京",
+      "url": "https://www.eventernote.com/events/487378",
+      "cast": [
+        "富田美憂",
+        "井澤詩織",
+        "森川智之"
       ]
     },
     {
@@ -6397,28 +6389,6 @@
       ]
     },
     {
-      "id": "469955",
-      "date": "2026-04-05",
-      "title": "桑原由気のタンチカ！アンダーグラウンド＃1〈第1部〉",
-      "venue": "LOFT9 Shibuya(ロフトナイン渋谷)",
-      "prefecture": "東京",
-      "url": "https://www.eventernote.com/events/469955",
-      "cast": [
-        "桑原由気"
-      ]
-    },
-    {
-      "id": "469956",
-      "date": "2026-04-05",
-      "title": "桑原由気のタンチカ！アンダーグラウンド＃1〈第2部〉",
-      "venue": "LOFT9 Shibuya(ロフトナイン渋谷)",
-      "prefecture": "東京",
-      "url": "https://www.eventernote.com/events/469956",
-      "cast": [
-        "桑原由気"
-      ]
-    },
-    {
       "id": "466785",
       "date": "2026-04-04",
       "title": "『原菜乃華カレンダー 2026.04-2027.03』発売記念 FC限定トークイベント（お見送り付き）",
@@ -6561,20 +6531,6 @@
         "宮本侑芽",
         "天﨑滉平",
         "青木佑磨"
-      ]
-    },
-    {
-      "id": "463971",
-      "date": "2026-03-29",
-      "title": "「AnimeJapan 2026」KADOKAWAブース KADOKAWA LIVE STATION メイドインアビス",
-      "venue": "東京ビッグサイト(東京国際展示場)",
-      "prefecture": "東京",
-      "url": "https://www.eventernote.com/events/463971",
-      "cast": [
-        "富田美憂",
-        "伊瀬茉莉也",
-        "井澤詩織",
-        "久野美咲"
       ]
     },
     {
@@ -7917,17 +7873,6 @@
       ]
     },
     {
-      "id": "386433",
-      "date": "2024-09-21",
-      "title": "京都国際マンガ・アニメフェア2024『京都アニものづくりアワード2024』",
-      "venue": "みやこめっせ(京都市勧業館)",
-      "prefecture": "京都",
-      "url": "https://www.eventernote.com/events/386433",
-      "cast": [
-        "山根綺"
-      ]
-    },
-    {
       "id": "369611",
       "date": "2024-08-10",
       "title": "TOMORI KUSUNOKI SUMMER LIVE 2024 -ツキノミチカケ-【大阪公演】",
@@ -8885,17 +8830,6 @@
         "たく(ラックライフ)",
         "LOVE大石(ラックライフ)",
         "Lia"
-      ]
-    },
-    {
-      "id": "355120",
-      "date": "2023-11-05",
-      "title": "小原好美トークショー　中央大学だョ！ここちゃんの元に全員集合！",
-      "venue": "中央大学 多摩キャンパス",
-      "prefecture": "東京",
-      "url": "https://www.eventernote.com/events/355120",
-      "cast": [
-        "小原好美"
       ]
     },
     {
@@ -9922,6 +9856,26 @@
       ]
     },
     {
+      "id": "232191",
+      "date": "2019-12-28",
+      "title": "リスアニ！LIVE SHANGHAI",
+      "venue": "星在(シンザイ)文化センター 夢想劇場 (旧：バンダイナムコ上海文化センター 夢想劇場／浅水湾文化芸術中心 Q.Hall)",
+      "prefecture": "上海",
+      "url": "https://www.eventernote.com/events/232191",
+      "cast": [
+        "飯田里穂",
+        "Junna",
+        "早見沙織",
+        "Machico",
+        "Luce Twinkle Wink☆",
+        "深沢紗希",
+        "桧垣果穂",
+        "板山紗織",
+        "宇佐美幸乃",
+        "咲本美桜"
+      ]
+    },
+    {
       "id": "224187",
       "date": "2019-11-17",
       "title": "きららファンタジア 2nd Anniversary Fes.",
@@ -10035,26 +9989,6 @@
       "cast": [
         "東山奈央"
       ]
-    },
-    {
-      "id": "210540",
-      "date": "2019-08-18",
-      "title": "麽多动漫嘉年华　Motto Animation carnival 2019 3日目 和氣あず未トークショー＆サインお渡し会",
-      "venue": "广州市保利世貿博览馆(広州市保利世貿博覧館)",
-      "prefecture": "広州",
-      "url": "https://www.eventernote.com/events/210540",
-      "cast": [
-        "和氣あず未"
-      ]
-    },
-    {
-      "id": "210349",
-      "date": "2019-08-16",
-      "title": "2019麽多动漫嘉年华 初日",
-      "venue": "广州市保利世貿博览馆(広州市保利世貿博覧館)",
-      "prefecture": "広州",
-      "url": "https://www.eventernote.com/events/210349",
-      "cast": []
     },
     {
       "id": "205065",
@@ -10525,15 +10459,6 @@
       "venue": "!_海外某所・各所",
       "prefecture": "その他",
       "url": "https://www.eventernote.com/events/133329",
-      "cast": []
-    },
-    {
-      "id": "133330",
-      "date": "2017-10-06",
-      "title": "ラブライブ！サンシャイン!! Aqours 2nd LoveLive! HAPPY PARTY TRAIN TOUR 埼玉公演1日目(2017/09/29) 海外上映会10/6",
-      "venue": "!_海外某所・各所",
-      "prefecture": "その他",
-      "url": "https://www.eventernote.com/events/133330",
       "cast": []
     },
     {
